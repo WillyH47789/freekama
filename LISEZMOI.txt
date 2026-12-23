@@ -1,0 +1,18 @@
+FreeKama 1.5 - mise en ligne avec compte administrateur
+
+Sans rien configurer, le site fonctionne comme avant : les prix restent dans le navigateur.
+Pour que TOUT LE MONDE voie les prix et que SEUL TOI puisse les modifier :
+
+1. Crée un compte gratuit sur supabase.com, puis "New project" (choisis une région Europe).
+2. SQL Editor > New query : colle le contenu de supabase.sql, clique Run.
+3. Authentication > Users > Add user > Create new user : ton e-mail + un mot de passe solide.
+   Coche "Auto Confirm User".
+4. Authentication > Sign In / Providers (ou Settings) : désactive "Allow new users to sign up".
+   Ainsi personne d'autre ne peut créer de compte.
+5. SQL Editor : exécute la ligne finale de supabase.sql (avec TON e-mail) :
+   insert into public.admins (user_id) select id from auth.users where email = 'toi@exemple.com';
+6. Project Settings > API : copie "Project URL" et la clé "anon public" dans config.js.
+   (jamais la clé service_role)
+7. Mets le dossier en ligne (GitHub Pages ou Netlify Drop). Connecte-toi via "Connexion" en bas du menu.
+
+Ton mot de passe ne passe que par Supabase : ne le donne à personne, pas même à Claude.
