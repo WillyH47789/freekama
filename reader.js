@@ -32,7 +32,7 @@
         const runs = [];
         for (let x = 0; x < W; x++) {
           const i = (y * W + x) * 4, r = data[i], g = data[i + 1], b = data[i + 2];
-          if (r > 150 && r - g > 60 && r - b > 25 && b > g) { if (rs < 0) rs = x; else if (x - last > 14) { runs.push([rs, last]); rs = x; } last = x; }
+          if (r > 150 && r - g > 60 && r - b > 25 && b > g) { if (rs < 0) rs = x; else if (x - last > 40) { runs.push([rs, last]); rs = x; } last = x; }
         }
         if (rs >= 0) runs.push([rs, last]);
         for (const [a, b] of runs) if (b - a >= minRun) { (best = best || []).push({ x0: a, x1: b, y0, y1 }); }
@@ -81,7 +81,7 @@
     }
     if (!cards.length) return { cards: [], s };
     const med = cards.map(c => c.h).sort((a, b) => a - b)[cards.length >> 1];
-    for (const c of cards) c.partial = c.h < med * 0.93 || c.y0 <= ya + 1 || c.y1 >= yb - 1;
+    for (const c of cards) c.partial = c.h < med * 0.93;
     return { cards, s };
   }
 
