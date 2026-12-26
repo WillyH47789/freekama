@@ -89,7 +89,7 @@ create policy "admins ajout"   on public.admins for insert to authenticated with
 create policy "admins retrait" on public.admins for delete to authenticated using (public.is_admin() and user_id <> auth.uid());
 
 -- Date de modification posée par le serveur
-create or replace function public.prix_touch() returns trigger language plpgsql as $$
+create or replace function public.prix_touch() returns trigger language plpgsql set search_path = public as $$
 begin new.u := now(); return new; end $$;
 drop trigger if exists prix_touch on public.prix_serveur;
 create trigger prix_touch before insert or update on public.prix_serveur for each row execute function public.prix_touch();
@@ -101,6 +101,7 @@ begin
   insert into public.profiles (id, pseudo) values (new.id, new.raw_user_meta_data ->> 'pseudo');
   return new;
 end $$;
+revoke all on function public.nouveau_profil() from public, anon, authenticated;
 drop trigger if exists nouveau_profil on auth.users;
 create trigger nouveau_profil after insert on auth.users for each row execute function public.nouveau_profil();
 
