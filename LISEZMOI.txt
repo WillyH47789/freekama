@@ -1,13 +1,16 @@
 FreeKama 2.0 - guide de mise en ligne (comptes, serveurs, prix communs)
 
 Sans configuration, le site marche seul : les prix et la liste restent dans ton navigateur, sans compte.
-Pour des prix COMMUNS à tous, avec comptes (pseudo + mot de passe + photo) et des ADMINS seuls autorisés à modifier les prix :
+Pour des prix COMMUNS à tous, avec comptes (adresse mail ou Google, pseudo et photo) et des ADMINS seuls autorisés à modifier les prix :
 
 1. Crée un compte gratuit sur supabase.com, puis "New project" (région Europe).
 2. SQL Editor > New query : colle tout supabase.sql, clique Run. (Peut être relancé sans risque.)
 3. Authentication > Sign In / Providers > Email :
    - garde "Allow new users to sign up" ACTIVÉ (les joueurs doivent pouvoir créer un compte) ;
-   - DÉSACTIVE "Confirm email" (les comptes n'ont pas d'e-mail, seulement un pseudo) ;
+   - "Confirm email" : à activer SEULEMENT après avoir branché un service d'envoi (Authentication > Emails > SMTP Settings).
+     Le site affiche alors "Mot de passe oublié ?" ;
+   - Google (facultatif) : active le fournisseur Google avec ton Client ID et ton Client Secret, et "Allow manual linking" ;
+   - Authentication > URL Configuration : mets l'adresse du site dans "Site URL" et "Redirect URLs" ;
    - mets la longueur minimale du mot de passe à 8.
 4. Project Settings > API : copie "Project URL" et la clé "anon public" dans config.js. (JAMAIS la clé service_role.)
 5. Mets le dossier en ligne (GitHub Pages / Netlify).
@@ -19,4 +22,4 @@ Pour des prix COMMUNS à tous, avec comptes (pseudo + mot de passe + photo) et d
 
 Sécurité : les droits sont appliqués par la base de données (pas seulement par la page). Un visiteur ou un joueur
 sans droit ne peut pas modifier un prix, même en contournant le site. Choisis ton mot de passe toi-même et ne le
-partage pas : sans e-mail, il ne peut pas être récupéré (un admin ne peut pas non plus le lire).
+partage pas : sans service d'envoi de mails, il ne peut pas être récupéré (un admin ne peut pas non plus le lire).

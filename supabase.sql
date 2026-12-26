@@ -98,9 +98,21 @@ create trigger prix_touch before insert or update on public.prix_serveur for eac
 create or replace function public.nouveau_profil() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, pseudo) values (new.id, new.raw_user_meta_data ->> 'pseudo');
+  -- compte Google : pas encore de pseudo, il est choisi ensuite avec choisir_pseudo()
+  if new.raw_user_meta_data ->> 'pseudo' is not null then
+    insert into public.profiles (id, pseudo) values (new.id, new.raw_user_meta_data ->> 'pseudo');
+  end if;
   return new;
 end $$;
+-- Choix du pseudo, une seule fois, par la personne connectée
+create or replace function public.choisir_pseudo(p text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'compte requis'; end if;
+  insert into public.profiles (id, pseudo) values (auth.uid(), btrim(p));
+end $$;
+revoke all on function public.choisir_pseudo(text) from public, anon;
+grant execute on function public.choisir_pseudo(text) to authenticated;
 revoke all on function public.nouveau_profil() from public, anon, authenticated;
 drop trigger if exists nouveau_profil on auth.users;
 create trigger nouveau_profil after insert on auth.users for each row execute function public.nouveau_profil();

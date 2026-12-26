@@ -271,7 +271,10 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 .arow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.arow .who{min-width:0}.qui{display:flex;align-items:center;gap:12px;min-width:0}.cp{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0}.cp .i{width:20px;height:20px}.agrp{font-size:18px;margin:22px 0 10px}.agrp:first-child{margin-top:4px}.arow>.peux{text-align:right}.ap{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.why{font-size:14px;line-height:1.4;margin-top:3px}.vact{margin:0;flex-wrap:nowrap;gap:8px}.vact button{white-space:nowrap;padding-inline:12px}.npx{width:126px;text-align:right}
 @media (max-width:1080px){.arow{grid-template-columns:minmax(0,1fr) auto}.arow>:last-child:not(button){grid-column:1/-1}.arow>.peux{grid-column:1/-1;grid-row:2;text-align:left}.npx{flex:1;width:auto;min-width:0}.arow{align-items:start}}
 @media (max-width:560px){.arow{grid-template-columns:minmax(0,1fr)}.arow>.ap{text-align:left;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.arow>button{justify-self:start}.arow>.peux{grid-row:auto}.qui{align-items:flex-start}}
-@media (max-width:560px){.prow .p .sub{display:block;max-width:100px;white-space:normal;margin-left:auto}}.moy{font-size:12px;color:var(--mute)}.gain.douteux{color:var(--minus);background:var(--minus-bg);display:inline-block}.alp{display:block;color:var(--minus);font-size:13px;font-weight:700}
+@media (max-width:560px){.prow .p .sub{display:block;max-width:100px;white-space:normal;margin-left:auto}}.goog{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775;font-weight:600;min-height:44px}.goog:hover{background:#f2f2f2;color:#1f1f1f}.goog svg{flex:none}
+.ou{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px}.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.set p:empty{display:none}.lien{background:none;border:0;padding:6px 0;color:var(--gold-text);text-decoration:underline;justify-self:start;align-self:start;font-weight:500}
+.moy{font-size:12px;color:var(--mute)}.gain.douteux{color:var(--minus);background:var(--minus-bg);display:inline-block}.alp{display:block;color:var(--minus);font-size:13px;font-weight:700}
 .diff.louche{background:var(--minus-bg);color:var(--minus);border:1.5px solid var(--minus)}.diff .alx{margin:8px 0 0;font-weight:600}
 .cpn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;margin:-4px 0 -4px 4px;border:0;background:none;color:var(--mute);vertical-align:middle;border-radius:6px}.cpn .i{width:16px;height:16px}.cpn:hover{color:var(--gold-text);background:var(--line)}.cpn.fait{color:var(--plus)}h1 .cpn{width:36px;height:36px}h1 .cpn .i{width:20px;height:20px}
 [hidden],label.chk[hidden]{display:none!important}
@@ -279,7 +282,7 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.3</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.4</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -404,9 +407,21 @@ async function switchServer(id) {
 /* ---------- mode en ligne (Supabase) : tout le monde lit, les admins écrivent ---------- */
 const loadJs = src => new Promise(res => { const n = document.createElement("script"); n.src = src; n.onload = () => res(true); n.onerror = () => res(false); document.head.append(n); });
 const pseudoMail = p => p.trim().toLowerCase() + "@freekama.app";
+/* retour d'un lien reçu par mail ou de Google : lu avant que Supabase ne nettoie l'adresse */
+const retour = { recup: false, erreur: "" };
+let sansPseudo = false;
+function lireRetour() {
+  const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+  retour.recup = h.get("type") === "recovery" && h.has("access_token");
+  const code = h.get("error_code") || q.get("error_code") || "", err = h.get("error") || q.get("error");
+  if (!err) return;
+  retour.erreur = /expired/.test(code) ? "Ce lien a expiré ou a déjà servi. Demandes-en un nouveau." : /identity_already/.test(code) ? "Ce compte Google est déjà utilisé par un autre compte FreeKama." : err === "access_denied" ? "Connexion annulée." : "La connexion n'a pas abouti. Recommence.";
+  history.replaceState(null, "", location.pathname + "#connexion");
+}
 async function initRemote() {
   if (!(await loadJs("config.js")) || !window.FK_CONFIG?.url || !window.FK_CONFIG?.key) return false;
   if (!(await loadJs("vendor/supabase.js")) || !window.supabase) return false;
+  lireRetour();
   sb = window.supabase.createClient(window.FK_CONFIG.url, window.FK_CONFIG.key, { auth: { persistSession: true, autoRefreshToken: true } });
   remote = true; admin = false;
   return true;
@@ -439,13 +454,13 @@ async function loadServers() {
 }
 async function checkAdmin() {
   const { data } = await sb.auth.getSession();
-  user = data.session?.user || null; admin = false; profile = null;
+  user = data.session?.user || null; admin = false; profile = null; sansPseudo = false;
   if (user) {
     const [a, p, d] = await Promise.all([
       sb.from("admins").select("user_id").eq("user_id", user.id),
       sb.from("profiles").select("pseudo,avatar").eq("id", user.id).maybeSingle(),
       sb.from("user_data").select("data").eq("user_id", user.id).maybeSingle()]);
-    admin = !a.error && a.data.length > 0; profile = p.data || null;
+    admin = !a.error && a.data.length > 0; profile = p.data || null; sansPseudo = !p.error && !p.data;
     if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste", "metiers", "alm", "offr", "vu"]) if (x[k] !== undefined) prefs[k] = x[k]; }
     else if (!d.error) pushAccount();
     if (!admin && !a.error) { prefs.taxe = 2; prefs.perime = 7; }   // réglages réservés aux admins
@@ -480,7 +495,7 @@ function updateAcct() {
   $("#quick").hidden = !(ready && admin);   // la saisie n'existe que pour les administrateurs
   const a = $("#acct"); if (!a) return;
   a.hidden = !remote;
-  a.querySelector("span.t").textContent = !user ? "Connexion" : (profile?.pseudo || "Mon compte") + (admin ? " · admin" : "");
+  a.querySelector("span.t").textContent = !user ? "Connexion" : (profile?.pseudo || (sansPseudo ? "Choisis ton pseudo" : "Mon compte")) + (admin ? " · admin" : "");
   const w = a.querySelector(".avw");
   if (user) w.replaceChildren(avatarEl(26));
   else w.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
@@ -517,8 +532,10 @@ async function loadPrices() {
 const dbColl = () => prefs.srv === LEGACY_SRV ? "prix" : "prix_" + prefs.srv;
 async function connectRemote() {
   await loadServers();
-  await checkAdmin(); ready = true; updateAcct(); route();
-  sb.auth.onAuthStateChange((_e, sess) => { if ((sess?.user?.id || null) !== (user?.id || null)) checkAdmin().then(() => route()); });
+  await checkAdmin(); ready = true; updateAcct();
+  if (user && (sansPseudo || retour.recup)) history.replaceState(null, "", location.pathname + "#connexion");
+  route();
+  sb.auth.onAuthStateChange((_e, sess) => { if ((sess?.user?.id || null) !== (user?.id || null)) checkAdmin().then(() => { if (sansPseudo) location.hash = "#connexion"; route(); }); });
   await loadPrices(); updateNav();
   setInterval(async () => { if ((document.hidden && !(canNotify() && prefs.fav.length)) || pend.size) return; try { await fetchPrices(lastU); checkAlerts(true); refresh(); } catch {} }, 90000);
   // retour sur l'onglet : on relit le compte, pour ne pas écraser ce qui a été coché sur un autre appareil
@@ -1157,7 +1174,7 @@ function chatView() {
       ...data.map(x => el("button", { type: "button", textContent: "Débloquer " + x.pseudo, onclick: async () => { await sb.from("chat_muets").delete().eq("pseudo", x.pseudo); drawMuted(); } }))))] : []));
   }
   let form;
-  if (!user) form = el("section", { className: "panel" }, el("p", { style: "margin:0 0 12px", textContent: "Tu peux lire le chat. Il faut un compte pour écrire (pseudo et mot de passe, gratuit)." }), el("a", { className: "btn main", href: "#connexion", textContent: "Se connecter ou créer un compte" }));
+  if (!user) form = el("section", { className: "panel" }, el("p", { style: "margin:0 0 12px", textContent: "Tu peux lire le chat. Il faut un compte gratuit pour écrire." }), el("a", { className: "btn main", href: "#connexion", textContent: "Se connecter ou créer un compte" }));
   else {
     const txt = el("input", { type: "text", id: "ctxt", maxLength: 300, value: chat.txt, placeholder: "Ton message, ton bon plan…", autocomplete: "off" });
     txt.setAttribute("aria-label", "Message"); txt.oninput = () => { chat.txt = txt.value; };
@@ -1758,7 +1775,7 @@ function listNeeds() {
   return acc;
 }
 function listView() {
-  if (remote && !user) return needLogin("Liste de courses", "Ta liste de courses est liée à ton compte pour ne jamais être perdue. Connecte-toi ou crée un compte gratuit (pseudo et mot de passe).");
+  if (remote && !user) return needLogin("Liste de courses", "Ta liste de courses est liée à ton compte pour ne jamais être perdue. Connecte-toi ou crée un compte gratuit.");
   const box = el("div");
   const copy = el("button", { type: "button", textContent: "Copier la liste" });
   copy.onclick = async () => {
@@ -2060,14 +2077,20 @@ function lectureView() {
 
 /* ---------- connexion, création de compte, profil, administration ---------- */
 let authMode = "in", calRedraw = () => {};
+const PSEUDO_PRIS = "Ce pseudo est déjà pris, choisis-en un autre.";
 const errText = e => {
   const m = (e?.message || "").toLowerCase();
   if (m.includes("signups are disabled") || m.includes("provider is disabled") || m.includes("signup is disabled")) return "Les inscriptions sont désactivées dans Supabase (Authentication > Sign In / Providers > Email : activer le fournisseur Email et « Allow new users to sign up »).";
-  if (m.includes("invalid login")) return "Pseudo ou mot de passe incorrect.";
-  if (m.includes("already") || m.includes("duplicate")) return "Ce pseudo est déjà pris.";
+  if (m.includes("invalid login")) return "Adresse ou mot de passe incorrect.";
+  if (m.includes("not confirmed")) return "Confirme d'abord ton adresse : ouvre le lien reçu par mail.";
+  if (m.includes("manual linking")) return "La liaison n'est pas activée dans Supabase (Authentication > Sign In / Providers > « Allow manual linking »).";
+  if (m.includes("already linked") || m.includes("identity is already")) return "Ce compte Google est déjà utilisé par un autre compte FreeKama.";
+  if (m.includes("already") || m.includes("duplicate")) return "Un compte existe déjà avec cette adresse.";
+  if (m.includes("invalid format") || m.includes("email address")) return "Cette adresse mail est refusée. Vérifie-la.";
+  if (m.includes("sending")) return "Le mail n'a pas pu partir. Réessaie plus tard.";
   if (m.includes("password")) return "Mot de passe refusé : choisis-en un plus long ou plus varié.";
   if (m.includes("rate") || m.includes("too many")) return "Trop d'essais. Attends une minute avant de recommencer.";
-  if (m.includes("database error")) return "Pseudo refusé (3 à 20 caractères : lettres, chiffres, _ ou -).";
+  if (m.includes("database error")) return PSEUDO_PRIS;
   return "Action impossible pour le moment. Vérifie ta connexion et recommence.";
 };
 async function toAvatar(file) {
@@ -2084,29 +2107,67 @@ function needLogin(title, why) {
       el("p", { className: "sub", textContent: why }),
       el("a", { className: "btn main", href: "#connexion", textContent: "Se connecter ou créer un compte" })), credit());
 }
+/* réglages publics de Supabase : le bouton Google et « mot de passe oublié » n'apparaissent que s'ils marchent */
+let authCfg = null;
+const siteUrl = () => location.origin + location.pathname;
+async function loadAuthCfg() {
+  if (authCfg) return;
+  try {
+    const r = await fetch(window.FK_CONFIG.url + "/auth/v1/settings", { headers: { apikey: window.FK_CONFIG.key } });
+    if (!r.ok) return;
+    const d = await r.json(); authCfg = { google: !!d.external?.google, mail: d.mailer_autoconfirm === false };
+    if (curRoute === "connexion" && !(document.activeElement?.closest("form") && app.contains(document.activeElement))) loginView();
+  } catch {}
+}
+const G_LOGO = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.6c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.900 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600c-.5-1.500-.8-3-.8-4.600s.3-3.100.8-4.600l-8-6.200C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>';
+function googleBtn(label, fn, msg) {
+  const b = el("button", { type: "button", className: "goog", innerHTML: G_LOGO });
+  b.append(el("span", { textContent: label }));
+  b.onclick = async () => {
+    msg.textContent = ""; b.disabled = true;
+    const { error } = await fn({ provider: "google", options: { redirectTo: siteUrl() } }).catch(error => ({ error }));
+    if (error) { msg.textContent = errText(error); b.disabled = false; }   // sinon le navigateur part chez Google
+  };
+  return b;
+}
+const okMail = m => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
+const okPseudo = p => /^[A-Za-z0-9_-]{3,20}$/.test(p);
+const PSEUDO_AIDE = "Pseudo refusé (3 à 20 caractères : lettres, chiffres, _ ou -).";
 function authForm() {
-  const msg = el("p", { className: "old", role: "alert" }), up = authMode === "up";
-  const [l1, ps] = field("Pseudo", { id: "ps", autocomplete: "username", required: true, maxLength: 20, placeholder: "3 à 20 caractères" });
+  const msg = el("p", { className: "old", role: "alert" }), info = el("p", { className: "sub", role: "status" }), up = authMode === "up";
+  const [l0, ma] = field("Adresse mail", { id: "mail", type: up ? "email" : "text", inputMode: "email", autocomplete: up ? "email" : "username", required: true, maxLength: 200, placeholder: up ? "toi@exemple.fr" : "Ancien compte sans mail : ton pseudo" });
+  const [l1, ps] = up ? field("Pseudo", { id: "ps", autocomplete: "nickname", required: true, maxLength: 20, placeholder: "3 à 20 caractères" }) : [null, null];
   const [l2, pw] = field("Mot de passe", { id: "mdp", type: "password", autocomplete: up ? "new-password" : "current-password", required: true, minLength: up ? 8 : 1, placeholder: up ? "8 caractères minimum" : "" });
   const [l3, pw2] = up ? field("Répète le mot de passe", { id: "mdp2", type: "password", autocomplete: "new-password", required: true }) : [null, null];
-  const [l4, ph] = up ? field("Photo de profil (facultatif)", { id: "photo", type: "file", accept: "image/*" }) : [null, null];
   const go = el("button", { className: "main", type: "submit", textContent: up ? "Créer mon compte" : "Se connecter" });
-  const form = el("form", { className: "panel set" }, l1, l2, l3, l4, msg, go,
-    el("p", { className: "sub", textContent: up ? "Pas d'e-mail demandé : garde bien ton mot de passe, il ne peut pas être récupéré." : "Tu peux utiliser tout le site sans compte. Le compte sert à garder ta liste de courses, tes favoris et ton calendrier Almanax, et à écrire dans le chat." }));
+  const oubli = !up && authCfg?.mail ? el("button", { type: "button", className: "lien", textContent: "Mot de passe oublié ?" }) : null;
+  if (oubli) oubli.onclick = async () => {
+    msg.textContent = info.textContent = "";
+    const m = ma.value.trim(); if (!okMail(m)) { msg.textContent = "Écris d'abord ton adresse mail au-dessus."; ma.focus(); return; }
+    oubli.disabled = true;
+    const { error } = await sb.auth.resetPasswordForEmail(m, { redirectTo: siteUrl() });
+    oubli.disabled = false;
+    if (error) msg.textContent = errText(error); else info.textContent = "Si un compte existe avec cette adresse, un mail vient de partir. Ouvre son lien pour choisir un nouveau mot de passe.";
+  };
+  const form = el("form", { className: "panel set" },
+    authCfg?.google ? googleBtn("Continuer avec Google", o => sb.auth.signInWithOAuth(o), msg) : null, authCfg?.google ? el("div", { className: "ou", textContent: "ou" }) : null,
+    l0, l1, l2, l3, msg, info, go, oubli,
+    el("p", { className: "sub", textContent: up ? "Ton adresse sert à te connecter. Les autres joueurs ne la voient pas, ils voient seulement ton pseudo." : "Tu peux utiliser tout le site sans compte. Le compte sert à garder ta liste de courses, tes favoris et ton calendrier Almanax, et à écrire dans le chat." }));
   form.onsubmit = async e => {
-    e.preventDefault(); msg.textContent = ""; go.disabled = true;
+    e.preventDefault(); msg.textContent = info.textContent = ""; go.disabled = true;
     try {
-      const pseudo = ps.value.trim();
+      const mail = ma.value.trim();
       if (up) {
-        if (!/^[A-Za-z0-9_-]{3,20}$/.test(pseudo)) throw { message: "database error" };
+        const pseudo = ps.value.trim();
+        if (!okMail(mail)) { msg.textContent = "Cette adresse mail n'est pas complète."; return; }
+        if (!okPseudo(pseudo)) { msg.textContent = PSEUDO_AIDE; return; }
         if (pw.value.length < 8) throw { message: "password" };
         if (pw.value !== pw2.value) { msg.textContent = "Les deux mots de passe sont différents."; return; }
-        const { data, error } = await sb.auth.signUp({ email: pseudoMail(pseudo), password: pw.value, options: { data: { pseudo } } });
+        const { data, error } = await sb.auth.signUp({ email: mail, password: pw.value, options: { data: { pseudo }, emailRedirectTo: siteUrl() } });
         if (error) throw error;
-        if (!data.session) { msg.textContent = "Compte créé, mais il faut le confirmer. L'administrateur doit désactiver « Confirm email » dans Supabase."; return; }
-        if (ph.files[0]) { try { await sb.from("profiles").update({ avatar: await toAvatar(ph.files[0]) }).eq("id", data.user.id); } catch {} }
+        if (!data.session) { pw.value = pw2.value = ""; info.textContent = `Dernière étape : ouvre le mail envoyé à ${mail} et clique sur le lien. Regarde aussi dans les indésirables.`; return; }
       } else {
-        const { error } = await sb.auth.signInWithPassword({ email: pseudoMail(pseudo), password: pw.value });
+        const { error } = await sb.auth.signInWithPassword({ email: mail.includes("@") ? mail : pseudoMail(mail), password: pw.value });
         if (error) throw error;
       }
       await checkAdmin(); route();
@@ -2116,10 +2177,38 @@ function authForm() {
 }
 function loginView() {
   if (!remote) { app.replaceChildren(el("h1", { textContent: "Connexion" }), el("p", { className: "sub", textContent: "Les comptes ne sont pas activés sur cette version : les prix, ta liste et ton calendrier restent dans ce navigateur." }), jobsPanel(), el("div", { style: "height:16px" }), almCalendar(), credit()); return; }
+  loadAuthCfg();
+  if (user && sansPseudo) return pseudoView();
   if (user) return profileView();
   const tab = (m, t) => el("button", { type: "button", textContent: t, className: authMode === m ? "on" : "", onclick: () => { authMode = m; loginView(); } });
-  app.replaceChildren(el("h1", { textContent: authMode === "up" ? "Créer un compte" : "Connexion" }),
+  app.replaceChildren(el("h1", { textContent: authMode === "up" ? "Créer un compte" : "Connexion" }), retour.erreur ? el("p", { className: "old", role: "alert", textContent: retour.erreur }) : "",
     el("div", { className: "seg tabs" }, tab("in", "Connexion"), tab("up", "Créer un compte")), authForm(), credit());
+}
+const quitter = async () => { await sb.auth.signOut(); await checkAdmin(); location.hash = "#accueil"; route(); };
+/* première connexion avec Google : le compte existe, il manque le pseudo */
+function pseudoView() {
+  const msg = el("p", { className: "old", role: "alert" }), [l1, ps] = field("Pseudo", { id: "ps", autocomplete: "nickname", required: true, maxLength: 20, placeholder: "3 à 20 caractères" });
+  const go = el("button", { className: "main", type: "submit", textContent: "Valider mon pseudo" });
+  const form = el("form", { className: "panel set" }, el("p", { textContent: "Tu es connecté. Choisis le nom que les autres joueurs verront dans le chat. Il ne pourra plus changer." }), l1, msg, go,
+    el("button", { type: "button", className: "lien", textContent: "Se déconnecter", onclick: quitter }));
+  form.onsubmit = async e => {
+    e.preventDefault(); msg.textContent = ""; const p = ps.value.trim();
+    if (!okPseudo(p)) { msg.textContent = PSEUDO_AIDE; return; }
+    go.disabled = true;
+    const { error } = await sb.rpc("choisir_pseudo", { p }); go.disabled = false;
+    if (error) { msg.textContent = /profiles_pseudo|duplicate/.test(error.message) ? PSEUDO_PRIS : errText(error); return; }
+    await checkAdmin(); route();
+  };
+  app.replaceChildren(el("h1", { textContent: "Choisis ton pseudo" }), el("div", { style: "height:12px" }), form, credit()); ps.focus();
+}
+/* moyens de connexion du compte : adresse mail et Google */
+function accesPanel() {
+  const msg = el("p", { className: "old", role: "alert", textContent: retour.erreur || "" }), g = (user.app_metadata?.providers || []).includes("google") || (user.identities || []).some(i => i.provider === "google");
+  const mail = (user.email || "").endsWith("@freekama.app") ? "" : user.email;
+  if (!g && !authCfg?.google && !mail) return null;
+  return el("section", { className: "panel set" }, el("h2", { textContent: "Se connecter à ce compte" }),
+    el("p", { className: "sub", textContent: mail ? "Adresse mail : " + mail : "Aucune adresse mail : tu te connectes avec ton pseudo." }),
+    g ? el("p", { className: "peux", textContent: "Compte Google lié." }) : authCfg?.google ? googleBtn("Lier mon compte Google", o => sb.auth.linkIdentity(o), msg) : null, msg);
 }
 function profileView() {
   const msg = el("p", { className: "sub", role: "status" });
@@ -2149,10 +2238,12 @@ function profileView() {
     if (n1.value.length < 8) { msg.textContent = "8 caractères minimum."; return; }
     if (n1.value !== n2.value) { msg.textContent = "Les deux mots de passe sont différents."; return; }
     const { error } = await sb.auth.updateUser({ password: n1.value });
-    msg.textContent = error ? errText(error) : "Mot de passe modifié."; if (!error) { n1.value = n2.value = ""; }
+    msg.textContent = error ? errText(error) : "Mot de passe modifié."; if (!error) { retour.recup = false; n1.value = n2.value = ""; }
   };
-  app.replaceChildren(el("h1", { textContent: "Mon compte" }), el("div", { style: "height:12px" }), head, el("div", { style: "height:16px" }), jobsPanel(), el("div", { style: "height:16px" }), cal, el("div", { style: "height:16px" }), pwForm, msg,
-    el("div", { style: "height:16px" }), el("button", { className: "main", type: "button", textContent: "Se déconnecter", onclick: async () => { await sb.auth.signOut(); await checkAdmin(); location.hash = "#accueil"; route(); } }),
+  const rec = retour.recup, acces = accesPanel(), esp = () => el("div", { style: "height:16px" });
+  if (rec) pwForm.querySelector("h2").textContent = "Choisis ton nouveau mot de passe";
+  app.replaceChildren(el("h1", { textContent: "Mon compte" }), el("div", { style: "height:12px" }), ...(rec ? [pwForm, msg, esp()] : []), head, esp(), jobsPanel(), esp(), cal, esp(), ...(acces ? [acces, esp()] : []), ...(rec ? [] : [pwForm, msg]),
+    el("div", { style: "height:16px" }), el("button", { className: "main", type: "button", textContent: "Se déconnecter", onclick: quitter }),
     admin ? adminPanel() : null, credit());
 }
 const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
