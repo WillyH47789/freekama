@@ -4,162 +4,293 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0b1017">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0f17">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>FreeKama</title>
 <meta name="claude:search" content="FreeKama est un carnet de prix pour Dofus, sombre et moderne. On cherche un objet craftable, on saisit son prix et celui de ses ingrédients, et l'appli calcule le bénéfice après taxe, avec craft en cascade, liste de courses, favoris, Almanax du jour, saisie rapide et lecture d'écran de l'hôtel de vente.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
 <style>
-/* Menu à gauche, bouton Saisie rapide en bas. Fond encre, or réservé aux kamas et aux actions principales. */
-:root{--bg:#0b1017;--surface:#121923;--surface2:#19222f;--line:#243044;--ink:#e8edf5;--mute:#8b98ad;--gold:#ffc53d;--gold-ink:#2a1d00;--gold-text:#ffc53d;--link:#9aabff;--plus:#3ddc97;--plus-bg:#12372c;--minus:#ff8080;--minus-bg:#3b1c20;--glow:rgba(255,197,61,.16);--shadow:0 1px 0 rgba(255,255,255,.03) inset,0 14px 30px -20px rgba(0,0,0,.8);color-scheme:dark;
+/* DA 3.0 : l'encre et l'or du logo. Coin coupé en haut à droite, comme la flèche du K. Or réservé aux kamas et aux actions. */
+:root{--bg:#0a0f17;--surface:#111a27;--surface2:#1c2737;--line:#27364c;--ink:#eef2f8;--mute:#96a4ba;--gold:#ffc53d;--gold-2:#eeae1c;--gold-ink:#2a1d00;--gold-text:#ffc53d;--link:#ffd676;--plus:#4fe0a2;--plus-bg:#10362b;--minus:#ff8f8a;--minus-bg:#3d1c21;--glow:rgba(255,197,61,.13);--cut:22px;color-scheme:dark;
 --f-t:"Sora",system-ui,sans-serif;--f-b:"Inter",system-ui,sans-serif}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f5f9;--surface:#fff;--surface2:#eef1f6;--line:#dce2ec;--ink:#0f1726;--mute:#5a667a;--gold:#f6b100;--gold-ink:#2a1d00;--gold-text:#8a5a00;--link:#3a4bd1;--plus:#0f7a52;--plus-bg:#dcf5ea;--minus:#c0392b;--minus-bg:#fde4e1;--glow:rgba(246,177,0,.2);--shadow:0 1px 2px rgba(15,23,38,.06),0 16px 30px -24px rgba(15,23,38,.4);color-scheme:light}}
-:root[data-theme="light"]{--bg:#f3f5f9;--surface:#fff;--surface2:#eef1f6;--line:#dce2ec;--ink:#0f1726;--mute:#5a667a;--gold:#f6b100;--gold-ink:#2a1d00;--gold-text:#8a5a00;--link:#3a4bd1;--plus:#0f7a52;--plus-bg:#dcf5ea;--minus:#c0392b;--minus-bg:#fde4e1;--glow:rgba(246,177,0,.2);--shadow:0 1px 2px rgba(15,23,38,.06),0 16px 30px -24px rgba(15,23,38,.4);color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f6;--surface:#fff;--surface2:#e6ebf3;--line:#d3dbe7;--ink:#111a27;--mute:#55637a;--gold-text:#7d5200;--link:#7d5200;--plus:#0b6f49;--plus-bg:#d6f3e6;--minus:#b3302a;--minus-bg:#fde3e0;--glow:rgba(255,197,61,.32);color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef1f6;--surface:#fff;--surface2:#e6ebf3;--line:#d3dbe7;--ink:#111a27;--mute:#55637a;--gold-text:#7d5200;--link:#7d5200;--plus:#0b6f49;--plus-bg:#d6f3e6;--minus:#b3302a;--minus-bg:#fde3e0;--glow:rgba(255,197,61,.32);color-scheme:light}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-b)}
-h1,h2,h3{font-family:var(--f-t);text-wrap:balance;margin:0;line-height:1.15;letter-spacing:-.01em}
-h1{font-size:26px}h2{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-b)}
+h1,h2,h3{font-family:var(--f-t);text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(28px,4vw,38px);font-weight:800}h2{font-size:19px;font-weight:700}
 a{color:var(--link)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-input,select,button{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0}
+input,select,button{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
 input:focus,select:focus{border-color:var(--gold)}
-input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;padding:0}
+input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;padding:0}
 button{cursor:pointer;font-weight:600}
 button:hover:not(:disabled){border-color:var(--mute)}
 button:disabled{opacity:.5;cursor:default}
-button.main{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
-button.main:hover:not(:disabled){filter:brightness(1.07);border-color:var(--gold)}
-.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.shell{display:grid;grid-template-columns:232px minmax(0,1fr);max-width:1380px;margin:0 auto}
-.nav{position:sticky;top:0;align-self:start;height:100dvh;display:flex;flex-direction:column;gap:2px;padding:18px 14px 18px max(16px,env(safe-area-inset-left,0px));overflow-y:auto}
-.nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:600}
+button.main,.btn.main{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+button.main:hover:not(:disabled){background:var(--gold-2);border-color:var(--gold-2)}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* structure */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.nav{position:sticky;top:0;align-self:start;height:100dvh;display:flex;flex-direction:column;gap:4px;padding:20px 14px 18px max(18px,env(safe-area-inset-left,0px));overflow-y:auto}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:600}
 .nav a:hover{color:var(--ink);background:var(--surface)}
-.nav a[aria-current="page"]{color:var(--gold-text);background:var(--glow)}
-.nav .logo{color:var(--ink);font:800 21px var(--f-t);letter-spacing:-.02em;padding:2px 12px 18px;gap:8px;align-items:baseline}
-.nav .logo b{color:var(--gold)}
-.nav .logo:hover{background:none}
-.ver{font:600 11px var(--f-b);border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--mute)}
+.nav a[aria-current="page"]{color:var(--gold-ink);background:var(--gold)}
+.links{display:flex;flex-direction:column;gap:2px}
+.nav .logo{color:var(--ink);font:800 21px var(--f-t);letter-spacing:-.03em;padding:0 6px 16px;gap:10px}
+.nav .logo:hover{background:none}.nav .logo svg{width:42px;height:42px;flex:none}
+.nav .logo b{color:var(--gold-text)}
+.ver{display:block;font:500 11px var(--f-b);letter-spacing:0;color:var(--mute)}
 .cnt{margin-left:auto;font-size:12px;border-radius:99px;padding:0 8px;background:var(--gold);color:var(--gold-ink)}
+.nav a[aria-current="page"] .cnt{background:var(--gold-ink);color:var(--gold)}
 .cnt:empty{display:none}
-.nav .acct{margin-top:auto}.nav .acct[data-on="1"]{color:var(--plus)}.nav .acct:not([hidden])+.quick{margin-top:6px}.nav .quick{margin-top:auto;justify-content:center;background:var(--gold);color:var(--gold-ink)}
-.nav .quick:hover{background:var(--gold);color:var(--gold-ink);filter:brightness(1.07)}
-.nav .quick[aria-current="page"]{background:var(--gold);color:var(--gold-ink);box-shadow:0 0 0 3px var(--glow)}
-.nav .quick[data-live="1"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--plus);box-shadow:0 0 0 3px var(--plus-bg)}
-.content{min-width:0;padding-left:8px;padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 48px}
+.nav .acct{margin-top:auto}.nav .acct[data-on="1"]{color:var(--plus)}.nav .acct[aria-current="page"]{color:var(--gold-ink)}
+.nav .quick{justify-content:center;border:1.5px solid var(--gold);color:var(--gold-text)}
+.nav .quick:hover{background:var(--glow)}
+.nav .quick[aria-current="page"]{color:var(--gold-ink)}
+.nav .quick[data-live="1"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--plus)}
+.content{min-width:0;padding-left:14px;padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:20px 56px}
 #etat{font-size:13px;color:var(--mute);margin-bottom:10px}#etat:empty{display:none}
-.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:36px 34px;margin-bottom:20px;background:radial-gradient(120% 150% at 90% -30%,var(--glow),transparent 62%),var(--surface);box-shadow:var(--shadow)}
-.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:230px;height:230px;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 0 34px var(--surface2);opacity:.35}
-.hero h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.03em;position:relative}.hero h1 span{color:var(--gold)}
-.hero p{margin:8px 0 0;color:var(--mute);position:relative}
-.home{display:grid;grid-template-columns:2fr 3fr;gap:20px;align-items:start}
-.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0;box-shadow:var(--shadow)}
+.srvbox{display:flex;flex-direction:column;gap:5px;padding:0 6px 16px;font-size:12px;font-weight:600;color:var(--mute)}
+.srvbox select,.srvf select{font-size:14px;font-weight:600;color:var(--ink)}
+.srvf{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mute);max-width:320px}
+.head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}.head p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+
+/* accueil */
+.hero{position:relative;overflow:hidden;background:var(--gold);color:var(--gold-ink);padding:clamp(28px,5vw,56px) clamp(22px,4.5vw,52px);margin-bottom:18px;border-radius:14px;clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%);isolation:isolate}
+.hero .kbig{position:absolute;z-index:-1;right:-30px;top:-46px;height:calc(100% + 130px);width:auto;color:var(--gold-2)}
+.hero h1{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.045em;line-height:1;max-width:11ch}
+.hero p{margin:14px 0 22px;font-weight:500;font-size:17px;max-width:44ch}
+.ask{display:flex;gap:8px;max-width:560px}
+.ask input{flex:1;font-size:17px;padding:14px 16px;background:#fff;color:#111a27;border:2px solid var(--gold-ink)}
+.ask input::placeholder{color:#5b6679}
+.ask button{background:var(--gold-ink);color:var(--gold);border-color:var(--gold-ink);padding-inline:20px}
+.hero :focus-visible{outline-color:var(--gold-ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px;border-block:1px solid var(--line)}
+.facts div{padding:14px 18px;border-left:1px solid var(--line)}.facts div:first-child{border-left:0;padding-left:4px}
+.facts b{display:block;font:800 clamp(20px,2.6vw,30px) var(--f-t);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mute)}
+.home{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
 .panel>h2{margin-bottom:8px}
-a.go{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:170px;text-decoration:none;color:var(--ink);text-align:center;background:linear-gradient(160deg,var(--glow),transparent 70%),var(--surface);border-color:var(--gold)}
-a.go b{font:700 26px var(--f-t)}a.go:hover{filter:brightness(1.08)}
-.rows{list-style:none;margin:12px 0 0;padding:0}
-.rows a,.rows .row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.almt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;color:var(--ink);text-decoration:none;margin-top:10px}
+.almt:hover .name{color:var(--gold-text)}
+.almt .name{font-size:17px}
+
+/* listes, tuiles */
+.rows{list-style:none;margin:10px 0 0;padding:0}
+.rows a,.rows .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .rows a:hover .name{color:var(--gold-text)}
-.ic{display:inline-block;width:var(--s,56px);height:var(--s,56px);flex:none;border-radius:12px;background-color:var(--surface2);background-size:2000% 2000%;background-repeat:no-repeat}
-.name{font-weight:600;overflow-wrap:anywhere}.sub{font-size:13px;color:var(--mute)}
-.gain{font-variant-numeric:tabular-nums;font-weight:700;border-radius:99px;padding:3px 11px;text-align:right;white-space:nowrap;font-size:13px}
+.ic{display:inline-block;width:var(--s,56px);height:var(--s,56px);flex:none;border-radius:10px;background-color:var(--surface2);background-size:2000% 2000%;background-repeat:no-repeat}
+.jic{display:inline-block;width:var(--s,40px);height:var(--s,40px);flex:none;background-image:url(img/metiers.png);background-repeat:no-repeat}
+.sic{display:inline-block;width:28px;height:28px;flex:none;background-image:url(img/stats.png);background-repeat:no-repeat}
+.name{font-weight:600;overflow-wrap:break-word}.sub{font-size:13px;color:var(--mute)}
+.gain{font-variant-numeric:tabular-nums;font-weight:700;border-radius:6px;padding:3px 9px;text-align:right;white-space:nowrap;font-size:13px}
 .plus{color:var(--plus);background:var(--plus-bg)}.minus{color:var(--minus);background:var(--minus-bg)}.zero{color:var(--mute);background:var(--surface2)}
-.search{width:100%;font-size:17px;padding:14px 16px;margin-bottom:18px;border-radius:14px;background:var(--surface)}
-.split{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.search{width:100%;font-size:17px;padding:15px 18px;margin-bottom:16px;background:var(--surface);border-width:1.5px}
+.split{display:grid;grid-template-columns:228px minmax(0,1fr);gap:18px;align-items:start}
 .filters{display:flex;flex-direction:column;gap:14px}
 .filters label,.set label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
-label.chk input{width:auto!important;flex:none;margin:0}
+label.chk input{width:18px!important;flex:none;margin:0}
 label.chk{display:flex!important;flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important}
 .lv{display:flex;gap:8px}.lv input{width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:12px}
-.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;min-width:0;transition:transform .12s,border-color .12s}
-.tile:hover{border-color:var(--gold);transform:translateY(-2px)}
-.tile .tl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 12px 14px;height:100%;text-decoration:none;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+.tile{position:relative;background:var(--surface);border-radius:12px;min-width:0;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.tile:hover{background:var(--surface2)}
+.tile .tl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px 12px 14px;height:100%;text-decoration:none;color:var(--ink)}
+.tile .tl:focus-visible{outline-offset:-3px}
 .tile .gain{margin-top:auto}
-.star{position:absolute;top:6px;right:6px;border:0;background:transparent;font-size:20px;line-height:1;padding:4px 6px;color:var(--gold-text)}
+.star{position:absolute;top:6px;left:6px;border:0;background:transparent;font-size:20px;line-height:1;padding:6px 8px;color:var(--gold-text)}
 .more{margin:18px auto 0;display:block}
-.fiche{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;margin-top:10px}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px 10px 10px;background:var(--surface);border-radius:10px;color:var(--ink);text-decoration:none}
+.prow:hover{background:var(--surface2)}
+.prow .p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.prow .p b{display:block;font-size:16px;color:var(--gold-text)}.prow .p b.none{color:var(--mute);font-weight:500;font-size:14px}
+
+/* métiers */
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.job{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:18px 16px;background:var(--surface);border-radius:12px;color:var(--ink);text-decoration:none;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.job:hover{background:var(--surface2)}.job:focus-visible{outline-offset:-3px}
+.job b{display:block;font:700 17px var(--f-t);letter-spacing:-.02em}
+.xpbar{height:5px;border-radius:9px;background:var(--surface2);margin-top:8px;overflow:hidden}.xpbar i{display:block;height:100%;background:var(--gold)}
+.job:hover .xpbar{background:var(--line)}
+.jobtop{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-bottom:16px}
+.jobtop h1{margin-bottom:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-bottom:14px}
+.ctl label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+.ctl label.chk{padding-bottom:11px}.ctl input[type=number]{width:104px;font-weight:700;font-size:17px}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:600;background:var(--surface2);border-radius:8px;padding:6px 12px 6px 6px}
+a.tag:hover{background:var(--line)}
+.xp{font-weight:700;color:var(--gold-text)}
+
+/* fiche */
+.fiche{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
 .left{display:flex;flex-direction:column;gap:12px}
 .left .panel{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
-.left .panel .star{top:8px;right:8px}
-.left button,.left input{width:100%}
-.price{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);width:100%}
-.price label:first-child{font-weight:600}
+.left button:not(.star),.left input:not([type=checkbox]){width:100%}
+.price{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);width:100%}
+.price label:first-child,.price .lab{font-weight:600}
 .price input.pi{width:100%;font-size:19px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;border-color:var(--gold);background:var(--bg)}
-.price .age{font-size:12px}.price .chk{font-size:12px;font-weight:500;margin-top:2px}
+.price strong{font:700 21px var(--f-t);letter-spacing:-.02em;color:var(--gold-text);font-variant-numeric:tabular-nums}
+.price strong.none{font:500 15px var(--f-b);letter-spacing:0;color:var(--mute)}
+.price .chk{font-weight:500;margin-top:2px}
 .age.old,.old{color:var(--minus)}
-.right{display:flex;flex-direction:column;gap:16px;min-width:0}
-.diff{border-radius:18px;padding:18px 20px;border:1px solid var(--line)}
-.diff.plus{border-color:transparent}.diff.minus{border-color:transparent}
-.diff strong{display:block;font:800 clamp(30px,5vw,42px) var(--f-t);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.right{display:flex;flex-direction:column;gap:18px;min-width:0}
+.diff{border-radius:12px;padding:20px 22px}
+.diff strong{display:block;font:800 clamp(30px,5vw,46px) var(--f-t);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .diff dl{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0 0;color:var(--ink)}.diff dd{margin:0;font-weight:700}.diff dl div{display:flex;gap:6px}
-.effects{columns:2 200px;padding-left:18px;margin:8px 0}
-.ings{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.effects{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 20px}
+.effects li{display:flex;gap:10px;align-items:center;min-height:30px}.effects li.neg{color:var(--minus)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}
+.ings{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
 .ing{align-items:center;display:flex;flex-direction:column;gap:6px;text-align:center}
+.ing a.name{color:var(--ink);text-decoration:none}.ing a.name:hover{color:var(--gold-text)}
 .ing .sub{font-variant-numeric:tabular-nums}.ing .tot{margin-top:auto}
 .cheap{color:var(--plus);font-size:13px;font-weight:600}
+
+/* tableaux, saisie, compte */
 .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
-.tbl td{padding:8px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle}
 .tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
+.tbl tr.off{opacity:.55}
 .tblw{overflow-x:auto}
-.who{display:flex;align-items:center;gap:10px;min-width:150px;color:var(--ink);text-decoration:none}
+.who{display:flex;align-items:center;gap:10px;min-width:170px;color:var(--ink);text-decoration:none}
+a.who:hover .name{color:var(--gold-text)}
 .qty{width:76px;text-align:right}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.sum{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px}.sum div{display:flex;gap:8px}.sum b{font-variant-numeric:tabular-nums}
-.alm{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
-.offer{display:flex;gap:16px;align-items:center;margin:10px 0}.offer .name{font-size:20px}
+.sum{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px}.sum div{display:flex;gap:8px}.sum b{font-variant-numeric:tabular-nums}.sum b.plus,.sum b.minus,.sum b.zero{background:none}
+.alm{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+.offer{display:flex;gap:20px;align-items:center;margin:16px 0}.offer .name{font:700 22px/1.2 var(--f-t);letter-spacing:-.02em;color:var(--ink)}
 .quickcard{max-width:580px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .quickcard input.big{font-size:30px;text-align:center;width:100%;border-color:var(--gold);font-weight:800;background:var(--bg);font-family:var(--f-t)}
 .prog{width:100%;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.seg{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0 16px}
-.seg a,.seg button{padding:7px 16px;border-radius:9px;color:var(--mute);text-decoration:none;font-weight:600}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg a,.seg button{padding:8px 15px;border:0;background:none;border-radius:7px;color:var(--mute);text-decoration:none;font-weight:600}
 .seg a[aria-current="page"],.seg button.on{background:var(--gold);color:var(--gold-ink)}
-.read{display:flex;flex-direction:column;gap:16px;max-width:920px}
+.qt{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;margin:12px 0 16px}
+.tabs{margin:14px 0}
+.read{display:flex;flex-direction:column;gap:18px;max-width:920px}
 .step{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .bigbtn{font-size:17px;padding:13px 22px}
 .hot{color:var(--minus);font-weight:700}
-.set{display:flex;flex-direction:column;gap:14px;max-width:460px}
-footer{color:var(--mute);font-size:12px;margin-top:34px}
-@media (max-width:760px){
- .shell,.home,.split,.fiche,.alm{grid-template-columns:minmax(0,1fr)}
- .nav{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
- .nav a{white-space:nowrap}.nav a span.t{display:inline}.nav .logo{padding:2px 8px}.nav .acct{margin:0 0 0 auto}.nav .quick{margin:0 0 0 6px}
- .content{padding-left:max(16px,env(safe-area-inset-left,0px))}
- a.go{min-height:110px}.hero{padding:26px 22px}
-}
-[hidden]{display:none!important}
-.srvbox{display:flex;flex-direction:column;gap:4px;padding:0 12px 14px;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-.srvbox select,.srvf select{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
-.srvf{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute);margin-top:14px;max-width:320px}
-.qt{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;margin-bottom:6px}.qt .srvf{margin-top:0}
-.hero .srvf{color:var(--ink)}
-.av{display:inline-flex;align-items:center;justify-content:center;width:var(--s,32px);height:var(--s,32px);border-radius:50%;background:var(--gold) center/cover no-repeat;color:#2a1d00;font:800 calc(var(--s,32px)*.45) var(--f-t);flex:none}
+.set{display:flex;flex-direction:column;gap:14px;max-width:480px}
+.set .rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.set form.bar{align-items:flex-end}
+.av{display:inline-flex;align-items:center;justify-content:center;width:var(--s,32px);height:var(--s,32px);border-radius:50%;background:var(--gold) center/cover no-repeat;color:var(--gold-ink);font:800 calc(var(--s,32px)*.45) var(--f-t);flex:none}
 .avw{display:inline-flex;flex:none}
 .prof{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.prof .stack{gap:8px}
-.btn{display:inline-block;text-decoration:none;text-align:center;border-radius:10px;padding:9px 14px;font-weight:700}
-.set .rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.set form.bar{align-items:flex-end}
-.tabs{margin-bottom:12px}.tabs button.on{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
-@media (max-width:720px){.srvbox{padding:0 4px 0 0;flex-direction:row;align-items:center;font-size:0}.srvbox select{max-width:130px}}
+.btn.arb{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}.btn.arb:hover{border-color:var(--gold)}
+.btn{display:inline-block;text-decoration:none;text-align:center;border-radius:8px;padding:10px 16px;font-weight:700}
+footer{color:var(--mute);font-size:12px;margin-top:38px}
+
+@media (max-width:1080px){.home,.alm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){
+ .shell,.split,.fiche{grid-template-columns:minmax(0,1fr)}
+ .nav{position:static;height:auto;flex-direction:row;align-items:center;gap:8px;overflow:visible;padding:12px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+ .nav .logo{padding:0;font-size:18px;gap:8px}.nav .logo svg{width:36px;height:36px}.ver{display:none}
+ .srvbox{padding:0;font-size:0;gap:0;margin-left:auto}.srvbox select{max-width:112px;padding:8px}
+ .nav .acct{margin:0;padding:6px}.nav .acct span.t{display:none}
+ .links{position:fixed;z-index:5;inset:auto 0 0 0;flex-direction:row;overflow-x:auto;gap:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));scrollbar-width:none}
+ .links a{position:relative;flex:1 0 70px;flex-direction:column;gap:3px;padding:7px 4px;font-size:12px;text-align:center}
+ .links .cnt{position:absolute;top:2px;right:8px;font-size:11px;padding:0 6px}
+ .nav .quick{position:fixed;z-index:5;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--gold);color:var(--gold-ink);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+ .content{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 150px}
+ .hero{clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%)}.hero .kbig{right:-190px;opacity:.7}
+ .plist{grid-template-columns:minmax(0,1fr)}
+ .facts div{padding:12px 10px}
+}
+@media (max-width:460px){.rows a{grid-template-columns:auto minmax(0,1fr)}.rows a>.gain{grid-column:2;justify-self:start}.ctl label:not(.chk){flex:1 1 130px}.ctl input[type=number],.ctl select,.ctl input[type=search]{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs{grid-template-columns:minmax(0,1fr)}.ask button{padding-inline:14px}.offer{gap:14px}.offer .name{font-size:18px}}
+/* alertes, calendrier, chat */
+.alerte{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--plus-bg);border:1px solid var(--plus);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.alerte .gain{background:none;padding:0}
+button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal>.sub{text-align:center}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border-width:1.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.day .ic{background-color:transparent}
+.dn{display:flex;justify-content:space-between;width:100%;padding:0 4px;font-size:13px}
+.day.ok{background:var(--plus-bg);border-color:var(--plus)}.day.ok b{color:var(--plus)}
+.day.ko{background:var(--minus-bg);border-color:var(--minus)}.day.ko b{color:var(--minus)}
+.day.fut{background:none;opacity:.6}
+.day.auj{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--gold)}
+.log{height:min(56dvh,560px);overflow-y:auto;display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.msg{max-width:min(620px,92%)}.msg p{margin:2px 0 0;overflow-wrap:anywhere}
+.msg.moi{align-self:flex-end;background:var(--surface2);border-radius:12px;padding:10px 14px}
+.mh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.msg.moi .mh b{color:var(--gold-text)}
+.mini{border:0;background:none;padding:2px 4px;font-size:12px;color:var(--mute);text-decoration:underline}
+.chips,.found{display:flex;flex-wrap:wrap;gap:8px}.chips:empty,.found:empty,.cform .old:empty{display:none}.msg .chips{margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;text-align:left}
+.citem{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px 8px 8px;color:var(--ink);text-decoration:none}
+.citem:hover{border-color:var(--gold)}
+.cform{display:flex;flex-direction:column;gap:10px}.cform p{margin:0}.cline{display:flex;gap:8px}.cline input{flex:1}
+@media (max-width:460px){.cal{gap:4px}.day{padding:4px 1px 6px}.day .ic{--s:26px!important}.dn{font-size:11px;padding:0 2px}.log{padding:12px;height:52dvh}}
+.prof .btns{justify-content:flex-start}
+/* niveaux de métier et arbre de craft */
+.peux{color:var(--plus);font-size:13px;font-weight:600}
+.nivs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 20px;margin-top:12px}
+.nivs label{display:grid;grid-template-columns:auto minmax(0,1fr) 76px;gap:12px;align-items:center;font-weight:600}
+.nivs input{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.casc{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.toile{height:max(420px,calc(100dvh - 330px));overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:grab;display:flex}
+.toile.tire{cursor:grabbing;user-select:none}
+.tsize{position:relative;flex:none;margin:auto;overflow:hidden}
+.tstage{position:absolute;left:0;top:0;transform-origin:0 0}
+.tstage svg{position:absolute;left:0;top:0}
+.tstage path{fill:none;stroke:var(--line);stroke-width:2.5}
+.tstage path.oui{stroke:var(--plus)}.tstage path.non{stroke:var(--mute);stroke-dasharray:5 5}
+.tstage path.sel{stroke:var(--gold);stroke-width:4;stroke-dasharray:none}
+.joint{position:absolute;transform:translate(-50%,-50%) rotate(45deg);width:34px;height:34px;display:grid;place-items:center;overflow:hidden;background:var(--surface);border:2px solid var(--plus);border-radius:8px}
+.tniv{position:absolute;font-size:13px;line-height:18px;font-weight:700;white-space:nowrap;color:var(--plus)}.tniv.non{color:var(--mute)}
+.joint.non{border-color:var(--mute)}.joint .jic{transform:rotate(-45deg)}.joint.non .jic{filter:grayscale(1)}
+.tnode{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;font-size:12px;line-height:16px;cursor:pointer}
+.tgrp{position:absolute;border:2px solid var(--line);border-radius:16px;background:var(--bg)}
+.tbox{position:relative;display:grid;place-items:center;width:60px;height:60px;flex:none;border-radius:12px;border:2px solid var(--line);background:var(--surface2)}
+.tbox .ic{background-color:transparent}
+.tnode.oui .tbox{border-color:var(--plus);background:var(--plus-bg)}
+.tnode.non .tbox{border-style:dashed;border-color:var(--mute)}.tnode.non .ic{filter:grayscale(1);opacity:.65}.tnode.non .tnom{color:var(--mute)}
+.tnode.fin .tbox{width:84px;height:84px;border-width:3px;clip-path:none}
+.tnode:hover .tbox,.tnode.sel .tbox{border-color:var(--gold);border-style:solid}
+.tnode.sel .tbox{box-shadow:0 0 0 3px var(--glow)}
+.tq{position:absolute;right:-9px;top:-9px;min-width:22px;padding:0 6px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:12px;line-height:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.tnom{font-size:13px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;height:33px}
+.tprix{color:var(--mute);font-weight:500;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tdet{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:12px;min-height:56px}
+.tdet .tn{flex:1 1 220px}.tdet .name{font-size:17px}.tp{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.tp .best{color:var(--gold-text)}
+.tdet .btn{background:var(--surface2);color:var(--ink)}
+.tz{display:flex;gap:6px;margin-left:auto}
+.toile~.leg{margin-top:12px}.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;border:1.5px solid var(--line);vertical-align:-1px}
+.leg .oui::before{background:var(--plus-bg);border-color:var(--plus)}.leg .non::before{background:var(--surface2);border-style:dashed;border-color:var(--mute)}
+@media (max-width:820px){.toile{height:62dvh}.tz{margin-left:0}}
+[hidden],label.chk[hidden]{display:none!important}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil">Free<b>Kama</b> <span class="ver">v2.0.2</span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.0</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
-    <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
-    <a href="#recherche" data-r="recherche"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Recherche</a>
-    <a href="#favoris" data-r="favoris"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoris</a>
-    <a href="#liste" data-r="liste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Liste de courses <span class="cnt" id="nl"></span></a>
-    <a href="#almanax" data-r="almanax"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Almanax</a>
-    <a href="#reglages" data-r="reglages"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Réglages</a>
+    <div class="links">
+      <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+      <a href="#prix" data-r="prix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 7.5v9M9.5 13l5-5.5M11.5 11l3.2 5.5"/></svg>Prix</a>
+      <a href="#recherche" data-r="recherche"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6zM12.5 8.5L4 17l3 3 8.5-8.5"/></svg>Crafts</a>
+      <a href="#metiers" data-r="metiers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V7M19 21V3M3 21h18"/></svg>Métiers</a>
+      <a href="#almanax" data-r="almanax"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Almanax</a>
+      <a href="#favoris" data-r="favoris"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoris<span class="cnt" id="nf"></span></a>
+      <a href="#chat" data-r="chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Chat</a>
+      <a href="#liste" data-r="liste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Courses<span class="cnt" id="nl"></span></a>
+      <a href="#reglages" data-r="reglages" id="reg" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Réglages</a>
+    </div>
     <a class="acct" id="acct" href="#connexion" data-r="connexion" hidden><span class="avw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="t">Connexion</span></a>
-    <a class="quick" href="#saisie" data-r="saisie" data-live="0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Saisie rapide</a>
+    <a class="quick" id="quick" href="#saisie" data-r="saisie" data-live="0" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Saisie rapide</a>
   </nav>
   <div class="content">
     <div id="etat" role="status"></div>
+    <div id="alertes" aria-live="polite"></div>
     <main id="app">Chargement des objets…</main>
   </div>
 </div>
@@ -173,6 +304,7 @@ const el = (tag, props = {}, ...kids) => {
   return n;
 };
 const app = $("#app"), DAY = 864e5;
+app.replaceChildren = (...kids) => Element.prototype.replaceChildren.apply(app, kids.filter(k => k !== null && k !== undefined && k !== false));
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/gi, "oe").replace(/’/g, "'").toLowerCase();
 const fmt = n => Math.round(n);
 const num = n => fmt(n).toLocaleString("fr-FR");
@@ -199,15 +331,16 @@ function icon(id, size) {
 const DEFAULT_SERVERS = [["salar", "Salar"], ["brial", "Brial"], ["rafal", "Rafal"], ["dakal", "Dakal"], ["kourial", "Kourial"], ["mikhal", "Mikhal"], ["hell-mina", "Hell Mina"], ["tylezia", "Tylezia"], ["imagiro", "Imagiro"], ["draconiros", "Draconiros"]].map(([id, nom], i) => ({ id, nom, ordre: (i + 1) * 10 }));
 const LEGACY_SRV = "dakal";   // les prix saisis avant l'arrivée des serveurs appartiennent à Dakal
 let servers = DEFAULT_SERVERS.slice();
-const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], srv: LEGACY_SRV };
+const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], metiers: {}, alm: [], offr: [], srv: LEGACY_SRV };
 const prices = {};               // id -> {p, t, k} pour le serveur choisi
-let sb = null, remote = false, admin = true, user = null, profile = null, lastU = "", pend = new Map(), flushT = 0, acctT = 0;
+let sb = null, remote = false, ready = false, admin = false, user = null, profile = null, lastU = "", pend = new Map(), flushT = 0, acctT = 0;
 let db = null, shards = new Set(), queue = Promise.resolve(), loaded = false, memo = new Map(), unsub = [], dbTimer = 0;
 const LS = "freekama-prix", LP = "freekama-prefs", LV = "freekama-serveurs";
 const lsKey = () => LS + "-" + prefs.srv;
 const price = id => prices[id]?.p || 0;
 const say = t => { $("#etat").textContent = t; };
-const bump = () => memo.clear();
+const memoAll = new Map();   // coûts en cascade sans tenir compte des niveaux de métier
+const bump = () => { memo.clear(); memoAll.clear(); };
 const enqueue = fn => { queue = queue.then(fn).catch(() => say("La dernière modification n'a pas été enregistrée. Recharge la page et recommence.")); };
 const srvName = id => servers.find(s => s.id === id)?.nom || id;
 const fixServer = () => { if (!servers.some(s => s.id === prefs.srv)) prefs.srv = servers[0].id; };
@@ -229,8 +362,8 @@ function restore(withPrices = true) {
 const needAdmin = () => { if (admin) return false; say("Seuls les administrateurs peuvent modifier les prix."); return true; };
 function savePrefs() {
   bump(); updateNav();
-  const local = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, srv: prefs.srv };
-  if (!remote && !db) Object.assign(local, { fav: prefs.fav, liste: prefs.liste, lock: prefs.lock });
+  const local = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, metiers: prefs.metiers, srv: prefs.srv };
+  if (!remote && !db) Object.assign(local, { fav: prefs.fav, liste: prefs.liste, lock: prefs.lock, alm: prefs.alm, offr: prefs.offr });
   else if (remote && !user) local.fav = prefs.fav;
   try { localStorage.setItem(LP, JSON.stringify(local)); } catch {}
   if (remote && user) pushAccount();
@@ -254,7 +387,7 @@ function serverField(label = "Serveur") {
 async function switchServer(id) {
   if (id === prefs.srv) return;
   if (remote && pend.size) await doFlush();
-  prefs.srv = id; savePrefs(); fillServerSelects();
+  prefs.srv = id; loaded = false; savePrefs(); fillServerSelects(); drawAlerts();
   say("Prix du serveur " + srvName(id) + "…");
   await loadPrices();
 }
@@ -304,21 +437,25 @@ async function checkAdmin() {
       sb.from("profiles").select("pseudo,avatar").eq("id", user.id).maybeSingle(),
       sb.from("user_data").select("data").eq("user_id", user.id).maybeSingle()]);
     admin = !a.error && a.data.length > 0; profile = p.data || null;
-    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste"]) if (x[k] !== undefined) prefs[k] = x[k]; }
+    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste", "metiers", "alm", "offr"]) if (x[k] !== undefined) prefs[k] = x[k]; }
     else if (!d.error) pushAccount();
+    if (!admin && !a.error) { prefs.taxe = 2; prefs.perime = 7; }   // réglages réservés aux admins
   } else {
-    prefs.liste = {};
+    prefs.taxe = 2; prefs.perime = 7;
+    prefs.liste = {}; prefs.alm = []; prefs.offr = [];
     try { prefs.fav = JSON.parse(localStorage.getItem(LP) || "{}").fav || []; } catch { prefs.fav = []; }
   }
+  if (user && $("#etat").textContent.startsWith("Connecte-toi")) say("");
   bump(); updateNav(); updateAcct();
 }
 function pushAccount() {
   clearTimeout(acctT);
-  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste };
+  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste, metiers: prefs.metiers, alm: prefs.alm, offr: prefs.offr };
   if (!uid) return;
   acctT = setTimeout(async () => {
     const { error } = await sb.from("user_data").upsert({ user_id: uid, data, updated_at: new Date().toISOString() });
-    if (error) say("Ta liste n'a pas pu être enregistrée. Vérifie ta connexion.");
+    acctT = 0;
+    if (error) say("Tes données n'ont pas pu être enregistrées. Vérifie ta connexion.");
   }, 600);
 }
 const okAvatar = a => typeof a === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a);
@@ -330,6 +467,8 @@ function avatarEl(size) {
   return n;
 }
 function updateAcct() {
+  $("#reg").hidden = !(ready && admin);
+  $("#quick").hidden = !(ready && admin);   // la saisie n'existe que pour les administrateurs
   const a = $("#acct"); if (!a) return;
   a.hidden = !remote;
   a.querySelector("span.t").textContent = !user ? "Connexion" : (profile?.pseudo || "Mon compte") + (admin ? " · admin" : "");
@@ -346,7 +485,7 @@ async function loadPrices() {
   if (remote) {
     try { await fetchPrices(); backup(); say(""); }
     catch { readPrices(); say("Connexion au serveur impossible : derniers prix connus affichés."); }
-    loaded = true; bump(); refresh(); return;
+    loaded = true; bump(); checkAlerts(true); refresh(); return;
   }
   if (db) {
     const c = dbColl();
@@ -363,16 +502,24 @@ async function loadPrices() {
     }, () => { clearTimeout(dbTimer); say("Connexion à la base perdue. Recharge la page avant de saisir des prix."); }));
     return;
   }
-  readPrices(); loaded = true; bump(); refresh();
+  readPrices(); loaded = true; bump(); checkAlerts(true); refresh();
   say("Tes prix sont enregistrés dans ce navigateur.");
 }
 const dbColl = () => prefs.srv === LEGACY_SRV ? "prix" : "prix_" + prefs.srv;
 async function connectRemote() {
   await loadServers();
-  await checkAdmin(); route();
+  await checkAdmin(); ready = true; updateAcct(); route();
   sb.auth.onAuthStateChange((_e, sess) => { if ((sess?.user?.id || null) !== (user?.id || null)) checkAdmin().then(() => route()); });
   await loadPrices(); updateNav();
-  setInterval(async () => { if (document.hidden || pend.size) return; try { await fetchPrices(lastU); refresh(); } catch {} }, 90000);
+  setInterval(async () => { if ((document.hidden && !(canNotify() && prefs.fav.length)) || pend.size) return; try { await fetchPrices(lastU); checkAlerts(true); refresh(); } catch {} }, 90000);
+  // retour sur l'onglet : on relit le compte, pour ne pas écraser ce qui a été coché sur un autre appareil
+  document.addEventListener("visibilitychange", async () => {
+    if (document.hidden || !user || acctT) return;
+    const uid = user.id, { data } = await sb.from("user_data").select("data").eq("user_id", uid).maybeSingle();
+    if (!data || acctT || user?.id !== uid) return;
+    for (const k of ["fav", "liste", "metiers", "alm", "offr"]) if (data.data?.[k] !== undefined) prefs[k] = data.data[k];
+    bump(); updateNav(); if (curRoute === "connexion") calRedraw(); else refresh();
+  });
 }
 async function doFlush() {
   clearTimeout(flushT);
@@ -388,6 +535,7 @@ async function connect() {
   restore(false);
   db = window.claude?.use ? await window.claude.use("db") : null;
   if (!db && await initRemote()) return connectRemote();
+  admin = ready = true; updateAcct(); route();
   fillServerSelects();
   if (db) {
     dbTimer = setTimeout(() => say("La base de données ne répond pas encore. Attends avant de saisir des prix."), 10000);
@@ -406,7 +554,7 @@ function savePrice(id, p, touch = false) {
   if (price(id) === p && !(touch && prices[id])) return;
   if (needAdmin()) return;
   const v = { p, t: Date.now(), k: prices[id]?.k };
-  prices[id] = v; bump();
+  prices[id] = v; bump(); checkAlerts(true);
   if (remote) { remoteWrite(id); return; }
   if (!db) { backup(); return; }
   const key = "s" + (id % 40), c = dbColl();
@@ -449,19 +597,27 @@ function setLock(id, on) {
 }
 
 /* ---------- coûts, taxe, craft en cascade ---------- */
-function cost(id, stack = new Set()) {
-  if (memo.has(id)) return memo.get(id);
+const cost = id => prefs.cascade ? casc(id, false) : { c: price(id) || null, how: price(id) ? "achat" : null };
+/* le moins cher entre achat et craft ; all = true : comme si tous les métiers étaient au niveau */
+function casc(id, all, stack = new Set()) {
+  const cache = all ? memoAll : memo;
+  if (cache.has(id)) return cache.get(id);
   const buy = price(id), rec = DATA.recettes[id];
   let best = { c: buy || null, how: buy ? "achat" : null };
-  if (prefs.cascade && rec && !stack.has(id)) {
+  if (rec && !stack.has(id) && (all || canCraft(id))) {
     stack.add(id);
     let sum = 0, ok = true;
-    for (const [ing, q] of rec) { const r = cost(ing, stack); if (r.c === null) { ok = false; break; } sum += r.c * q; }
+    for (const [ing, q] of rec) { const r = casc(ing, all, stack); if (r.c === null) { ok = false; break; } sum += r.c * q; }
     stack.delete(id);
     if (ok && (best.c === null || sum < best.c)) best = { c: sum, how: "craft" };
   }
-  memo.set(id, best);
+  cache.set(id, best);
   return best;
+}
+function craftSum(id, all) {
+  let c = 0, m = 0;
+  for (const [ing, q] of DATA.recettes[id]) { const r = casc(ing, all); if (r.c === null) m++; else c += r.c * q; }
+  return { c, m };
 }
 function craftCost(id) {
   let c = 0, m = 0;
@@ -479,6 +635,7 @@ const badge = c => c.complete ? el("span", { className: "gain " + tone(c.gain), 
 const sub = it => `${DATA.types[it.type]} · niv. ${it.level}`;
 function hintFor(ing) {
   if (!prefs.cascade || !DATA.recettes[ing]) return "";
+  if (!canCraft(ing)) { const x = craftSum(ing, true); return `Craft : ${jobNeed(ing)} requis` + (x.m ? "" : ` (${kamas(x.c)} l'unité)`); }
   const r = cost(ing), cc = craftCost(ing), buy = price(ing);
   if (r.how === "craft") return `À crafter : ${kamas(r.c)} l'unité` + (buy ? ` (achat : ${kamas(buy)})` : " (pas de prix d'achat)");
   if (buy && cc.m === 0) return `Achat moins cher que le craft (${kamas(cc.c)})`;
@@ -495,20 +652,21 @@ function starBtn(id) {
   return b;
 }
 function setQty(id, q) { if (remote && !user) { say("Connecte-toi pour garder ta liste de courses."); location.hash = "#connexion"; return; } if (q > 0) prefs.liste[id] = q; else delete prefs.liste[id]; savePrefs(); }
-function updateNav() { $("#nl").textContent = Object.keys(prefs.liste).length || ""; }
+function updateNav() { $("#nl").textContent = Object.keys(prefs.liste).length + offrMonths().length || ""; checkAlerts(false); }
 function tile(it, c) {
   return el("div", { className: "tile" },
     el("a", { className: "tl", href: "#objet-" + it.id }, icon(it.id, 64),
       el("span", { className: "name", textContent: it.name }),
       el("span", { className: "sub", textContent: sub(it) }),
       el("span", { className: "sub", textContent: c.sale ? "Prix " + kamas(c.sale) : "Prix 0 kamas" }),
-      badge(c)),
+      craftTag(it.id), badge(c)),
     starBtn(it.id));
 }
 const cascadeBox = () => {
   const i = el("input", { type: "checkbox", checked: prefs.cascade });
   i.onchange = () => { prefs.cascade = i.checked; savePrefs(); refresh(); };
-  return el("label", { className: "chk" }, i, "Craft en cascade");
+  return el("span", { className: "casc" }, el("label", { className: "chk" }, i, "Craft en cascade"),
+    hasLevels() ? null : el("a", { className: "sub", href: user || !remote ? "#connexion" : "#metiers", textContent: "Indique tes niveaux de métier" }));
 };
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 
@@ -517,7 +675,8 @@ const fieldValue = id => num(price(id));
 function updFields(ids) {
   for (const id of ids) {
     const f = $("#p" + id);
-    if (f && f !== document.activeElement && !f.nextSibling.textContent) f.value = fieldValue(id);
+    if (f?.tagName === "STRONG") { f.textContent = price(id) ? kamas(price(id)) : "Pas de prix"; f.className = price(id) ? "" : "none"; }
+    else if (f && f !== document.activeElement && !f.nextSibling.textContent) f.value = fieldValue(id);
     const a = $("#a" + id);
     if (a) { a.textContent = ageText(id); a.className = "age" + (stale(id) ? " old" : ""); }
     const k = $("#k" + id);
@@ -531,6 +690,10 @@ function lockBox(id) {
   return el("label", { className: "chk", title: "La lecture d'écran ne modifiera plus ce prix" }, k, "Garder mon prix");
 }
 function priceField(id, label) {
+  if (!admin) {
+    queueMicrotask(() => updFields([id]));
+    return el("div", { className: "price" }, el("span", { className: "lab", textContent: label }), el("strong", { id: "p" + id }), el("span", { id: "a" + id }));
+  }
   const input = el("input", { id: "p" + id, className: "pi", inputMode: "decimal", autocomplete: "off", value: fieldValue(id) });
   const err = el("span", { className: "old" }), age = el("span", { id: "a" + id });
   input.addEventListener("focus", () => input.select());
@@ -540,18 +703,644 @@ function priceField(id, label) {
     if (p === null) { err.textContent = "Écris un nombre : 12500, 12k, 1,5m ou 5000/10."; return; }
     err.textContent = ""; savePrice(id, p, true); refresh();
   });
-  if (!admin) { input.readOnly = true; input.title = "Seul l'administrateur modifie les prix"; }
+
   const l = el("div", { className: "price" }, el("label", { htmlFor: "p" + id, textContent: label }), input, err, age, lockBox(id));
   queueMicrotask(() => updFields([id]));
   return l;
 }
 
+/* ---------- icônes des caractéristiques ---------- */
+const STATS = 32;   // nombre de cases de img/stats.png
+const STAT_RULES = [
+  [/esquive pa\b/, 22], [/esquive pm\b/, 23], [/retrait pa\b/, 24], [/retrait pm\b/, 25],
+  [/resistances? critiques?/, 15], [/dommages? critiques?/, 14], [/resistances? poussee/, 27], [/dommages? poussee/, 26],
+  [/puissance pieges?/, 30], [/dommages? pieges?/, 29], [/dommages? d'armes?/, 31], [/renvoi/, 28],
+  [/\b(neutre)\b/, 4], [/\b(terre|force)\b/, 0], [/\b(feu|intelligence)\b/, 1], [/\b(eau|chance)\b/, 2], [/\b(air|agilite)\b/, 3],
+  [/vitalite|points? de vie/, 5], [/sagesse/, 6], [/critique/, 11], [/\bpa\b/, 7], [/\bpm\b/, 8], [/portee/, 9], [/invocations?/, 10],
+  [/puissance/, 12], [/prospection/, 17], [/initiative/, 18], [/\bpods?\b/, 19], [/fuite/, 20], [/tacle/, 21], [/\bsoins?\b/, 16], [/^dommages?$/, 13]];
+function statIcon(text) {
+  const t = norm(text), m = t.match(/^(?:rend )?[-+]?\d+(?: a [-+]?\d+)?\s*%?\s*(.+)$/);
+  const hit = m && m[1].length < 40 && !/chances? de/.test(m[1]) && STAT_RULES.find(r => r[0].test(m[1]));
+  const n = el("span", { className: "sic" });
+  n.setAttribute("aria-hidden", "true");
+  if (hit) { n.style.backgroundSize = STATS * 100 + "% 100%"; n.style.backgroundPosition = hit[1] / (STATS - 1) * 100 + "% 0"; }
+  else n.style.background = "none";
+  return n;
+}
+const effectList = eff => el("ul", { className: "effects" }, ...eff.map(e => el("li", { className: /^-\d/.test(e) ? "neg" : "" }, statIcon(e), el("span", { textContent: e }))));
+
+/* ---------- métiers et XP ---------- */
+let MET = { metiers: [], r: {} };   // r : objet -> [n° de métier, ratio d'XP en %]
+const usedBy = new Map();           // ingrédient -> recettes qui l'utilisent
+const jobOf = id => MET.r[id] ? MET.r[id][0] : -1;
+const jobReal = j => j >= 0 && MET.metiers[j] !== "Base";
+const jobName = j => MET.metiers[j] === "Base" ? "Sans métier" : MET.metiers[j];
+const jobLevel = j => Math.min(200, Math.max(1, prefs.metiers?.[MET.metiers[j]] || 1));
+const jobHash = j => "#metier-" + slug(jobName(j));
+const clampLv = (v, d) => Number.isFinite(v) && v ? Math.min(200, Math.max(1, Math.round(v))) : d;
+const xpTotal = lv => 10 * lv * (lv - 1);   // XP cumulée pour atteindre un niveau de métier
+function craftXp(id, lv) {
+  const L = items.get(id).level;
+  if (lv < L || lv - 100 > L) return 0;
+  return Math.floor(20 * L / (Math.pow(lv - L, 1.1) / 10 + 1) * MET.r[id][1] / 100);
+}
+function craftsTo(id, lv, goal) {
+  let xp = xpTotal(lv), n = 0;
+  const end = xpTotal(goal);
+  while (xp < end) {
+    const g = craftXp(id, lv);
+    if (!g || n > 20000) return null;
+    xp += g; n++;
+    while (lv < 200 && xp >= xpTotal(lv + 1)) lv++;
+  }
+  return n;
+}
+function jobIcon(j, size) {
+  const n = el("span", { className: "jic" });
+  n.style.setProperty("--s", size + "px"); n.setAttribute("aria-hidden", "true");
+  if (jobReal(j)) { n.style.backgroundSize = MET.metiers.length * 100 + "% 100%"; n.style.backgroundPosition = j / (MET.metiers.length - 1) * 100 + "% 0"; }
+  else { n.style.background = "var(--surface2)"; n.style.borderRadius = "10px"; }
+  return n;
+}
+function metiersView() {
+  const count = MET.metiers.map(() => 0);
+  for (const it of craft) if (jobOf(it.id) >= 0) count[jobOf(it.id)]++;
+  const order = MET.metiers.map((_, j) => j).sort((a, b) => jobReal(b) - jobReal(a));
+  app.replaceChildren(el("div", { className: "head" }, el("div", {}, el("h1", { textContent: "Métiers" }),
+    el("p", { textContent: "Choisis un métier, indique ton niveau : tu vois l'XP de chaque craft, combien il en faut et ce que ça coûte." }))),
+    el("div", { className: "jobs" }, ...order.map(j => {
+      const lv = jobLevel(j), real = jobReal(j), bar = el("i");
+      bar.style.width = lv / 2 + "%";
+      return el("a", { className: "job", href: jobHash(j) }, jobIcon(j, 56), el("span", {}, el("b", { textContent: jobName(j) }),
+        el("span", { className: "sub", textContent: `${num(count[j])} objets` + (real ? ` · niv. ${lv}` : "") }),
+        real ? el("div", { className: "xpbar" }, bar) : null));
+    })), credit());
+  refresh = () => {};
+}
+const jobF = { tab: "objets", sort: "xp", mine: true, q: "", goal: {} };
+function metierView(j) {
+  const real = jobReal(j), list = craft.filter(it => jobOf(it.id) === j);
+  let limit = 40;
+  const body = el("div"), more = el("button", { className: "more", type: "button", textContent: "Voir plus", onclick: () => { limit += 40; fill(); } });
+  const lvIn = el("input", { type: "number", min: 1, max: 200, id: "joblv", value: jobLevel(j) });
+  const goalIn = el("input", { type: "number", min: 2, max: 200, id: "jobgoal" });
+  const goal = () => Math.min(200, Math.max(jobLevel(j) + 1, jobF.goal[j] || (jobF.tab === "plan" ? 200 : 0)));
+  const sorts = { xp: "XP gagnée", kxp: "Kamas par XP", gain: "Bénéfice", niv: "Niveau", nom: "Nom" };
+  const sort = el("select", { id: "jobsort" }, ...Object.entries(sorts).filter(([k]) => real || !/xp/.test(k)).map(([v, t]) => el("option", { value: v, textContent: t })));
+  sort.value = real ? jobF.sort : /xp/.test(jobF.sort) ? "niv" : jobF.sort;
+  const mine = el("input", { type: "checkbox", id: "jobmine", checked: jobF.mine });
+  const q = el("input", { type: "search", id: "jobq", value: jobF.q, placeholder: "Nom de l'objet" });
+  goalIn.value = goal();
+  lvIn.onchange = () => { prefs.metiers = { ...prefs.metiers, [MET.metiers[j]]: clampLv(+lvIn.value, jobLevel(j)) }; lvIn.value = jobLevel(j); goalIn.value = goal(); savePrefs(); limit = 40; fill(); };
+  goalIn.onchange = () => { jobF.goal[j] = clampLv(+goalIn.value, 0); goalIn.value = goal(); fill(); };
+  sort.onchange = () => { jobF.sort = sort.value; limit = 40; fill(); };
+  mine.onchange = () => { jobF.mine = mine.checked; limit = 40; fill(); };
+  q.oninput = () => { jobF.q = q.value; limit = 40; fill(); };
+  const only = { objets: [] };
+  const tabs = el("div", { className: "seg", style: "margin-bottom:14px" }, ...[["objets", "Objets"], ["plan", "Plan le moins cher"]].map(([k, t]) => {
+    const b = el("button", { type: "button", textContent: t }); b.dataset.k = k;
+    b.onclick = () => { jobF.tab = k; goalIn.value = goal(); fill(); }; return b;
+  }));
+  function fill() {
+    const plan = real && jobF.tab === "plan";
+    for (const b of tabs.children) { const on = b.dataset.k === (plan ? "plan" : "objets"); b.className = on ? "on" : ""; b.setAttribute("aria-pressed", on); }
+    for (const n of only.objets) if (n) n.hidden = plan;
+    if (plan) { more.hidden = true; body.replaceChildren(planPanel(list, jobLevel(j), goal())); return; }
+    const lv = jobLevel(j), words = norm(jobF.q).split(/\s+/).filter(Boolean), by = sort.value;
+    const rows = list.filter(it => words.every(w => it.key.includes(w)) && (!real || !jobF.mine || it.level <= lv)).map(it => {
+      const c = calc(it.id), xp = real ? craftXp(it.id, lv) : 0, net = c.complete ? c.gain : c.missing ? null : -c.cost;
+      return { it, c, xp, net, kxp: xp && net !== null ? net / xp : null };
+    });
+    const low = v => v ?? -Infinity;
+    const cmp = { xp: (a, b) => b.xp - a.xp || b.it.level - a.it.level, kxp: (a, b) => low(b.kxp) - low(a.kxp) || b.xp - a.xp || 0, gain: (a, b) => low(b.c.gain) - low(a.c.gain) || b.it.level - a.it.level || 0,
+      niv: (a, b) => b.it.level - a.it.level, nom: (a, b) => a.it.name.localeCompare(b.it.name, "fr") };
+    rows.sort(cmp[by]);
+    const th = (t, n = true) => el("th", { className: n ? "n" : "", textContent: t });
+    body.replaceChildren(el("p", { className: "sub", textContent: rows.length ? `${num(rows.length)} objet(s)` : "Aucun objet ici. Augmente ton niveau ou décoche le filtre." }),
+      rows.length ? el("div", { className: "tblw panel", style: "padding:6px 12px" }, el("table", { className: "tbl" },
+        el("thead", {}, el("tr", {}, th("Objet", false), th("Niveau"), real && th("XP par craft"), real && th("Crafts pour niv. " + goal()), th("Coût du craft"), th("Bénéfice"), real && th("Kamas par XP"))),
+        el("tbody", {}, ...rows.slice(0, limit).map(({ it, c, xp, kxp }) => {
+          const can = !real || it.level <= lv, n = real && can && lv < 200 ? craftsTo(it.id, lv, goal()) : null;
+          return el("tr", { className: can ? "" : "off" },
+            el("td", {}, el("a", { className: "who", href: "#objet-" + it.id }, icon(it.id, 40), el("span", { className: "name", textContent: it.name }))),
+            el("td", { className: "n", textContent: it.level }),
+            real && el("td", { className: "n xp", textContent: can ? num(xp) : "—" }),
+            real && el("td", { className: "n", textContent: n === null ? "—" : num(n) }),
+            el("td", { className: "n", textContent: c.missing ? `${c.missing} prix manquant${c.missing > 1 ? "s" : ""}` : kamas(c.cost) }),
+            el("td", { className: "n" }, badge(c) || "—"),
+            real && el("td", { className: "n", textContent: kxp === null ? "—" : signed(kxp) }));
+        })))) : "");
+    more.hidden = rows.length <= limit;
+  }
+  app.replaceChildren(el("div", { className: "jobtop" }, jobIcon(j, 76), el("div", {}, el("h1", { textContent: jobName(j) }), el("a", { href: "#metiers", textContent: "Tous les métiers" }))), real && tabs,
+    el("div", { className: "ctl" }, real && el("label", {}, "Ton niveau", lvIn), real && el("label", {}, "Niveau visé", goalIn), only.objets[0] = el("label", {}, "Trier par", sort), only.objets[1] = el("label", {}, "Chercher", q),
+      only.objets[2] = real && el("label", { className: "chk" }, mine, "Seulement ce que je peux crafter")),
+    body, more,
+    real ? el("p", { className: "sub", textContent: "XP estimée, sans bonus (Almanax, guilde…). « Kamas par XP » : bénéfice si tu revends ; sans prix de vente, seul le coût du craft est compté." }) : null, credit());
+  refresh = fill; fill();
+}
+
+/* ---------- prix de tous les objets, composants compris ---------- */
+const priceF = { q: "", scope: "tout", type: "", sort: "nom", known: true };
+function priceRow(it) {
+  const p = price(it.id);
+  return el("a", { className: "prow", href: "#objet-" + it.id }, icon(it.id, 48),
+    el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) })),
+    el("span", { className: "p" }, el("b", { className: p ? "" : "none", textContent: p ? kamas(p) : "Pas de prix" }), p ? el("span", { className: "sub" + (stale(it.id) ? " old" : ""), textContent: ageText(it.id).replace("Relevé ", "") }) : null));
+}
+function priceView() {
+  let limit = 60;
+  const listEl = el("div", { className: "plist" }), count = el("p", { className: "sub" });
+  const more = el("button", { className: "more", type: "button", textContent: "Voir plus", onclick: () => { limit += 60; fill(); } });
+  const search = el("input", { type: "search", className: "search", id: "pq", value: priceF.q, placeholder: "Un objet ou un composant, par exemple laine de bouftou" });
+  search.setAttribute("aria-label", "Chercher un prix");
+  search.oninput = () => { priceF.q = search.value; limit = 60; fill(); };
+  const all = [...items.values()], scopes = { tout: "Tout", comp: "Composants", craft: "Objets à crafter" };
+  const inScope = it => priceF.scope === "tout" || (priceF.scope === "comp" ? usage.has(it.id) : !!DATA.recettes[it.id]);
+  const seg = el("div", { className: "seg" }, ...Object.entries(scopes).map(([k, t]) => {
+    const b = el("button", { type: "button", textContent: t, className: priceF.scope === k ? "on" : "" });
+    b.setAttribute("aria-pressed", priceF.scope === k);
+    b.onclick = () => { priceF.scope = k; limit = 60; for (const x of seg.children) { x.className = x === b ? "on" : ""; x.setAttribute("aria-pressed", x === b); } fill(); };
+    return b;
+  }));
+  const opt = ([v, t]) => el("option", { value: v, textContent: t });
+  const type = el("select", { id: "ptype" }, opt(["", "Toutes les catégories"]), ...[...new Set(all.map(i => i.type))].map(t => [t, DATA.types[t]]).sort((a, b) => a[1].localeCompare(b[1], "fr")).map(opt));
+  type.value = priceF.type; type.onchange = () => { priceF.type = type.value; limit = 60; fill(); };
+  const sort = el("select", { id: "psort" }, ...[["nom", "Nom (A à Z)"], ["cher", "Du plus cher au moins cher"], ["bas", "Du moins cher au plus cher"], ["recent", "Relevé récemment"]].map(opt));
+  sort.value = priceF.sort; sort.onchange = () => { priceF.sort = sort.value; limit = 60; fill(); };
+  const known = el("input", { type: "checkbox", id: "pknown", checked: priceF.known });
+  known.onchange = () => { priceF.known = known.checked; limit = 60; fill(); };
+  function fill() {
+    const words = norm(priceF.q).split(/\s+/).filter(Boolean);
+    const found = all.filter(it => words.every(w => it.key.includes(w)) && inScope(it) && (priceF.type === "" || it.type === +priceF.type));
+    const res = priceF.known ? found.filter(it => price(it.id)) : found, hidden = found.length - res.length;
+    const by = { nom: (a, b) => a.name.localeCompare(b.name, "fr"), cher: (a, b) => price(b.id) - price(a.id), bas: (a, b) => (price(a.id) || Infinity) - (price(b.id) || Infinity) || 0, recent: (a, b) => (prices[b.id]?.t || 0) - (prices[a.id]?.t || 0) };
+    res.sort(by[priceF.sort]);
+    count.textContent = !loaded ? "Chargement des prix…" : res.length ? `${num(res.length)} prix` + (hidden ? ` · ${num(hidden)} objets sans prix masqués` : "")
+      : hidden ? `Aucun prix relevé pour cette recherche (${num(hidden)} objets sans prix). Décoche « Avec un prix seulement » pour les voir.` : "Aucun objet ne correspond. Vérifie l'orthographe ou change de catégorie.";
+    if (loaded && res.length && !priceF.known) count.textContent = `${num(res.length)} objets`;
+    listEl.replaceChildren(...res.slice(0, limit).map(priceRow));
+    more.hidden = res.length <= limit;
+  }
+  app.replaceChildren(el("div", { className: "head" }, el("div", {}, el("h1", { textContent: "Prix" }), el("p", { textContent: `Le prix à l'unité de chaque objet et composant sur ${srvName(prefs.srv)}.` }))),
+    search, el("div", { className: "ctl" }, seg, el("label", {}, "Catégorie", type), el("label", {}, "Trier par", sort), el("label", { className: "chk" }, known, "Avec un prix seulement")),
+    count, listEl, more, credit());
+  refresh = fill; fill();
+}
+
+/* ---------- morceaux communs aux fiches ---------- */
+function infoPanel(id) {
+  const it = items.get(id), info = el("div", { className: "panel" }, el("h1", { textContent: it.name }), el("div", { className: "sub", textContent: sub(it) }));
+  const j = DATA.recettes[id] ? jobOf(id) : -1;
+  if (j >= 0) {
+    const lv = jobLevel(j), real = jobReal(j);
+    info.append(el("div", { className: "meta" }, el("a", { className: "tag", href: jobHash(j) }, jobIcon(j, 30), jobName(j)),
+      real ? el("span", {}, lv >= it.level ? el("span", {}, el("span", { className: "xp", textContent: num(craftXp(id, lv)) + " XP" }), ` par craft à ton niveau ${lv}. `, el("span", { className: "peux", textContent: "Tu peux le crafter." })) : prefs.metiers?.[MET.metiers[j]] ? `Demande le niveau ${it.level} (tu es niveau ${lv})` : el("span", {}, `Demande le niveau ${it.level}. `, el("a", { href: jobHash(j), textContent: "Indique ton niveau" }))) : null));
+  }
+  if (remote) info.append(el("div", { className: "meta" }, el("button", { type: "button", textContent: "Partager dans le chat", onclick: () => shareItem(id) })));
+  const add = () => {
+    const [desc, eff, pods] = INFOS[id] || ["", [], null];
+    if (desc) info.append(el("p", { textContent: desc }));
+    if (eff.length) info.append(effectList(eff));
+    if (pods !== null) info.append(el("div", { className: "sub", textContent: `Poids : ${pods} pods` }));
+  };
+  if (INFOS) add();
+  else fetch("infos.json").then(r => r.json()).then(d => { INFOS = d; add(); }).catch(() => info.append(el("p", { textContent: "La description n'a pas pu être chargée." })));
+  return info;
+}
+function usedPanel(id) {
+  const ids = usedBy.get(id) || [];
+  if (!ids.length) return null;
+  let limit = 8;
+  const list = el("ol", { className: "rows" }), more = el("button", { className: "more", type: "button", textContent: "Voir plus", onclick: () => { limit += 20; fill(); } });
+  const fill = () => {
+    const res = ids.map(x => [items.get(x), calc(x)]).sort((a, b) => (b[1].gain ?? -Infinity) - (a[1].gain ?? -Infinity) || b[0].level - a[0].level || 0);
+    list.replaceChildren(...res.slice(0, limit).map(([it, c]) => el("li", {}, el("a", { href: "#objet-" + it.id }, icon(it.id, 40),
+      el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) })), badge(c) || ""))));
+    more.hidden = res.length <= limit;
+  };
+  fill();
+  return el("section", { className: "panel" }, el("h2", { textContent: `Utilisé dans ${ids.length} recette${ids.length > 1 ? "s" : ""}` }), list, more);
+}
+function resourceView(id) {
+  app.replaceChildren(el("div", { className: "fiche" },
+    el("div", { className: "left" }, el("div", { className: "panel" }, icon(id, 150)), el("div", { className: "panel" }, priceField(id, "Prix à l'unité"))),
+    el("div", { className: "right" }, infoPanel(id), usedPanel(id) || "")), credit());
+  refresh = () => updFields([id]);
+}
+
+/* ---------- plan de montée de métier : à chaque niveau, le craft le moins cher par XP ---------- */
+function levelPlan(list, lv, goal) {
+  const pool = list.map(it => { const c = calc(it.id); return c.missing ? null : { it, net: c.cost }; }).filter(Boolean);
+  const steps = [];
+  let xp = xpTotal(lv), total = 0, n = 0;
+  while (lv < goal) {
+    let best = null, bx = 0;
+    for (const o of pool) {
+      const g = craftXp(o.it.id, lv);
+      if (g > 0 && (!best || o.net / g < best.net / bx || (o.net / g === best.net / bx && g > bx))) { best = o; bx = g; }
+    }
+    if (!best) break;
+    const k = Math.ceil((xpTotal(lv + 1) - xp) / bx), from = lv, last = steps[steps.length - 1];
+    xp += k * bx; total += k * best.net; n += k;
+    while (lv < goal && xp >= xpTotal(lv + 1)) lv++;
+    if (last?.it === best.it) { last.n += k; last.to = lv; last.net += k * best.net; }
+    else steps.push({ it: best.it, n: k, from, to: lv, net: k * best.net });
+  }
+  return { steps, lv, total, n };
+}
+function planPanel(list, lv, goal) {
+  if (lv >= 200) return el("p", { textContent: "Tu es déjà niveau 200 : rien à monter." });
+  const p = levelPlan(list, lv, goal), th = (t, n = true) => el("th", { className: n ? "n" : "", textContent: t });
+  const stop = p.lv < goal ? el("p", { className: "old", textContent: `Le plan s'arrête au niveau ${p.lv} : aucun craft utile n'a tous ses prix d'ingrédients.` }) : null;
+  if (!p.steps.length) return stop;
+  const add = el("button", { className: "main", type: "button", textContent: "Ajouter le plan à ma liste" });
+  add.onclick = () => {
+    if (remote && !user) { say("Connecte-toi pour garder ta liste de courses."); location.hash = "#connexion"; return; }
+    for (const s of p.steps) prefs.liste[s.it.id] = (prefs.liste[s.it.id] || 0) + s.n;
+    savePrefs(); add.disabled = true; add.textContent = "Ajouté à ta liste";
+  };
+  return el("div", {},
+    el("div", { className: "facts" },
+      el("div", {}, el("b", { textContent: kamas(p.total) }), el("span", { textContent: "d'ingrédients à prévoir" })),
+      el("div", {}, el("b", { textContent: num(p.n) }), el("span", { textContent: `crafts, du niveau ${lv} au ${p.lv}` })),
+      el("div", {}, el("b", { textContent: kamas(p.total / Math.max(1, xpTotal(p.lv) - xpTotal(lv))) }), el("span", { textContent: "par point d'XP" }))),
+    stop,
+    el("div", { className: "tblw panel", style: "padding:6px 12px;margin-bottom:14px" }, el("table", { className: "tbl" },
+      el("thead", {}, el("tr", {}, th("Niveaux", false), th("À crafter", false), th("Nombre"), th("Coût"))),
+      el("tbody", {}, ...p.steps.map(s => el("tr", {}, el("td", { className: "xp", style: "white-space:nowrap", textContent: s.to !== s.from ? `${s.from} → ${s.to}` : s.from }),
+        el("td", {}, el("a", { className: "who", href: "#objet-" + s.it.id }, icon(s.it.id, 40), el("span", { className: "name", textContent: s.it.name }))),
+        el("td", { className: "n", textContent: num(s.n) }), el("td", { className: "n", textContent: kamas(s.net) })))))),
+    add);
+}
+
+/* ---------- alerte : un favori devient rentable ---------- */
+const LA = "freekama-alertes";
+let al = { etat: {}, liste: [] };
+try { al = { ...al, ...JSON.parse(localStorage.getItem(LA) || "{}") }; } catch {}
+const saveAl = () => { try { localStorage.setItem(LA, JSON.stringify(al)); } catch {} };
+const canNotify = () => "Notification" in window && Notification.permission === "granted";
+/* fire = false : on note seulement l'état actuel (réglage ou favori changé par l'utilisateur) */
+function checkAlerts(fire) {
+  if (!loaded || !DATA) return;
+  const s = prefs.srv, old = al.etat[s] || {}, now = {}, fresh = [];
+  for (const id of prefs.fav) {
+    if (!DATA.recettes[id]) continue;
+    const c = calc(id); now[id] = c.complete && c.gain > 0 ? 1 : 0;
+    if (fire && old[id] === 0 && now[id]) fresh.push(id);
+  }
+  al.etat[s] = now;
+  al.liste = al.liste.filter(a => a.s !== s || (now[a.id] && !fresh.includes(a.id))).concat(fresh.map(id => ({ s, id })));
+  saveAl(); drawAlerts();
+  if (fresh.length && document.hidden && canNotify()) {
+    const body = fresh.slice(0, 4).map(id => `${items.get(id).name} : ${signed(calc(id).gain)}`).join("\n");
+    navigator.serviceWorker?.ready.then(r => r.showNotification("Favori rentable sur " + srvName(s), { body, icon: "icon-192.png", tag: "favori", data: "#favoris" })).catch(() => {});
+  }
+}
+function drawAlerts() {
+  const mine = al.liste.filter(a => a.s === prefs.srv && items.has(a.id));
+  $("#nf").textContent = mine.length || "";
+  const drop = ids => { al.liste = al.liste.filter(a => a.s !== prefs.srv || !ids.includes(a.id)); saveAl(); drawAlerts(); };
+  $("#alertes").replaceChildren(...(mine.length ? [el("div", { className: "alerte" }, el("div", { className: "stack", style: "gap:6px" },
+    ...mine.slice(0, 3).map(a => el("a", { className: "who", href: "#objet-" + a.id }, icon(a.id, 32), el("span", {}, el("span", { className: "name", textContent: items.get(a.id).name }), " est devenu rentable ", badge(calc(a.id)) || ""))),
+    mine.length > 3 ? el("a", { href: "#favoris", textContent: `Et ${mine.length - 3} autre(s) favori(s)` }) : null),
+    el("button", { type: "button", textContent: "J'ai vu", onclick: () => drop(mine.map(a => a.id)) }))] : []));
+}
+function notifyBox() {
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) return null;
+  const n = el("span", { className: "sub" }), b = el("button", { type: "button", textContent: "Me prévenir aussi hors de l'onglet" });
+  const draw = () => { b.hidden = Notification.permission !== "default";
+    n.textContent = canNotify() ? "Notifications activées, tant que FreeKama reste ouvert dans un onglet." : Notification.permission === "denied" ? "Notifications bloquées par ton navigateur : l'alerte s'affiche seulement sur le site." : "L'alerte s'affiche sur le site dès qu'un favori devient rentable."; };
+  b.onclick = async () => { await Notification.requestPermission(); draw(); };
+  draw(); return el("div", { className: "bar", style: "margin:10px 0 14px" }, b, n);
+}
+
+/* ---------- Almanax : jours faits, offrandes du mois ---------- */
+const almDone = d => prefs.alm.includes(d);
+function toggleAlm(d) {
+  if (remote && !user) { say("Connecte-toi pour suivre tes Almanax."); location.hash = "#connexion"; return false; }
+  if (d > today()) return false;
+  prefs.alm = almDone(d) ? prefs.alm.filter(x => x !== d) : [...prefs.alm, d].sort();
+  savePrefs(); return true;
+}
+const monthName = m => new Date(m + "-15T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
+const monthShift = (m, n) => { const t = new Date(m + "-15T12:00:00Z"); t.setUTCMonth(t.getUTCMonth() + n); return t.toISOString().slice(0, 7); };
+const monthDays = m => { const [y, k] = m.split("-").map(Number), n = new Date(Date.UTC(y, k, 0)).getUTCDate(); return Array.from({ length: n }, (_, i) => `${m}-${String(i + 1).padStart(2, "0")}`); };
+/* offrandes encore à faire pour les mois ajoutés à la liste : les jours passés ou cochés sortent tout seuls */
+const monthLeft = m => !ALM ? [] : monthDays(m).filter(d => d >= today() && !almDone(d)).map(d => [d, almOf(d)]).filter(x => x[1] && items.has(x[1][1]));
+const offrMonths = () => prefs.offr.filter(m => m >= today().slice(0, 7));
+const offrDays = () => offrMonths().flatMap(monthLeft);
+function almActions(d, redraw) {
+  const m = d.slice(0, 7), on = prefs.offr.includes(m), left = monthLeft(m).length, done = almDone(d);
+  const b1 = el("button", { type: "button", className: done ? "fait" : "main", textContent: done ? "✓ Almanax fait" : "Marquer comme fait", disabled: d > today() });
+  b1.setAttribute("aria-pressed", done);
+  b1.onclick = () => { if (toggleAlm(d)) redraw(); };
+  const b2 = m < today().slice(0, 7) ? null : el("button", { type: "button", textContent: on ? `Retirer les offrandes de ${monthName(m)}` : `Ajouter les offrandes de ${monthName(m)} à ma liste (${left})`, disabled: !on && !left });
+  if (b2) b2.onclick = () => {
+    if (remote && !user) { say("Connecte-toi pour garder ta liste de courses."); location.hash = "#connexion"; return; }
+    prefs.offr = on ? prefs.offr.filter(x => x !== m) : [...offrMonths(), m].sort(); savePrefs(); redraw();
+  };
+  return el("div", { className: "bar", style: "margin:18px 0 0" }, b1, b2, el("a", { href: "#connexion", textContent: "Mon calendrier" }));
+}
+function almCalendar() {
+  const box = el("section", { className: "panel" });
+  let m = today().slice(0, 7);
+  function fill(focus) {
+    const t = today(), days = monthDays(m), lead = (new Date(days[0] + "T12:00:00Z").getUTCDay() + 6) % 7, past = days.filter(d => d <= t);
+    let run = 0; for (let d = almDone(t) ? t : shift(t, -1); almDone(d); d = shift(d, -1)) run++;
+    const nav = (txt, n) => el("button", { type: "button", textContent: txt, onclick: () => { m = monthShift(m, n); fill(); } });
+    const cells = days.map(d => {
+      const e = ALM && almOf(d), ok = almDone(d), fut = d > t;
+      const c = el("button", { type: "button", className: "day " + (fut ? "fut" : ok ? "ok" : "ko") + (d === t ? " auj" : ""), disabled: fut, title: e ? `${e[2]} × ${e[8]}` : "" },
+        el("span", { className: "dn" }, String(+d.slice(8)), el("b", { textContent: fut ? "" : ok ? "✓" : "✕" })), e ? icon(e[1], 34) : "");
+      c.dataset.d = d;
+      c.setAttribute("aria-label", longDate(d) + (e ? `, ${e[2]} × ${e[8]}` : "") + (fut ? ", à venir" : ok ? ", fait" : ", pas fait"));
+      c.onclick = () => { if (toggleAlm(d)) fill(d); };
+      return c;
+    });
+    box.replaceChildren(el("div", { className: "head", style: "margin-bottom:12px;align-items:center" }, el("h2", { textContent: "Mes Almanax · " + monthName(m) }),
+        el("div", { className: "bar", style: "margin:0" }, nav("Mois précédent", -1), nav("Mois suivant", 1))),
+      el("div", { className: "cal" }, ...["lun", "mar", "mer", "jeu", "ven", "sam", "dim"].map(x => el("span", { className: "sub", textContent: x })), ...Array.from({ length: lead }, () => el("span")), ...cells),
+      el("div", { className: "sum" }, el("div", {}, "Ce mois :", el("b", { textContent: `${past.filter(almDone).length} sur ${past.length}` })),
+        el("div", {}, "Série en cours :", el("b", { textContent: run + (run > 1 ? " jours" : " jour") })),
+        el("div", {}, `En ${m.slice(0, 4)} :`, el("b", { textContent: num(prefs.alm.filter(d => d.startsWith(m.slice(0, 4))).length) }))),
+      el("p", { className: "sub", style: "margin-bottom:0", textContent: "Clique sur un jour pour le cocher : vert, c'est fait ; rouge, ce n'est pas fait." }));
+    if (focus) box.querySelector(`[data-d="${focus}"]`)?.focus();
+  }
+  fill(); return box;
+}
+function offrSection(redraw) {
+  const days = offrDays();
+  if (!days.length) return null;
+  return el("section", { className: "panel", style: "margin-top:16px" }, el("h2", { textContent: "Offrandes Almanax à faire" }),
+    el("div", { className: "bar", style: "margin:10px 0 0" }, ...offrMonths().map(m => el("button", { type: "button", textContent: "Retirer " + monthName(m), onclick: () => { prefs.offr = prefs.offr.filter(x => x !== m); savePrefs(); redraw(); } }))),
+    el("div", { className: "tblw" }, el("table", { className: "tbl" }, el("tbody", {}, ...days.map(([d, e]) => { const c = cost(e[1]).c;
+      return el("tr", {}, el("td", {}, el("a", { className: "who", href: "#objet-" + e[1] }, icon(e[1], 36), el("span", {}, el("span", { className: "name", textContent: `${e[2]} × ${e[8]}` }), el("div", { className: "sub", textContent: longDate(d).replace(/ \d{4}$/, "") })))),
+        el("td", { className: "n", textContent: c === null ? "prix manquant" : kamas(c * e[2]) })); })))));
+}
+
+/* ---------- chat du serveur ---------- */
+const chat = { srv: "", rows: [], busy: false, err: "", full: 0, txt: "", objets: [], draw: null };
+async function chatPull(full) {
+  if (!remote || chat.busy) return;
+  const s = prefs.srv;
+  if (chat.srv !== s) { chat.srv = s; chat.rows = []; full = true; }
+  if (Date.now() - chat.full > 60000) full = true;   // relecture complète : les messages retirés disparaissent
+  chat.busy = true;
+  try {
+    let q = sb.from("messages").select("id,pseudo,txt,objets,created_at").eq("srv", s);
+    if (!full && chat.rows.length) q = q.gt("id", chat.rows[chat.rows.length - 1].id);
+    const { data, error } = await q.order("id", { ascending: false }).limit(100);
+    if (s === prefs.srv) {
+      if (error) chat.err = /messages/.test(error.message || "") && /find|exist/.test(error.message) ? "Le chat n'est pas encore activé sur cette base." : "Le chat ne répond pas. Nouvel essai dans quelques secondes.";
+      else { chat.err = ""; chat.rows = full ? data.reverse() : [...chat.rows, ...data.reverse()].slice(-200); if (full) chat.full = Date.now(); }
+    }
+  } catch { chat.err = "Le chat ne répond pas. Nouvel essai dans quelques secondes."; }
+  chat.busy = false;
+  if (s !== prefs.srv) return chatPull(true);
+  if (curRoute === "chat") chat.draw?.();
+}
+setInterval(() => { if (curRoute === "chat" && !document.hidden) chatPull(); }, 5000);
+function shareItem(id) {
+  if (!chat.objets.includes(id)) chat.objets = [...chat.objets, id].slice(-5);
+  location.hash = "#chat";
+}
+function chatItem(id) {
+  const it = items.get(id), p = price(id);
+  return el("a", { className: "citem", href: "#objet-" + id }, icon(id, 44), el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: p ? kamas(p) : "Pas de prix" })),
+    DATA.recettes[id] ? badge(calc(id)) : null);
+}
+function chatView() {
+  if (!remote) { app.replaceChildren(el("h1", { textContent: "Chat" }), el("p", { className: "sub", textContent: ready ? "Le chat fonctionne seulement sur la version en ligne." : "Connexion…" }), credit()); return; }
+  const title = el("h1"), log = el("div", { className: "log" }), chips = el("div", { className: "chips" }), found = el("div", { className: "found" }), note = el("p", { className: "old", role: "alert" });
+  log.setAttribute("role", "log"); log.tabIndex = 0; log.setAttribute("aria-label", "Messages");
+  let sig = "";
+  const me = profile?.pseudo;
+  const act = (label, ask, fn) => { const b = el("button", { type: "button", className: "mini", textContent: label }); let armed = false;
+    b.onclick = async () => { if (!armed) { armed = true; b.textContent = ask; setTimeout(() => { armed = false; b.textContent = label; }, 4000); return; } const { error } = await fn(); note.textContent = error ? "Action refusée." : ""; await chatPull(true); }; return b; };
+  chat.draw = () => {
+    title.textContent = "Chat " + srvName(prefs.srv);
+    const k = [chat.srv, chat.err, admin, loaded, lastU, chat.rows.map(r => r.id)].join("|");
+    if (k === sig) return;
+    const low = log.scrollHeight - log.scrollTop - log.clientHeight < 60 || !sig; sig = k;
+    const t = today(), when = s => { const d = new Date(s), h = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); return d.toLocaleDateString("en-CA", { timeZone: "Europe/Paris" }) === t ? h : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " " + h; };
+    log.replaceChildren(...(chat.err && !chat.rows.length ? [el("p", { className: "sub", textContent: chat.err })] : !chat.rows.length ? [el("p", { className: "sub", textContent: chat.full ? "Aucun message pour l'instant. Partage le premier bon plan." : "Chargement des messages…" })]
+      : chat.rows.map(r => el("div", { className: "msg" + (r.pseudo === me ? " moi" : "") },
+        el("div", { className: "mh" }, el("b", { textContent: r.pseudo }), el("span", { className: "sub", textContent: when(r.created_at) }),
+          r.pseudo === me || admin ? act("Supprimer", "Confirmer ?", () => sb.from("messages").delete().eq("id", r.id)) : null,
+          admin && r.pseudo !== me ? act("Bloquer", "Bloquer ce compte ?", () => sb.from("chat_muets").insert({ pseudo: r.pseudo.toLowerCase() }).then(x => { drawMuted(); return x; })) : null),
+        r.txt ? el("p", { textContent: r.txt }) : null,
+        r.objets?.some(id => items.has(id)) ? el("div", { className: "chips" }, ...r.objets.filter(id => items.has(id)).map(chatItem)) : null))));
+    if (low) log.scrollTop = log.scrollHeight;
+  };
+  const drawChips = () => chips.replaceChildren(...chat.objets.map(id => { const b = el("button", { type: "button", className: "chip", onclick: () => { chat.objets = chat.objets.filter(x => x !== id); drawChips(); } }, icon(id, 28), items.get(id).name, " ✕"); b.setAttribute("aria-label", "Retirer " + items.get(id).name); return b; }));
+  const muted = el("div");
+  async function drawMuted() {
+    if (!admin) return;
+    const { data } = await sb.from("chat_muets").select("pseudo").order("pseudo");
+    muted.replaceChildren(...(data?.length ? [el("section", { className: "panel", style: "margin-top:16px" }, el("h2", { textContent: "Comptes bloqués dans le chat" }), el("div", { className: "bar", style: "margin:10px 0 0" },
+      ...data.map(x => el("button", { type: "button", textContent: "Débloquer " + x.pseudo, onclick: async () => { await sb.from("chat_muets").delete().eq("pseudo", x.pseudo); drawMuted(); } }))))] : []));
+  }
+  let form;
+  if (!user) form = el("section", { className: "panel" }, el("p", { style: "margin:0 0 12px", textContent: "Tu peux lire le chat. Il faut un compte pour écrire (pseudo et mot de passe, gratuit)." }), el("a", { className: "btn main", href: "#connexion", textContent: "Se connecter ou créer un compte" }));
+  else {
+    const txt = el("input", { type: "text", id: "ctxt", maxLength: 300, value: chat.txt, placeholder: "Ton message, ton bon plan…", autocomplete: "off" });
+    txt.setAttribute("aria-label", "Message"); txt.oninput = () => { chat.txt = txt.value; };
+    const q = el("input", { type: "search", id: "citem", placeholder: "Ajouter un objet" , autocomplete: "off" });
+    q.setAttribute("aria-label", "Ajouter un objet au message");
+    q.oninput = () => {
+      const w = norm(q.value).split(/\s+/).filter(Boolean);
+      const hits = w.length && q.value.trim().length > 1 ? [...items.values()].filter(it => w.every(x => it.key.includes(x))).sort((a, b) => a.name.length - b.name.length).slice(0, 6) : [];
+      found.replaceChildren(...hits.map(it => el("button", { type: "button", className: "chip", onclick: () => { if (chat.objets.length >= 5) { note.textContent = "5 objets maximum par message."; return; } if (!chat.objets.includes(it.id)) chat.objets.push(it.id); q.value = ""; found.replaceChildren(); drawChips(); txt.focus(); } }, icon(it.id, 28), it.name)));
+    };
+    q.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); found.firstChild?.click(); } };
+    const go = el("button", { className: "main", type: "submit", textContent: "Envoyer" });
+    form = el("form", { className: "panel cform" }, chips, el("div", { className: "cline" }, txt, go), q, found, note);
+    form.onsubmit = async e => {
+      e.preventDefault(); note.textContent = "";
+      const body = txt.value.trim();
+      if (!body && !chat.objets.length) { note.textContent = "Écris un message ou ajoute un objet."; return; }
+      go.disabled = true;
+      try {
+        const { error } = await sb.from("messages").insert({ srv: prefs.srv, txt: body, objets: chat.objets });
+        if (error) note.textContent = /trop vite/.test(error.message) ? "Doucement : 8 messages par minute maximum." : /bloque/.test(error.message) ? "Un administrateur t'a bloqué dans le chat." : "Message non envoyé. Vérifie ta connexion et recommence.";
+        else { txt.value = chat.txt = ""; chat.objets = []; drawChips(); log.scrollTop = log.scrollHeight; await chatPull(); }
+      } catch { note.textContent = "Message non envoyé. Vérifie ta connexion et recommence."; }
+      go.disabled = false; txt.focus();
+    };
+    drawChips(); drawMuted();
+  }
+  app.replaceChildren(el("div", { className: "head" }, el("div", {}, title, el("p", { textContent: "Partage un objet, une bonne affaire, une commande. Chaque serveur a son chat, visible par tous." }))), log, form, muted, credit());
+  refresh = () => { if (chat.srv !== prefs.srv) chatPull(true); chat.draw(); };
+  chat.draw(); chatPull();
+}
+
+/* ---------- niveaux de métier : ce que le joueur sait fabriquer ---------- */
+const hasLevels = () => Object.keys(prefs.metiers || {}).length > 0;
+const canCraft = id => { const j = jobOf(id); return !jobReal(j) || jobLevel(j) >= items.get(id).level; };
+const jobNeed = id => `${jobName(jobOf(id))} ${items.get(id).level}`;
+function craftTag(id) {
+  if (!hasLevels() || !DATA.recettes[id]) return null;
+  return canCraft(id) ? el("span", { className: "peux", textContent: "✓ Tu peux le crafter" }) : el("span", { className: "sub", textContent: jobNeed(id) + " requis" });
+}
+function jobsPanel() {
+  const note = el("p", { className: "sub", role: "status", style: "margin:12px 0 0", textContent: "Le craft en cascade ne compte que les ingrédients que tu peux fabriquer avec ces niveaux." });
+  return el("section", { className: "panel" }, el("h2", { textContent: "Mes métiers" }),
+    el("div", { className: "nivs" }, ...MET.metiers.map((m, j) => {
+      if (!jobReal(j)) return null;
+      const i = el("input", { type: "number", min: 1, max: 200, value: jobLevel(j) });
+      i.onfocus = () => i.select();
+      i.onchange = () => { prefs.metiers = { ...prefs.metiers, [m]: clampLv(+i.value, jobLevel(j)) }; i.value = jobLevel(j); savePrefs(); note.textContent = `${m} niveau ${jobLevel(j)} enregistré.`; };
+      return el("label", {}, jobIcon(j, 36), el("span", { textContent: m }), i);
+    })), note);
+}
+
+/* ---------- arbre de craft : page à part, l'objet final en bas, ses ingrédients au-dessus ---------- */
+const treeF = { noms: true, prix: true, res: true };
+const hasTree = id => DATA.recettes[id].some(([i]) => DATA.recettes[i]);
+/* place chaque nœud sans chevauchement : on serre les branches selon leur contour, étage par étage */
+function treeLayout(t, half, gap) {
+  if (t.grp) { const w = Math.ceil(t.grp.length / 2) * (half * 2 + 4) / 2 + 10; t.L = [-w, -w]; t.R = [w, w]; return; }   // deux rangées : occupe aussi l'étage du dessus
+  const w = t.up.length ? half : half + 10;
+  for (const k of t.kids) treeLayout(k, half, gap);
+  const L = [], R = [];
+  t.kids.forEach((k, n) => {
+    k.x = n ? Math.max(...k.L.map((l, d) => R[d] === undefined ? -Infinity : R[d] - l + gap)) : 0;
+    k.L.forEach((l, d) => { L[d] = Math.min(L[d] ?? Infinity, k.x + l); R[d] = Math.max(R[d] ?? -Infinity, k.x + k.R[d]); });
+  });
+  const mid = t.kids.length ? (t.kids[0].x + t.kids[t.kids.length - 1].x) / 2 : 0;
+  for (const k of t.kids) k.x -= mid;
+  t.L = [-w, ...L.map(v => v - mid)]; t.R = [w, ...R.map(v => v - mid)];
+}
+function treeView(root) {
+  let n = 1, zoom = 0, sel = String(root);
+  const stage = el("div", { className: "tstage" }), sizer = el("div", { className: "tsize" }, stage), port = el("div", { className: "toile", tabIndex: 0 }, sizer);
+  port.setAttribute("aria-label", "Arbre de craft");
+  const sum = el("div", { className: "sum", style: "margin:0" }), need = el("p", { className: "sub", style: "margin:6px 0 0" }), det = el("div", { className: "tdet", ariaLive: "polite" });
+  let W = 0, H = 0, byKey = new Map();
+  const build = (id, qty, up) => {
+    const key = [...up, id].join("-"), kids = up.includes(id) ? [] : (DATA.recettes[id] || []).filter(([i]) => treeF.res || DATA.recettes[i]).map(([i, q]) => build(i, q * qty, [...up, id]));
+    const raw = kids.filter(k => !DATA.recettes[k.id]);
+    if (raw.length < 4) return { id, qty, up, key, kids };
+    for (const k of raw) k.line = "g" + key;
+    const at = kids.indexOf(raw[0]), rest = kids.filter(k => DATA.recettes[k.id]);   // 4 ressources ou plus : une seule case groupée
+    rest.splice(Math.min(at, rest.length), 0, { grp: raw, key: "g" + key, kids: [], up: [...up, id] });
+    return { id, qty, up, key, kids: rest };
+  };
+  /* ce que coûte un nœud : achat, craft, et le choix conseillé à tes niveaux */
+  function info(t) {
+    const rec = !!DATA.recettes[t.id] && !t.up.includes(t.id), ok = rec && canCraft(t.id), buy = price(t.id), cr = rec ? craftSum(t.id, !ok) : null;
+    const make = rec && ok && (!t.up.length || !buy || (!cr.m && cr.c < buy));
+    return { rec, ok, buy, cr, make, cls: !rec ? "res" : ok ? "oui" : "non" };
+  }
+  const miss = m => `${m} prix manquant${m > 1 ? "s" : ""}`;
+  function detail() {
+    const t = byKey.get(sel) || byKey.get(String(root)), it = items.get(t.id), f = info(t);
+    const line = (a, v, best) => el("div", { className: best ? "best" : "" }, a + " ", el("b", { textContent: v }));
+    det.replaceChildren(icon(t.id, 52), el("div", { className: "tn" }, el("div", { className: "name", textContent: `${num(t.qty)} × ${it.name}` }),
+        el("div", { className: f.ok ? "peux" : "sub", textContent: !f.rec ? "Ressource à acheter ou récolter" : !f.ok ? jobNeed(t.id) + " requis" : "Tu peux le crafter" + (jobReal(jobOf(t.id)) ? ` (${jobNeed(t.id)})` : "") + (f.make || !t.up.length ? "" : ", mais l'achat revient moins cher") })),
+      el("div", { className: "tp" }, line(t.up.length ? "Achat" : "Vente", f.buy ? kamas(f.buy * t.qty) : "sans prix", t.up.length && !f.make && f.buy),
+        f.rec ? line("Craft", f.cr.m ? miss(f.cr.m) : kamas(f.cr.c * t.qty), f.make && !f.cr.m) : ""),
+      t.up.length ? el("a", { className: "btn", href: "#objet-" + t.id, textContent: "Ouvrir la fiche" }) : "");
+    const path = new Set(); for (let k = t.up.length; k >= 0; k--) path.add([...t.up, t.id].slice(0, k + 1).join("-"));
+    if (t.line) path.add(t.line);
+    for (const b of stage.querySelectorAll(".tnode")) { b.classList.toggle("sel", b.dataset.k === t.key); b.setAttribute("aria-pressed", b.dataset.k === t.key); }
+    for (const p of stage.querySelectorAll("path")) p.classList.toggle("sel", path.has(p.dataset.k));
+  }
+  function setZoom(z, keep = true) {
+    const old = zoom || 1, cx = (port.scrollLeft + port.clientWidth / 2) / old, cy = (port.scrollTop + port.clientHeight / 2) / old;
+    zoom = Math.min(1.6, Math.max(.05, z));
+    stage.style.transform = `scale(${zoom})`; sizer.style.width = W * zoom + "px"; sizer.style.height = H * zoom + "px";
+    if (keep) { port.scrollLeft = cx * zoom - port.clientWidth / 2; port.scrollTop = cy * zoom - port.clientHeight / 2; }
+  }
+  const bottom = () => { const r = byKey.get(String(root)); port.scrollLeft = r.ax * zoom - port.clientWidth / 2; port.scrollTop = H * zoom; };
+  const fit = low => { setZoom(Math.min(1, Math.max(low, Math.min(port.clientWidth / W, port.clientHeight / H))), false); bottom(); };
+  function draw() {
+    const t = build(root, n, []), half = treeF.noms ? 54 : 34, box = 60, nh = box + (treeF.noms ? 36 : 0) + (treeF.prix ? 18 : 0) + 6, vgap = 74, pad = 30;
+    treeLayout(t, half, 12);
+    const all = [], boxes = [], deep = t.L.length - 1, left = Math.min(...t.L);
+    const put = (k, x, d) => {
+      k.ax = x; k.ay = pad + (deep - d) * (nh + vgap);
+      if (k.grp) {
+        const cols = Math.ceil(k.grp.length / 2), h = 2 * nh + 32, bx = el("span", { className: "tgrp" });
+        bx.style.cssText = `left:${x + k.L[0]}px;top:${k.ay + nh - h}px;width:${k.R[0] - k.L[0]}px;height:${h}px`; boxes.push(bx);
+        k.grp.forEach((g, i) => { const row = i < cols ? 0 : 1, n = row ? k.grp.length - cols : cols; g.ax = x + (i - row * cols - (n - 1) / 2) * (half * 2 + 4); g.ay = k.ay - 6 - (1 - row) * (nh + 10); all.push(g); });
+        return;
+      }
+      all.push(k); for (const c of k.kids) put(c, x + c.x, d + 1);
+    };
+    put(t, pad - left, 0);
+    W = Math.max(...t.R) - left + pad * 2; H = pad * 2 + deep * (nh + vgap) + nh + 24;
+    byKey = new Map(all.map(k => [k.key, k]));
+    stage.style.width = W + "px"; stage.style.height = H + "px";
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("aria-hidden", "true");
+    const nodes = [], joints = [];
+    for (const k of all) {
+      const f = info(k), it = items.get(k.id), bus = k.ay - vgap / 2 - 6;
+      for (const c of k.kids) {   // ingrédient -> barre horizontale -> objet fabriqué
+        const p = document.createElementNS(NS, "path"), y0 = c.ay + nh, dx = k.ax - c.ax, r = Math.min(9, Math.abs(dx)), s = Math.sign(dx);
+        p.setAttribute("d", Math.abs(dx) < 1 ? `M${c.ax} ${y0}V${k.ay}` : `M${c.ax} ${y0}V${bus - r}Q${c.ax} ${bus} ${c.ax + s * r} ${bus}H${k.ax}V${k.ay}`);
+        p.setAttribute("class", f.cls); p.dataset.k = c.key; svg.append(p);
+      }
+      if (k.kids.length) {
+        const j = el("span", { className: "joint " + f.cls }, jobReal(jobOf(k.id)) ? jobIcon(jobOf(k.id), 24) : "");
+        j.style.left = k.ax + "px"; j.style.top = bus + "px"; joints.push(j);
+        if (jobReal(jobOf(k.id))) {
+          const v = el("span", { className: "tniv " + f.cls, textContent: "Niv. " + it.level, title: jobNeed(k.id) });
+          v.style.left = k.ax + 21 + "px"; v.style.top = bus + 6 + "px"; joints.push(v);
+        }
+      }
+      const b = el("button", { type: "button", className: `tnode ${f.cls}${k.up.length ? "" : " fin"}`, title: it.name }, el("span", { className: "tbox" }, icon(k.id, k.up.length ? 50 : 64), el("span", { className: "tq", textContent: num(k.qty) })),
+        treeF.noms ? el("span", { className: "tnom", textContent: it.name }) : null,
+        treeF.prix ? el("span", { className: "tprix", textContent: f.make && !f.cr.m ? kamas(f.cr.c * k.qty) : f.buy ? kamas(f.buy * k.qty) : f.rec && !f.cr.m ? kamas(f.cr.c * k.qty) : "sans prix" }) : null);
+      b.dataset.k = k.key; b.style.left = k.ax + "px"; b.style.top = k.ay + "px"; b.style.width = half * 2 + (k.up.length ? 0 : 20) + "px";
+      b.setAttribute("aria-label", `${num(k.qty)} ${it.name}, ${f.cls === "res" ? "ressource" : f.ok ? "tu peux le crafter" : jobNeed(k.id) + " requis"}`);
+      b.onclick = () => { if (dragged) return; sel = k.key; detail(); };
+      nodes.push(b);
+    }
+    stage.replaceChildren(svg, ...boxes, ...joints, ...nodes);
+    if (zoom) setZoom(zoom, false);
+    const a = craftSum(root, false), c = craftSum(root, true), show = x => x.m ? miss(x.m) : kamas(x.c * n), lack = {};
+    const walk = (id, up) => { if (!DATA.recettes[id] || up.includes(id)) return; if (!canCraft(id)) { const j = jobOf(id); lack[j] = Math.max(lack[j] || 0, items.get(id).level); } for (const [i] of DATA.recettes[id]) walk(i, [...up, id]); };
+    walk(root, []);
+    sum.replaceChildren(el("div", {}, "Cascade à tes niveaux :", el("b", { textContent: show(a) })), el("div", {}, "Avec tous les niveaux :", el("b", { textContent: show(c) })));
+    const L = Object.entries(lack);
+    need.replaceChildren(L.length ? "Il te manque : " + L.map(([j, l]) => `${jobName(j)} ${l}`).join(", ") + ". " : "Tu peux tout crafter dans cet arbre.", L.length ? el("a", { href: user || !remote ? "#connexion" : "#metiers", textContent: "Régler mes niveaux" }) : "");
+    detail();
+  }
+  /* glisser à la souris (au doigt, c'est le défilement normal), Ctrl + molette pour zoomer */
+  let from = null, dragged = false;
+  port.onpointerdown = e => { dragged = false; if (e.pointerType === "mouse" && e.button === 0) from = [e.clientX, e.clientY, port.scrollLeft, port.scrollTop]; };
+  port.onpointermove = e => { if (!from) return; if (!(e.buttons & 1)) { from = null; return; } const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (Math.abs(dx) + Math.abs(dy) > 5) { dragged = true; port.classList.add("tire"); } if (dragged) { port.scrollLeft = from[2] - dx; port.scrollTop = from[3] - dy; } };
+  port.onpointerup = port.onpointerleave = () => { from = null; port.classList.remove("tire"); };
+  port.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); }, { passive: false });
+  const check = (key, label) => { const i = el("input", { type: "checkbox", checked: treeF[key] }); i.onchange = () => { treeF[key] = i.checked; draw(); fit(.85); }; return el("label", { className: "chk" }, i, label); };
+  const qty = el("input", { type: "number", min: 1, max: 9999, value: 1, className: "qty" });
+  qty.onchange = () => { n = Math.min(9999, Math.max(1, Math.floor(+qty.value || 1))); qty.value = n; draw(); };
+  const zb = (t, label, fn) => { const b = el("button", { type: "button", textContent: t, onclick: fn }); b.setAttribute("aria-label", label); return b; };
+  app.replaceChildren(el("div", { className: "head", style: "margin-bottom:12px" }, el("div", {}, el("a", { href: "#objet-" + root, textContent: "Retour à la fiche" }), el("h1", { textContent: items.get(root).name, style: "margin-top:4px" }), need), sum),
+    el("div", { className: "bar" }, el("label", { className: "casc" }, "Quantité", qty), check("noms", "Noms"), check("prix", "Prix"), check("res", "Ressources"),
+      el("span", { className: "tz" }, zb("−", "Dézoomer", () => setZoom(zoom / 1.2)), zb("+", "Zoomer", () => setZoom(zoom * 1.2)), zb("Tout voir", "Voir tout l'arbre", () => fit(.05)))),
+    det, port,
+    el("div", { className: "leg" }, el("span", { className: "oui", textContent: "Tu peux le crafter" }), el("span", { className: "non", textContent: "Niveau insuffisant" }), el("span", { className: "res", textContent: "Ressource" })), credit());
+  draw(); fit(.85);
+  refresh = draw;
+}
 /* ---------- accueil ---------- */
 function homeView() {
-  const list = el("ol", { className: "rows" }), note = el("p", { className: "sub" });
-  const alm = el("div"), todo = el("div");
+  const list = el("ol", { className: "rows" }), note = el("p", { className: "sub" }), alm = el("section", { className: "panel" }), facts = el("div", { className: "facts" });
+  const todo = admin && ready ? el("section", { className: "panel" }) : null;
   let limit = 10;
-  const more = el("button", { className: "more", textContent: "Voir plus", onclick: () => { limit += 20; fill(); } });
+  const more = el("button", { className: "more", type: "button", textContent: "Voir plus", onclick: () => { limit += 20; fill(); } });
+  const q = el("input", { type: "search", id: "hq", placeholder: "Un objet, un composant…" });
+  q.setAttribute("aria-label", "Chercher le prix d'un objet");
+  const ask = el("form", { className: "ask" }, q, el("button", { type: "submit", textContent: "Voir le prix" }));
+  ask.onsubmit = e => { e.preventDefault(); Object.assign(priceF, { q: q.value.trim(), scope: "tout", type: "", known: false }); location.hash = "#prix"; };
+  const hero = el("section", { className: "hero" });
+  hero.innerHTML = '<svg class="kbig" viewBox="120 110 260 270" aria-hidden="true"><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="currentColor" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="currentColor" stroke-width="40"/></svg>';
+  hero.append(el("h1", { textContent: "Combien vaut ton craft ?" }), el("p", { textContent: "Les prix de l'hôtel de vente, le coût de chaque recette et le bénéfice après taxe." }), ask);
+  const jobs = MET.metiers.map((_, j) => j).filter(jobReal);
   function fill() {
     const best = craft.map(it => [it, calc(it.id)]).filter(x => x[1].complete).sort((a, b) => b[1].gain - a[1].gain);
     list.replaceChildren(...best.slice(0, limit).map(([it, c]) =>
@@ -559,33 +1348,34 @@ function homeView() {
         el("span", {}, el("div", { className: "name", textContent: it.name }),
           el("div", { className: "sub", textContent: `Vente ${kamas(c.sale)} · craft ${kamas(c.cost)}` })),
         badge(c)))));
-    note.textContent = !loaded ? "Chargement de tes prix…"
-      : best.length ? `${best.length} objet(s) avec tous les prix renseignés, du plus rentable au moins rentable (après taxe de ${num(prefs.taxe)} %).`
-      : "Aucun objet complet pour l'instant. Ouvre la recherche, puis renseigne le prix d'un objet et de tous ses ingrédients : il apparaîtra ici.";
+    note.textContent = !loaded ? "Chargement des prix…"
+      : best.length ? `Bénéfice après la taxe de ${prefs.taxe.toLocaleString("fr-FR")} %, quand tous les prix sont connus.`
+      : "Aucun objet complet pour l'instant sur ce serveur : il faut le prix de vente et celui de chaque ingrédient.";
     more.hidden = best.length <= limit;
+    const known = Object.values(prices).filter(v => v.p > 0), last = Math.max(0, ...known.map(v => v.t));
+    const f = (v, t) => el("div", {}, el("b", { textContent: v }), el("span", { textContent: t }));
+    facts.replaceChildren(f(loaded ? num(known.length) : "…", "prix relevés sur " + srvName(prefs.srv)), f(loaded ? num(best.filter(x => x[1].gain > 0).length) : "…", "crafts rentables"),
+      f(last ? new Date(last).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "—", "dernier relevé"));
     const e = ALM && almOf(today());
     alm.replaceChildren(el("h2", { textContent: "Almanax du jour" }), e
-      ? el("a", { href: "#almanax", className: "name", textContent: `${e[2]} × ${e[8]}` }) : el("span", { className: "sub", textContent: "Pas de donnée pour aujourd'hui." }),
-      e ? el("div", { className: "sub", textContent: e[3] }) : null);
-    const miss = scopeIds("ing").length, old = scopeIds("perime").length;
-    todo.replaceChildren(el("h2", { textContent: "Prix à relever" }),
-      el("p", { className: "sub", textContent: `${num(miss)} ingrédients sans prix · ${num(old)} prix de plus de ${prefs.perime} jours.` }),
+      ? el("a", { href: "#almanax", className: "almt" }, icon(e[1], 84), el("span", {}, el("div", { className: "name", textContent: `${e[2]} × ${e[8]}` }), el("div", { className: "sub", textContent: e[3] })))
+      : el("span", { className: "sub", textContent: "Pas de donnée pour aujourd'hui." }));
+    if (todo) todo.replaceChildren(el("h2", { textContent: "Prix à relever" }),
+      el("p", { className: "sub", textContent: `${num(scopeIds("ing").length)} ingrédients sans prix · ${num(scopeIds("perime").length)} prix de plus de ${prefs.perime} jours.` }),
       el("a", { href: "#saisie", textContent: "Ouvrir la saisie rapide" }));
   }
-  app.replaceChildren(
-    el("div", { className: "hero" }, el("h1", {}, "Free", el("span", { textContent: "Kama" })), el("p", { textContent: "Le carnet de prix des crafteurs de Dofus." }), serverField("Serveur des prix")),
+  app.replaceChildren(hero, facts,
     el("div", { className: "home" },
-      el("div", { className: "stack" },
-        el("a", { className: "panel go", href: "#recherche" }, el("b", { textContent: "Rechercher" }),
-          el("span", { className: "sub", textContent: `${craft.length.toLocaleString("fr-FR")} objets craftables de Dofus` })),
-        el("section", { className: "panel" }, alm), el("section", { className: "panel" }, todo)),
-      el("section", { className: "panel" }, el("h2", { textContent: "Les plus rentables" }), note, list, more)),
+      el("section", { className: "panel" }, el("h2", { textContent: "Les plus rentables" }), note, list, more),
+      el("div", { className: "stack" }, alm,
+        jobs.length ? el("section", { className: "panel" }, el("h2", { textContent: "Par métier" }), el("div", { className: "btns", style: "justify-content:flex-start;margin-top:12px" },
+          ...jobs.map(j => el("a", { className: "tag", href: jobHash(j) }, jobIcon(j, 28), jobName(j), prefs.metiers?.[MET.metiers[j]] ? el("span", { className: "sub", textContent: "niv. " + jobLevel(j) }) : "")))) : null, todo)),
     credit());
   refresh = fill; fill();
 }
 
 /* ---------- recherche ---------- */
-const filters = { q: "", type: "", min: "", max: "", sort: "nom", full: false };
+const filters = { q: "", type: "", job: "", min: "", max: "", sort: "nom", full: false, can: false };
 function searchView() {
   let limit = 30;
   const grid = el("div", { className: "grid" }), count = el("p", { className: "sub" });
@@ -604,19 +1394,22 @@ function searchView() {
   const side = el("aside", { className: "panel filters" }, serverField("Serveur"),
     el("label", {}, "Trier par", ctl("select", "tri", "sort", {}, ...Object.entries(sorts).map(opt))),
     el("label", {}, "Type", ctl("select", "type", "type", {}, opt(["", "Tous les types"]), ...types.map(opt))),
+    el("label", {}, "Métier", ctl("select", "metier", "job", {}, opt(["", "Tous les métiers"]), ...MET.metiers.map((_, j) => opt([j, jobName(j)])))),
     el("label", {}, "Niveau", el("span", { className: "lv" },
       ctl("input", "min", "min", { type: "number", min: 1, max: 200, placeholder: "min" }),
       ctl("input", "max", "max", { type: "number", min: 1, max: 200, placeholder: "max" }))),
     el("label", { className: "chk" }, ctl("input", "full", "full", { type: "checkbox" }), "Prix complets seulement"),
+    el("label", { className: "chk" }, ctl("input", "can", "can", { type: "checkbox" }), "Ce que je peux crafter"),
     cascadeBox());
   function fill() {
     const words = norm(filters.q).split(/\s+/).filter(Boolean);
     let res = craft.filter(it =>
       words.every(w => it.key.includes(w)) &&
-      (filters.type === "" || it.type === +filters.type) &&
+      (filters.type === "" || it.type === +filters.type) && (filters.job === "" || jobOf(it.id) === +filters.job) &&
       (!filters.min || it.level >= +filters.min) && (!filters.max || it.level <= +filters.max)
     ).map(it => [it, calc(it.id)]);
     if (filters.full) res = res.filter(x => x[1].complete);
+    if (filters.can) res = res.filter(x => canCraft(x[0].id));
     const last = it => Math.max(0, prices[it.id]?.t || 0, ...DATA.recettes[it.id].map(([i]) => prices[i]?.t || 0));
     const by = {
       nom: (a, b) => a[0].name.localeCompare(b[0].name, "fr"),
@@ -631,7 +1424,7 @@ function searchView() {
     grid.replaceChildren(...res.slice(0, limit).map(([it, c]) => tile(it, c)));
     more.hidden = res.length <= limit;
   }
-  app.replaceChildren(search, el("div", { className: "split" }, side, el("div", {}, count, grid, more)), credit());
+  app.replaceChildren(el("div", { className: "head" }, el("h1", { textContent: "Crafts" })), search, el("div", { className: "split" }, side, el("div", {}, count, grid, more)), credit());
   refresh = fill; fill();
   if (!filters.q) search.focus({ preventScroll: true });
 }
@@ -644,7 +1437,7 @@ function favView() {
     note.textContent = res.length ? "Tes favoris, du plus rentable au moins rentable." : "Aucun favori pour l'instant. Clique sur l'étoile d'un objet, dans la recherche ou sur sa fiche, pour le suivre ici.";
     grid.replaceChildren(...res.map(([it, c]) => tile(it, c)));
   }
-  app.replaceChildren(el("h1", { textContent: "Favoris" }), note, el("div", { style: "height:12px" }), grid, credit());
+  app.replaceChildren(el("h1", { textContent: "Favoris" }), note, notifyBox() || el("div", { style: "height:12px" }), grid, credit());
   refresh = fill; fill();
 }
 
@@ -652,38 +1445,29 @@ function favView() {
 function itemView(id) {
   const it = items.get(id), rec = DATA.recettes[id];
   const diff = el("section", { className: "diff", ariaLive: "polite" });
-  const info = el("div", { className: "panel" }, el("h1", { textContent: it.name }), el("div", { className: "sub", textContent: sub(it) }));
+  const info = infoPanel(id);
   const ings = rec.map(([ing, q]) => {
     const x = items.get(ing), total = el("div", { className: "sub tot" }), hint = el("div", { className: "cheap" });
-    const name = DATA.recettes[ing]
-      ? el("a", { className: "name", href: "#objet-" + ing, textContent: x.name })
-      : el("span", { className: "name", textContent: x.name });
+    const name = el("a", { className: "name", href: "#objet-" + ing, textContent: x.name });
     return { ing, q, total, hint, node: el("div", { className: "panel ing" }, icon(ing, 56), name,
       el("span", { className: "sub", textContent: "Quantité : " + q }), hint, total, priceField(ing, "Prix d'achat à l'unité")) };
   });
   const listBtn = el("button", { type: "button" }), qty = el("input", { type: "number", min: 1, className: "qty" });
   qty.setAttribute("aria-label", "Nombre à crafter");
-  const setList = () => { const q = prefs.liste[id]; listBtn.textContent = q ? "Retirer de ma liste" : "Ajouter à ma liste"; qty.hidden = !q; if (q) qty.value = q; };
+  const setList = () => { const q = prefs.liste[id]; listBtn.textContent = q ? "Retirer de ma liste" : "Ajouter à ma liste"; qty.hidden = !q; queueMicrotask(() => { if (qty.parentNode) qty.parentNode.hidden = !q; }); if (q) qty.value = q; };
   listBtn.onclick = () => { setQty(id, prefs.liste[id] ? 0 : 1); setList(); };
   qty.onchange = () => { setQty(id, Math.max(1, Math.floor(+qty.value || 1))); setList(); };
   setList();
+  const treeBtn = hasTree(id) ? el("a", { className: "btn arb", href: "#arbre-" + id, textContent: "Voir l'arbre de craft" }) : null;
   app.replaceChildren(
     el("div", { className: "fiche" },
       el("div", { className: "left" },
         el("div", { className: "panel" }, icon(id, 150), starBtn(id)),
         el("div", { className: "panel" }, priceField(id, "Prix de vente de l'objet")),
         el("div", { className: "panel" }, listBtn, el("label", { className: "sub" }, "Nombre à crafter", qty))),
-      el("div", { className: "right" }, el("div", { className: "bar" }, cascadeBox(), el("span", { className: "sub", textContent: "Astuce : 12k, 1,5m ou 5000/10 (lot de 10)." })), diff, info,
-        el("section", {}, el("h2", { textContent: "Ingrédients" }), el("div", { className: "ings" }, ...ings.map(i => i.node))))),
+      el("div", { className: "right" }, info, el("div", { className: "bar", style: "margin:0" }, cascadeBox(), treeBtn, admin && el("span", { className: "sub", textContent: "Astuce : 12k, 1,5m ou 5000/10 (lot de 10)." })), diff,
+        el("section", {}, el("h2", { textContent: "Ingrédients" }), el("div", { className: "ings" }, ...ings.map(i => i.node))), usedPanel(id))),
     credit());
-  const addInfo = () => {
-    const [desc, eff, pods] = INFOS[id] || ["", [], 0];
-    info.append(el("p", { textContent: desc }), el("ul", { className: "effects" }, ...eff.map(e => el("li", { textContent: e }))),
-      el("div", { className: "sub", textContent: `Poids : ${pods} pods` }));
-  };
-  if (INFOS) addInfo();
-  else fetch("infos.json").then(r => r.json()).then(j => { INFOS = j; addInfo(); }).catch(() => info.append(el("p", { textContent: "La description n'a pas pu être chargée." })));
-
   refresh = () => {
     for (const i of ings) {
       const r = cost(i.ing);
@@ -691,6 +1475,7 @@ function itemView(id) {
       i.hint.textContent = hintFor(i.ing); i.hint.hidden = !i.hint.textContent;
     }
     updFields([id, ...rec.map(r => r[0])]);
+    const full = hasTree(id) ? craftSum(id, true) : null;
     const c = calc(id), row = (t, v) => el("div", {}, el("dt", { textContent: t }), el("dd", { textContent: v }));
     diff.className = "diff " + (c.complete ? tone(c.gain) : "zero");
     const head = c.complete ? (c.gain > 0 ? "Rentable à crafter" : c.gain < 0 ? "Craft à perte" : "Ni gain ni perte") : "Bénéfice après taxe";
@@ -700,7 +1485,8 @@ function itemView(id) {
     diff.replaceChildren(el("div", { textContent: head }), el("strong", { textContent: c.complete ? signed(c.gain) : "Prix incomplets" }),
       el("div", { textContent: hint }),
       el("dl", {}, row("Vente :", kamas(c.sale)), row(`Taxe HDV (${num(prefs.taxe)} %) :`, "−" + kamas(c.tax)),
-        row(c.missing ? "Coût connu :" : "Coût du craft :", kamas(c.cost))));
+        row(c.missing ? "Coût connu :" : "Coût du craft :", kamas(c.cost)),
+        full && !full.m && (c.missing || full.c < c.cost - 0.5) ? row("Cascade avec tous les niveaux :", kamas(full.c)) : null));
   };
   refresh();
 }
@@ -714,6 +1500,7 @@ function expand(id, n, acc) {
 function listNeeds() {
   const acc = new Map();
   for (const [id, n] of Object.entries(prefs.liste)) for (const [ing, q] of DATA.recettes[id] || []) expand(ing, n * q, acc);
+  for (const [, e] of offrDays()) expand(e[1], e[2], acc);
   return acc;
 }
 function listView() {
@@ -726,10 +1513,11 @@ function listView() {
     catch { copy.textContent = "Copie impossible ici"; }
     setTimeout(() => copy.textContent = "Copier la liste", 2000);
   };
-  const clear = el("button", { type: "button", textContent: "Vider la liste", onclick: () => { prefs.liste = {}; savePrefs(); fill(); } });
+  const clear = el("button", { type: "button", textContent: "Vider la liste", onclick: () => { prefs.liste = {}; prefs.offr = []; savePrefs(); fill(); } });
   const fill = () => {
     const ids = Object.keys(prefs.liste).map(Number).filter(id => DATA.recettes[id]);
-    if (!ids.length) { box.replaceChildren(el("p", { className: "sub", textContent: "Ta liste est vide. Ouvre la fiche d'un objet et clique sur « Ajouter à ma liste »." })); return; }
+    const offr = offrDays(), offrCost = offr.reduce((s, [, e]) => s + (cost(e[1]).c || 0) * e[2], 0);
+    if (!ids.length && !offr.length) { box.replaceChildren(el("p", { className: "sub", textContent: "Ta liste est vide. Ajoute un craft depuis sa fiche, un plan de métier, ou les offrandes du mois depuis l'Almanax." })); return; }
     const needs = listNeeds();
     let buyTotal = 0, unknown = 0, sales = 0, taxes = 0;
     const own = ids.map(id => {
@@ -750,22 +1538,23 @@ function listView() {
         el("td", { className: "n", textContent: num(n) }), el("td", { className: "n", textContent: p === null ? "prix manquant" : kamas(p) }),
         el("td", { className: "n", textContent: p === null ? "—" : kamas(p * n) }));
     });
-    const net = sales - taxes - buyTotal;
+    const net = sales - taxes - (buyTotal - offrCost);
     box.replaceChildren(
-      el("section", { className: "panel" }, el("h2", { textContent: "Objets à crafter" }),
+      el("section", { className: "panel", hidden: !ids.length }, el("h2", { textContent: "Objets à crafter" }),
         el("div", { className: "tblw" }, el("table", { className: "tbl" },
           el("thead", {}, el("tr", {}, el("th", { textContent: "Objet" }), el("th", { className: "n", textContent: "Nombre" }), el("th", { className: "n", textContent: "Vente prévue" }), el("th", { className: "n", textContent: "Bénéfice unitaire" }), el("th"))),
-          el("tbody", {}, ...own)))),
+          el("tbody", {}, ...own)))), offrSection(fill) || "",
       el("section", { className: "panel", style: "margin-top:16px" }, el("h2", { textContent: "Ressources à acheter" }),
         el("div", { className: "tblw" }, el("table", { className: "tbl" },
           el("thead", {}, el("tr", {}, el("th", { textContent: "Ressource" }), el("th", { className: "n", textContent: "Quantité" }), el("th", { className: "n", textContent: "Prix unitaire" }), el("th", { className: "n", textContent: "Total" }))),
           el("tbody", {}, ...res))),
         el("div", { className: "sum" },
           el("div", {}, "Achats :", el("b", { textContent: kamas(buyTotal) })),
-          el("div", {}, "Ventes prévues :", el("b", { textContent: kamas(sales) })),
-          el("div", {}, "Taxes HDV :", el("b", { textContent: "−" + kamas(taxes) })),
-          el("div", {}, "Bénéfice net :", el("b", { className: tone(net), textContent: signed(net) }))),
-        unknown ? el("p", { className: "old", textContent: `${unknown} prix manquants : le total est incomplet. ` }, el("a", { href: "#saisie", onclick: () => { quickScope = "liste"; }, textContent: "Les compléter" })) : null));
+          offr.length ? el("div", {}, "Dont offrandes Almanax :", el("b", { textContent: kamas(offrCost) })) : null,
+          el("div", { hidden: !ids.length }, "Ventes prévues :", el("b", { textContent: kamas(sales) })),
+          el("div", { hidden: !ids.length }, "Taxes HDV :", el("b", { textContent: "−" + kamas(taxes) })),
+          el("div", { hidden: !ids.length }, "Bénéfice net des crafts :", el("b", { className: tone(net), textContent: signed(net) }))),
+        unknown ? el("p", { className: "old", textContent: `${unknown} prix manquants : le total est incomplet. ` }, admin && el("a", { href: "#saisie", onclick: () => { quickScope = "liste"; }, textContent: "Les compléter" })) : null));
   };
   app.replaceChildren(el("h1", { textContent: "Liste de courses" }), el("div", { className: "bar", style: "margin-top:12px" }, cascadeBox(), copy, clear), box, credit());
   refresh = fill; fill();
@@ -794,18 +1583,21 @@ function almView() {
     else {
       const oc = offerCost(e), net = oc === null ? null : e[5] - oc;
       card.replaceChildren(el("div", { className: "sub", textContent: longDate(almDate) }), el("h2", { textContent: "Offrande à " + e[0] }),
-        el("div", { className: "offer" }, items.has(e[1]) ? icon(e[1], 72) : null, el("div", {}, el("div", { className: "name", textContent: `${e[2]} × ${e[8]}` }),
+        el("div", { className: "offer" }, items.has(e[1]) ? icon(e[1], 128) : null, el("div", {}, el("div", { className: "name", textContent: `${e[2]} × ${e[8]}` }),
           el("div", { className: "sub", textContent: oc === null ? "Prix de l'offrande manquant" : "Coût de l'offrande : " + kamas(oc) }))),
         items.has(e[1]) ? priceField(e[1], "Prix à l'unité de " + e[8]) : null,
         el("p", {}, el("b", { textContent: e[3] + " : " }), e[4]),
         el("div", { className: "sum" }, el("div", {}, "Kamas reçus :", el("b", { textContent: kamas(e[5]) })), el("div", {}, "Niveau optimal :", el("b", { textContent: String(e[7]) })),
           net === null ? null : el("div", {}, "Kamas reçus − coût :", el("b", { className: tone(net), textContent: signed(net) }))));
+      card.append(almActions(almDate, fill));
     }
     const rows = [1, 2, 3, 4, 5, 6, 7].map(n => shift(almDate, n)).map(d => {
       const x = almOf(d), oc = x && offerCost(x);
       return el("li", {}, el("button", { type: "button", className: "row", style: "width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent", onclick: () => go(d) },
-        el("div", { className: "name", textContent: new Date(d + "T12:00:00Z").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) }),
-        el("div", { className: "sub", textContent: x ? `${x[2]} × ${x[8]} · ${x[3]}` + (oc === null ? "" : ` · ${kamas(oc)}`) : "Pas de donnée" })));
+        x ? icon(x[1], 52) : "",
+        el("span", {}, el("div", { className: "sub", textContent: longDate(d).replace(/ \d{4}$/, "") }),
+          el("div", { className: "name", textContent: x ? `${x[2]} × ${x[8]}` : "Pas de donnée" }), x ? el("div", { className: "sub", textContent: x[3] }) : null),
+        el("span", { className: "sub", textContent: oc === null ? "" : kamas(oc) })));
     });
     next.replaceChildren(el("h2", { textContent: "Les 7 jours suivants" }), el("ol", { className: "rows" }, ...rows));
   }
@@ -1013,7 +1805,7 @@ function lectureView() {
 }
 
 /* ---------- connexion, création de compte, profil, administration ---------- */
-let authMode = "in";
+let authMode = "in", calRedraw = () => {};
 const errText = e => {
   const m = (e?.message || "").toLowerCase();
   if (m.includes("signups are disabled") || m.includes("provider is disabled") || m.includes("signup is disabled")) return "Les inscriptions sont désactivées dans Supabase (Authentication > Sign In / Providers > Email : activer le fournisseur Email et « Allow new users to sign up »).";
@@ -1046,7 +1838,7 @@ function authForm() {
   const [l4, ph] = up ? field("Photo de profil (facultatif)", { id: "photo", type: "file", accept: "image/*" }) : [null, null];
   const go = el("button", { className: "main", type: "submit", textContent: up ? "Créer mon compte" : "Se connecter" });
   const form = el("form", { className: "panel set" }, l1, l2, l3, l4, msg, go,
-    el("p", { className: "sub", textContent: up ? "Pas d'e-mail demandé : garde bien ton mot de passe, il ne peut pas être récupéré." : "Tu peux utiliser tout le site sans compte. Le compte sert à garder ta liste de courses et tes favoris." }));
+    el("p", { className: "sub", textContent: up ? "Pas d'e-mail demandé : garde bien ton mot de passe, il ne peut pas être récupéré." : "Tu peux utiliser tout le site sans compte. Le compte sert à garder ta liste de courses, tes favoris et ton calendrier Almanax, et à écrire dans le chat." }));
   form.onsubmit = async e => {
     e.preventDefault(); msg.textContent = ""; go.disabled = true;
     try {
@@ -1069,7 +1861,7 @@ function authForm() {
   return form;
 }
 function loginView() {
-  if (!remote) { app.replaceChildren(el("h1", { textContent: "Connexion" }), el("p", { className: "sub", textContent: "Les comptes ne sont pas activés sur cette version : les prix et ta liste restent dans ce navigateur." }), credit()); return; }
+  if (!remote) { app.replaceChildren(el("h1", { textContent: "Connexion" }), el("p", { className: "sub", textContent: "Les comptes ne sont pas activés sur cette version : les prix, ta liste et ton calendrier restent dans ce navigateur." }), jobsPanel(), el("div", { style: "height:16px" }), almCalendar(), credit()); return; }
   if (user) return profileView();
   const tab = (m, t) => el("button", { type: "button", textContent: t, className: authMode === m ? "on" : "", onclick: () => { authMode = m; loginView(); } });
   app.replaceChildren(el("h1", { textContent: authMode === "up" ? "Créer un compte" : "Connexion" }),
@@ -1092,6 +1884,8 @@ function profileView() {
         profile?.avatar ? el("button", { type: "button", textContent: "Retirer la photo", onclick: async () => { await sb.from("profiles").update({ avatar: null }).eq("id", user.id); profile = { ...profile, avatar: null }; updateAcct(); drawHead(); } }) : null)));
   };
   drawHead();
+  let cal = almCalendar();
+  calRedraw = () => { const n = almCalendar(); cal.replaceWith(n); cal = n; };
   const [l1, n1] = field("Nouveau mot de passe", { id: "npw", type: "password", autocomplete: "new-password", minLength: 8 });
   const [l2, n2] = field("Répète le nouveau mot de passe", { id: "npw2", type: "password", autocomplete: "new-password" });
   const pwForm = el("form", { className: "panel set" }, el("h2", { textContent: "Changer de mot de passe" }), l1, l2,
@@ -1103,7 +1897,7 @@ function profileView() {
     const { error } = await sb.auth.updateUser({ password: n1.value });
     msg.textContent = error ? errText(error) : "Mot de passe modifié."; if (!error) { n1.value = n2.value = ""; }
   };
-  app.replaceChildren(el("h1", { textContent: "Mon compte" }), el("div", { style: "height:12px" }), head, el("div", { style: "height:16px" }), pwForm, msg,
+  app.replaceChildren(el("h1", { textContent: "Mon compte" }), el("div", { style: "height:12px" }), head, el("div", { style: "height:16px" }), jobsPanel(), el("div", { style: "height:16px" }), cal, el("div", { style: "height:16px" }), pwForm, msg,
     el("div", { style: "height:16px" }), el("button", { className: "main", type: "button", textContent: "Se déconnecter", onclick: async () => { await sb.auth.signOut(); await checkAdmin(); location.hash = "#accueil"; route(); } }),
     admin ? adminPanel() : null, credit());
 }
@@ -1156,7 +1950,7 @@ function setView() {
   refresh = () => {};
 }
 
-const credit = () => el("footer", { textContent: `Données du jeu ${DATA.jeu} (Dofus Unity) via dofusdude. Application de fan, non affiliée à Ankama. Images et noms © Ankama.` });
+const credit = () => el("footer", { textContent: `Données du jeu ${DATA.jeu} (Dofus Unity) via dofusdude, métiers et icônes via DofusDB. Application de fan, non affiliée à Ankama. Images et noms © Ankama.` });
 
 /* ---------- navigation ---------- */
 let refresh = () => {};
@@ -1164,9 +1958,20 @@ function route() {
   const h = location.hash.slice(1), m = h.match(/^objet-(\d+)$/);
   refresh = () => {};
   let r = "accueil";
-  if (m && DATA.recettes[m[1]]) { r = "recherche"; itemView(+m[1]); }
+  const mj = h.startsWith("metier-") ? MET.metiers.findIndex((_, j) => jobHash(j) === "#" + h) : -1;
+  const ma = h.match(/^arbre-(\d+)$/);
+  if (ma && DATA.recettes[ma[1]]) { r = "recherche"; treeView(+ma[1]); }
+  else if (m && DATA.recettes[m[1]]) { r = "recherche"; itemView(+m[1]); }
+  else if (m && items.has(+m[1])) { r = "prix"; resourceView(+m[1]); }
+  else if (mj >= 0) { r = "metiers"; metierView(mj); }
+  else if (h === "metiers") { r = h; metiersView(); }
+  else if (h === "prix") { r = h; priceView(); }
+  else if ((h === "saisie" || h === "lecture" || h === "reglages") && !(ready && admin)) {
+    if (ready) { history.replaceState(null, "", "#accueil"); homeView(); } else app.textContent = "Chargement…";
+  }
   else if (h === "recherche") { r = h; searchView(); }
   else if (h === "favoris") { r = h; favView(); }
+  else if (h === "chat") { r = h; curRoute = h; chatView(); }
   else if (h === "liste") { r = h; listView(); }
   else if (h === "almanax") { r = h; almView(); }
   else if (h === "reglages") { r = h; setView(); }
@@ -1179,11 +1984,14 @@ function route() {
   window.scrollTo(0, 0);
 }
 
-Promise.all([fetch("data.json").then(r => r.json()), fetch("almanax.json").then(r => r.json()).catch(() => null)]).then(([d, a]) => {
-  DATA = d; ALM = a;
+Promise.all([fetch("data.json").then(r => r.json()), fetch("almanax.json").then(r => r.json()).catch(() => null), fetch("metiers.json").then(r => r.json()).catch(() => null)]).then(([d, a, mt]) => {
+  DATA = d; ALM = a; if (mt) MET = mt;
   for (const [id, name, type, level, pos] of d.items) items.set(id, { id, name, type, level, pos, key: norm(name) });
   craft = [...items.values()].filter(i => d.recettes[i.id]);
-  for (const rec of Object.values(d.recettes)) for (const [ing] of rec) usage.set(ing, (usage.get(ing) || 0) + 1);
+  for (const [id, rec] of Object.entries(d.recettes)) for (const [ing] of rec) {
+    usage.set(ing, (usage.get(ing) || 0) + 1);
+    if (items.has(+id)) usedBy.set(ing, [...(usedBy.get(ing) || []), +id]);
+  }
   window.addEventListener("hashchange", route);
   route(); connect();
 }).catch(() => { app.textContent = "Les objets n'ont pas pu être chargés. Recharge la page."; });

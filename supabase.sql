@@ -114,6 +114,49 @@ on conflict (id) do update set nom = excluded.nom, ordre = excluded.ordre;
 delete from public.serveurs s where s.id in ('tal-kasha','mikhal-1','mikhal-2','ombre')
   and not exists (select 1 from public.prix_serveur p where p.srv = s.id);
 
+-- Chat par serveur (3.0) : tout le monde lit, il faut un compte pour écrire.
+-- Pseudo et date sont posés par la base. Chacun retire ses messages, les admins retirent tout et bloquent un pseudo.
+create table if not exists public.messages (
+  id         bigint generated always as identity primary key,
+  srv        text not null references public.serveurs(id) on delete cascade,
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  pseudo     text not null,
+  txt        text not null default '' check (char_length(txt) <= 300),
+  objets     integer[] not null default '{}' check (cardinality(objets) <= 5),
+  created_at timestamptz not null default now(),
+  check (char_length(txt) > 0 or cardinality(objets) > 0)
+);
+create index if not exists messages_srv  on public.messages (srv, id desc);
+create index if not exists messages_user on public.messages (user_id, created_at);
+create table if not exists public.chat_muets (pseudo text primary key check (pseudo = lower(pseudo)));
+alter table public.messages   enable row level security;
+alter table public.chat_muets enable row level security;
+revoke all on public.messages, public.chat_muets from anon, authenticated;
+grant select (id, srv, pseudo, txt, objets, created_at) on public.messages to anon, authenticated;
+grant insert (srv, txt, objets) on public.messages to authenticated;
+grant delete on public.messages to authenticated;
+grant select, insert, delete on public.chat_muets to authenticated;
+drop policy if exists "chat lecture" on public.messages;
+drop policy if exists "chat envoi"   on public.messages;
+drop policy if exists "chat retrait" on public.messages;
+drop policy if exists "muets admin"  on public.chat_muets;
+create policy "chat lecture" on public.messages for select to anon, authenticated using (true);
+create policy "chat envoi"   on public.messages for insert to authenticated with check (user_id = auth.uid());
+create policy "chat retrait" on public.messages for delete to authenticated using (user_id = auth.uid() or public.is_admin());
+create policy "muets admin"  on public.chat_muets for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create or replace function public.message_avant() returns trigger language plpgsql security definer set search_path = public as $$
+declare ps text;
+begin
+  select pseudo into ps from public.profiles where id = auth.uid();
+  if ps is null then raise exception 'chat compte requis'; end if;
+  if exists (select 1 from public.chat_muets where pseudo = lower(ps)) then raise exception 'chat bloque'; end if;
+  if (select count(*) from public.messages where user_id = auth.uid() and created_at > now() - interval '1 minute') >= 8 then raise exception 'chat trop vite'; end if;
+  new.user_id := auth.uid(); new.pseudo := ps; new.created_at := now(); new.txt := btrim(new.txt);
+  return new;
+end $$;
+revoke all on function public.message_avant() from public, anon, authenticated;
+drop trigger if exists message_avant on public.messages;
+create trigger message_avant before insert on public.messages for each row execute function public.message_avant();
 -- ÉTAPE FINALE : devenir administrateur.
 -- 1) Crée ton compte sur le site (bouton « Connexion » > « Créer un compte »).
 -- 2) Remplace TONPSEUDO ci-dessous, puis exécute cette ligne seule :
