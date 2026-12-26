@@ -1,23 +1,48 @@
--- FreeKama : base de données des prix.
--- Tout le monde peut LIRE les prix. Seul l'administrateur peut les ÉCRIRE.
--- À coller dans Supabase : SQL Editor > New query > Run.
+-- FreeKama 2.0 : base de données (serveurs de jeu, prix communs, comptes, listes).
+-- Tout le monde LIT les prix. Seuls les ADMINS les écrivent. Chacun ne voit que SON profil et SA liste.
+-- À coller dans Supabase : SQL Editor > New query > Run. Peut être relancé sans risque.
 
-create table if not exists public.prix (
-  id  integer primary key,                 -- identifiant de l'objet Dofus
-  p   numeric not null default 0,          -- prix en kamas
-  t   bigint  not null,                    -- date du relevé (millisecondes)
-  k   boolean not null default false,      -- prix verrouillé (« Garder mon prix »)
-  u   timestamptz not null default now()   -- dernière modification côté serveur
+create table if not exists public.serveurs (
+  id    text primary key check (id ~ '^[a-z0-9-]{2,30}$'),
+  nom   text not null check (char_length(nom) between 2 and 40),
+  ordre int  not null default 100
+);
+
+create table if not exists public.prix_serveur (
+  srv text    not null references public.serveurs(id) on delete cascade,
+  id  integer not null,                       -- identifiant de l'objet Dofus
+  p   numeric not null default 0 check (p >= 0),
+  t   bigint  not null,                       -- date du relevé (millisecondes)
+  k   boolean not null default false,         -- prix verrouillé
+  u   timestamptz not null default now(),     -- dernière modification (serveur)
+  primary key (srv, id)
+);
+create index if not exists prix_serveur_u on public.prix_serveur (srv, u);
+
+create table if not exists public.profiles (
+  id         uuid primary key references auth.users(id) on delete cascade,
+  pseudo     text not null check (pseudo ~ '^[A-Za-z0-9_-]{3,20}$'),
+  avatar     text check (avatar is null or char_length(avatar) < 60000),
+  created_at timestamptz not null default now()
+);
+create unique index if not exists profiles_pseudo on public.profiles (lower(pseudo));
+
+create table if not exists public.user_data (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  data       jsonb not null default '{}'::jsonb check (pg_column_size(data) < 200000),
+  updated_at timestamptz not null default now()
 );
 
 create table if not exists public.admins (
   user_id uuid primary key references auth.users(id) on delete cascade
 );
 
-alter table public.prix   enable row level security;
-alter table public.admins enable row level security;
+alter table public.serveurs     enable row level security;
+alter table public.prix_serveur enable row level security;
+alter table public.profiles     enable row level security;
+alter table public.user_data    enable row level security;
+alter table public.admins       enable row level security;
 
--- Savoir si la personne connectée est administrateur
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.admins where user_id = auth.uid());
@@ -25,28 +50,67 @@ $$;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to anon, authenticated;
 
--- Prix : lecture publique, écriture réservée à l'administrateur
-drop policy if exists "lecture publique" on public.prix;
-drop policy if exists "admin insere"     on public.prix;
-drop policy if exists "admin modifie"    on public.prix;
-drop policy if exists "admin supprime"   on public.prix;
-create policy "lecture publique" on public.prix for select to anon, authenticated using (true);
-create policy "admin insere"     on public.prix for insert to authenticated with check (public.is_admin());
-create policy "admin modifie"    on public.prix for update to authenticated using (public.is_admin()) with check (public.is_admin());
-create policy "admin supprime"   on public.prix for delete to authenticated using (public.is_admin());
+-- Droits de base (en plus des règles ci-dessous)
+revoke all on public.serveurs, public.prix_serveur, public.profiles, public.user_data, public.admins from anon, authenticated;
+grant select on public.serveurs, public.prix_serveur to anon, authenticated;
+grant insert, update, delete on public.serveurs, public.prix_serveur to authenticated;
+grant select on public.profiles to authenticated;
+grant update (avatar) on public.profiles to authenticated;       -- le pseudo ne se change pas
+grant select, insert, update on public.user_data to authenticated;
+grant select, insert, delete on public.admins to authenticated;
 
--- Admins : chacun peut seulement voir sa propre ligne. Personne ne peut en ajouter via le site.
-drop policy if exists "voir son statut" on public.admins;
-create policy "voir son statut" on public.admins for select to authenticated using (user_id = auth.uid());
+-- Serveurs et prix : lecture publique, écriture admin
+drop policy if exists "serveurs lecture"  on public.serveurs;
+drop policy if exists "serveurs ecriture" on public.serveurs;
+create policy "serveurs lecture"  on public.serveurs for select to anon, authenticated using (true);
+create policy "serveurs ecriture" on public.serveurs for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
--- Date de modification mise à jour par le serveur (jamais par le navigateur)
+drop policy if exists "prix lecture"  on public.prix_serveur;
+drop policy if exists "prix ecriture" on public.prix_serveur;
+create policy "prix lecture"  on public.prix_serveur for select to anon, authenticated using (true);
+create policy "prix ecriture" on public.prix_serveur for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- Profils : chacun voit et modifie le sien (la photo), les admins voient tout
+drop policy if exists "profil lecture"  on public.profiles;
+drop policy if exists "profil photo"    on public.profiles;
+create policy "profil lecture" on public.profiles for select to authenticated using (id = auth.uid() or public.is_admin());
+create policy "profil photo"   on public.profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
+
+-- Données du compte (liste de courses, favoris, réglages) : strictement personnelles
+drop policy if exists "donnees perso" on public.user_data;
+create policy "donnees perso" on public.user_data for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Admins : visibles par eux-mêmes ; seuls des admins en ajoutent ; on ne peut pas se retirer soi-même
+drop policy if exists "admins lecture"   on public.admins;
+drop policy if exists "admins ajout"     on public.admins;
+drop policy if exists "admins retrait"   on public.admins;
+create policy "admins lecture" on public.admins for select to authenticated using (user_id = auth.uid() or public.is_admin());
+create policy "admins ajout"   on public.admins for insert to authenticated with check (public.is_admin());
+create policy "admins retrait" on public.admins for delete to authenticated using (public.is_admin() and user_id <> auth.uid());
+
+-- Date de modification posée par le serveur
 create or replace function public.prix_touch() returns trigger language plpgsql as $$
 begin new.u := now(); return new; end $$;
-drop trigger if exists prix_touch on public.prix;
-create trigger prix_touch before insert or update on public.prix for each row execute function public.prix_touch();
+drop trigger if exists prix_touch on public.prix_serveur;
+create trigger prix_touch before insert or update on public.prix_serveur for each row execute function public.prix_touch();
 
-create index if not exists prix_u on public.prix (u);
+-- À l'inscription : le profil est créé avec le pseudo choisi
+create or replace function public.nouveau_profil() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, pseudo) values (new.id, new.raw_user_meta_data ->> 'pseudo');
+  return new;
+end $$;
+drop trigger if exists nouveau_profil on auth.users;
+create trigger nouveau_profil after insert on auth.users for each row execute function public.nouveau_profil();
 
--- ÉTAPE FINALE (après avoir créé ton utilisateur dans Authentication > Users) :
--- remplace l'adresse par la tienne, puis exécute cette ligne seule.
--- insert into public.admins (user_id) select id from auth.users where email = 'TON-ADRESSE@exemple.com';
+-- Serveurs de départ (les admins peuvent en ajouter ou retirer dans l'application)
+insert into public.serveurs (id, nom, ordre) values
+  ('draconiros','Draconiros',10), ('imagiro','Imagiro',20), ('hell-mina','Hell Mina',30), ('tylezia','Tylezia',40),
+  ('tal-kasha','Tal Kasha',50), ('mikhal-1','Mikhal 1',60), ('mikhal-2','Mikhal 2',70), ('ombre','Ombre',80)
+on conflict (id) do nothing;
+
+-- ÉTAPE FINALE : devenir administrateur.
+-- 1) Crée ton compte sur le site (bouton « Connexion » > « Créer un compte »).
+-- 2) Remplace TONPSEUDO ci-dessous, puis exécute cette ligne seule :
+-- insert into public.admins (user_id) select id from public.profiles where lower(pseudo) = lower('TONPSEUDO');

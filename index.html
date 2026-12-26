@@ -115,8 +115,8 @@ label.chk{display:flex!important;flex-direction:row!important;align-items:center
 .prog{width:100%;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .seg{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0 16px}
-.seg a{padding:7px 16px;border-radius:9px;color:var(--mute);text-decoration:none;font-weight:600}
-.seg a[aria-current="page"]{background:var(--gold);color:var(--gold-ink)}
+.seg a,.seg button{padding:7px 16px;border-radius:9px;color:var(--mute);text-decoration:none;font-weight:600}
+.seg a[aria-current="page"],.seg button.on{background:var(--gold);color:var(--gold-ink)}
 .read{display:flex;flex-direction:column;gap:16px;max-width:920px}
 .step{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .bigbtn{font-size:17px;padding:13px 22px}
@@ -130,18 +130,32 @@ footer{color:var(--mute);font-size:12px;margin-top:34px}
  .content{padding-left:max(16px,env(safe-area-inset-left,0px))}
  a.go{min-height:110px}.hero{padding:26px 22px}
 }
+[hidden]{display:none!important}
+.srvbox{display:flex;flex-direction:column;gap:4px;padding:0 12px 14px;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.srvbox select,.srvf select{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+.srvf{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute);margin-top:14px;max-width:320px}
+.qt{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;margin-bottom:6px}.qt .srvf{margin-top:0}
+.hero .srvf{color:var(--ink)}
+.av{display:inline-flex;align-items:center;justify-content:center;width:var(--s,32px);height:var(--s,32px);border-radius:50%;background:var(--gold) center/cover no-repeat;color:#2a1d00;font:800 calc(var(--s,32px)*.45) var(--f-t);flex:none}
+.avw{display:inline-flex;flex:none}
+.prof{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.prof .stack{gap:8px}
+.btn{display:inline-block;text-decoration:none;text-align:center;border-radius:10px;padding:9px 14px;font-weight:700}
+.set .rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.set form.bar{align-items:flex-end}
+.tabs{margin-bottom:12px}.tabs button.on{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
+@media (max-width:720px){.srvbox{padding:0 4px 0 0;flex-direction:row;align-items:center;font-size:0}.srvbox select{max-width:130px}}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil">Free<b>Kama</b> <span class="ver">v1.5.1</span></a>
+    <a class="logo" href="#accueil">Free<b>Kama</b> <span class="ver">v2.0</span></a>
+    <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
     <a href="#recherche" data-r="recherche"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Recherche</a>
     <a href="#favoris" data-r="favoris"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoris</a>
     <a href="#liste" data-r="liste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Liste de courses <span class="cnt" id="nl"></span></a>
     <a href="#almanax" data-r="almanax"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Almanax</a>
     <a href="#reglages" data-r="reglages"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Réglages</a>
-    <a class="acct" id="acct" href="#connexion" data-r="connexion" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="t">Connexion</span></a>
+    <a class="acct" id="acct" href="#connexion" data-r="connexion" hidden><span class="avw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="t">Connexion</span></a>
     <a class="quick" href="#saisie" data-r="saisie" data-live="0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Saisie rapide</a>
   </nav>
   <div class="content">
@@ -181,30 +195,72 @@ function icon(id, size) {
   return n;
 }
 
-/* ---------- réglages, favoris, liste, verrous : enregistrés avec les prix ---------- */
-const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [] };
-const prices = {};               // id -> {p, t}
-let sb = null, remote = false, admin = true, user = null, lastU = "", pend = new Map(), flushT = 0;
-let db = null, shards = new Set(), queue = Promise.resolve(), loaded = false, memo = new Map();
-const LS = "freekama-prix", LP = "freekama-prefs";
+/* ---------- serveurs, réglages, favoris, liste, verrous ---------- */
+const DEFAULT_SERVERS = [["draconiros", "Draconiros"], ["imagiro", "Imagiro"], ["hell-mina", "Hell Mina"], ["tylezia", "Tylezia"], ["tal-kasha", "Tal Kasha"], ["mikhal-1", "Mikhal 1"], ["mikhal-2", "Mikhal 2"], ["ombre", "Ombre"]].map(([id, nom], i) => ({ id, nom, ordre: (i + 1) * 10 }));
+let servers = DEFAULT_SERVERS.slice();
+const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], srv: DEFAULT_SERVERS[0].id };
+const prices = {};               // id -> {p, t, k} pour le serveur choisi
+let sb = null, remote = false, admin = true, user = null, profile = null, lastU = "", pend = new Map(), flushT = 0, acctT = 0;
+let db = null, shards = new Set(), queue = Promise.resolve(), loaded = false, memo = new Map(), unsub = [], dbTimer = 0;
+const LS = "freekama-prix", LP = "freekama-prefs", LV = "freekama-serveurs";
+const lsKey = () => LS + "-" + prefs.srv;
 const price = id => prices[id]?.p || 0;
 const say = t => { $("#etat").textContent = t; };
 const bump = () => memo.clear();
 const enqueue = fn => { queue = queue.then(fn).catch(() => say("La dernière modification n'a pas été enregistrée. Recharge la page et recommence.")); };
-const backup = () => { try { localStorage.setItem(LS, JSON.stringify(prices)); } catch {} };
-function restore(withPrices = true) {
-  if (withPrices) try { Object.assign(prices, JSON.parse(localStorage.getItem(LS) || "{}")); } catch {}
-  try { Object.assign(prefs, JSON.parse(localStorage.getItem(LP) || "{}")); } catch {}
+const srvName = id => servers.find(s => s.id === id)?.nom || id;
+const fixServer = () => { if (!servers.some(s => s.id === prefs.srv)) prefs.srv = servers[0].id; };
+const backup = () => { try { localStorage.setItem(lsKey(), JSON.stringify(prices)); } catch {} };
+function readPrices() {
+  for (const k of Object.keys(prices)) delete prices[k];
+  try {
+    let raw = localStorage.getItem(lsKey());
+    if (raw === null && prefs.srv === DEFAULT_SERVERS[0].id) raw = localStorage.getItem(LS);
+    Object.assign(prices, JSON.parse(raw || "{}"));
+  } catch {}
 }
-const needAdmin = () => { if (admin) return false; say("Seul l'administrateur peut modifier les prix."); return true; };
+function restore(withPrices = true) {
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem(LP) || "{}")); } catch {}
+  try { const v = JSON.parse(localStorage.getItem(LV) || "null"); if (Array.isArray(v) && v.length) servers = v; } catch {}
+  fixServer();
+  if (withPrices) readPrices();
+}
+const needAdmin = () => { if (admin) return false; say("Seuls les administrateurs peuvent modifier les prix."); return true; };
 function savePrefs() {
   bump(); updateNav();
-  if (!db) { try { localStorage.setItem(LP, JSON.stringify(prefs)); } catch {} return; }
-  enqueue(() => db.doc("prefs/main").set({ ...prefs }));
+  const local = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, srv: prefs.srv };
+  if (!remote && !db) Object.assign(local, { fav: prefs.fav, liste: prefs.liste, lock: prefs.lock });
+  else if (remote && !user) local.fav = prefs.fav;
+  try { localStorage.setItem(LP, JSON.stringify(local)); } catch {}
+  if (remote && user) pushAccount();
+  if (db) { const { srv, ...rest } = prefs; enqueue(() => db.doc("prefs/main").set(rest)); }
+}
+function fillServerSelects() {
+  for (const s of document.querySelectorAll("select.srvsel")) {
+    s.replaceChildren(...servers.map(x => el("option", { value: x.id, textContent: x.nom })));
+    s.value = prefs.srv;
+    s.onchange = () => switchServer(s.value);
+  }
+}
+function serverField(label = "Serveur") {
+  const s = el("select", { className: "srvsel" });
+  s.setAttribute("aria-label", label);
+  s.onchange = () => switchServer(s.value);
+  const f = el("label", { className: "srvf" }, el("span", { textContent: label }), s);
+  queueMicrotask(fillServerSelects);
+  return f;
+}
+async function switchServer(id) {
+  if (id === prefs.srv) return;
+  if (remote && pend.size) await doFlush();
+  prefs.srv = id; savePrefs(); fillServerSelects();
+  say("Prix du serveur " + srvName(id) + "…");
+  await loadPrices();
 }
 
-/* ---------- mode en ligne (Supabase) : tout le monde lit, seul l'administrateur écrit ---------- */
+/* ---------- mode en ligne (Supabase) : tout le monde lit, les admins écrivent ---------- */
 const loadJs = src => new Promise(res => { const n = document.createElement("script"); n.src = src; n.onload = () => res(true); n.onerror = () => res(false); document.head.append(n); });
+const pseudoMail = p => p.trim().toLowerCase() + "@freekama.app";
 async function initRemote() {
   if (!(await loadJs("config.js")) || !window.FK_CONFIG?.url || !window.FK_CONFIG?.key) return false;
   if (!(await loadJs("vendor/supabase.js")) || !window.supabase) return false;
@@ -213,13 +269,15 @@ async function initRemote() {
   return true;
 }
 async function fetchPrices(since) {
+  const s = prefs.srv;
   for (let from = 0; ; from += 1000) {
-    let q = sb.from("prix").select("id,p,t,k,u").order("u", { ascending: true }).order("id").range(from, from + 999);
+    let q = sb.from("prix_serveur").select("id,p,t,k,u").eq("srv", s).order("u", { ascending: true }).order("id").range(from, from + 999);
     if (since) q = q.gt("u", since);
     const { data, error } = await q;
     if (error) throw error;
+    if (s !== prefs.srv) return;
     for (const r of data) {
-      if (pend.has(r.id)) continue;
+      if (pend.has(s + ":" + r.id)) continue;
       prices[r.id] = { p: Number(r.p), t: Number(r.t), k: r.k };
       if (r.u > lastU) lastU = r.u;
     }
@@ -227,63 +285,119 @@ async function fetchPrices(since) {
   }
   bump();
 }
+async function loadServers() {
+  if (remote) {
+    try {
+      const { data, error } = await sb.from("serveurs").select("id,nom,ordre").order("ordre").order("nom");
+      if (!error && data?.length) { servers = data; try { localStorage.setItem(LV, JSON.stringify(data)); } catch {} }
+    } catch {}
+  }
+  fixServer(); fillServerSelects();
+}
 async function checkAdmin() {
-  const { data } = await sb.auth.getSession(); user = data.session?.user || null;
-  admin = false;
-  if (user) { const r = await sb.from("admins").select("user_id").eq("user_id", user.id); admin = !r.error && r.data.length > 0; }
-  updateAcct();
+  const { data } = await sb.auth.getSession();
+  user = data.session?.user || null; admin = false; profile = null;
+  if (user) {
+    const [a, p, d] = await Promise.all([
+      sb.from("admins").select("user_id").eq("user_id", user.id),
+      sb.from("profiles").select("pseudo,avatar").eq("id", user.id).maybeSingle(),
+      sb.from("user_data").select("data").eq("user_id", user.id).maybeSingle()]);
+    admin = !a.error && a.data.length > 0; profile = p.data || null;
+    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste"]) if (x[k] !== undefined) prefs[k] = x[k]; }
+    else if (!d.error) pushAccount();
+  } else {
+    prefs.liste = {};
+    try { prefs.fav = JSON.parse(localStorage.getItem(LP) || "{}").fav || []; } catch { prefs.fav = []; }
+  }
+  bump(); updateNav(); updateAcct();
+}
+function pushAccount() {
+  clearTimeout(acctT);
+  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste };
+  if (!uid) return;
+  acctT = setTimeout(async () => {
+    const { error } = await sb.from("user_data").upsert({ user_id: uid, data, updated_at: new Date().toISOString() });
+    if (error) say("Ta liste n'a pas pu être enregistrée. Vérifie ta connexion.");
+  }, 600);
+}
+const okAvatar = a => typeof a === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a);
+function avatarEl(size) {
+  const n = el("span", { className: "av" });
+  n.style.setProperty("--s", size + "px");
+  if (okAvatar(profile?.avatar)) n.style.backgroundImage = `url("${profile.avatar}")`;
+  else n.textContent = (profile?.pseudo || "?")[0].toUpperCase();
+  return n;
 }
 function updateAcct() {
   const a = $("#acct"); if (!a) return;
   a.hidden = !remote;
-  a.querySelector("span.t").textContent = !user ? "Connexion" : admin ? "Admin · compte" : "Mon compte";
+  a.querySelector("span.t").textContent = !user ? "Connexion" : (profile?.pseudo || "Mon compte") + (admin ? " · admin" : "");
+  const w = a.querySelector(".avw");
+  if (user) w.replaceChildren(avatarEl(26));
+  else w.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
   a.dataset.on = admin ? "1" : "0";
 }
+async function loadPrices() {
+  for (const f of unsub) f?.(); unsub = [];
+  loaded = false; lastU = ""; shards = new Set();
+  for (const k of Object.keys(prices)) delete prices[k];
+  bump();
+  if (remote) {
+    try { await fetchPrices(); backup(); say(""); }
+    catch { readPrices(); say("Connexion au serveur impossible : derniers prix connus affichés."); }
+    loaded = true; bump(); refresh(); return;
+  }
+  if (db) {
+    const c = dbColl();
+    unsub.push(db.collection(c).onSnapshot(snap => {
+      if (c !== dbColl()) return;
+      for (const d of snap.docs) {
+        shards.add(d.id);
+        for (const [id, v] of Object.entries(d.data().o || {}))
+          if (!prices[id] || v.t >= prices[id].t) prices[id] = { p: v.p, t: v.t };
+      }
+      bump();
+      if (!snap.metadata.fromCache) { loaded = true; clearTimeout(dbTimer); say(""); }
+      refresh();
+    }, () => { clearTimeout(dbTimer); say("Connexion à la base perdue. Recharge la page avant de saisir des prix."); }));
+    return;
+  }
+  readPrices(); loaded = true; bump(); refresh();
+  say("Tes prix sont enregistrés dans ce navigateur.");
+}
+const dbColl = () => prefs.srv === DEFAULT_SERVERS[0].id ? "prix" : "prix_" + prefs.srv;
 async function connectRemote() {
-  restore(false);
+  await loadServers();
   await checkAdmin(); route();
-  sb.auth.onAuthStateChange(() => { checkAdmin().then(() => route()); });
-  try { await fetchPrices(); backup(); loaded = true; say(""); }
-  catch { restore(true); bump(); loaded = true; say("Connexion au serveur impossible : derniers prix connus affichés."); }
-  updateNav(); refresh();
+  sb.auth.onAuthStateChange((_e, sess) => { if ((sess?.user?.id || null) !== (user?.id || null)) checkAdmin().then(() => route()); });
+  await loadPrices(); updateNav();
   setInterval(async () => { if (document.hidden || pend.size) return; try { await fetchPrices(lastU); refresh(); } catch {} }, 90000);
 }
-function flushRemote() {
+async function doFlush() {
   clearTimeout(flushT);
-  flushT = setTimeout(async () => {
-    const rows = [...pend.values()]; pend.clear();
-    const { error } = await sb.from("prix").upsert(rows.map(r => ({ id: r.id, p: r.p, t: r.t, k: !!r.k })));
-    if (error) say("Enregistrement refusé : reconnecte-toi en administrateur, puis recommence."); else { backup(); say("Prix enregistré."); }
-  }, 300);
+  const rows = [...pend.values()]; pend.clear();
+  if (!rows.length) return;
+  const { error } = await sb.from("prix_serveur").upsert(rows.map(r => ({ srv: r.srv, id: r.id, p: r.p, t: r.t, k: !!r.k })));
+  if (error) say("Enregistrement refusé : reconnecte-toi avec un compte administrateur, puis recommence."); else { backup(); say("Prix enregistré."); }
 }
-function remoteWrite(id) { pend.set(id, { id, ...prices[id] }); flushRemote(); }
+function remoteWrite(id) { pend.set(prefs.srv + ":" + id, { srv: prefs.srv, id, ...prices[id] }); clearTimeout(flushT); flushT = setTimeout(doFlush, 300); }
 
 async function connect() {
   say("Chargement de tes prix…");
+  restore(false);
   db = window.claude?.use ? await window.claude.use("db") : null;
   if (!db && await initRemote()) return connectRemote();
-  if (!db) {
-    restore(); bump(); loaded = true; updateNav();
-    say("Tes prix sont enregistrés dans ce navigateur.");
-    return refresh();
-  }
-  const timer = setTimeout(() => say("La base de données ne répond pas encore. Attends avant de saisir des prix."), 10000);
-  db.doc("prefs/main").onSnapshot(s => {
-    if (!s.exists || s.metadata.hasPendingWrites) return;
-    const d = s.data();
-    if (JSON.stringify({ ...prefs, ...d }) === JSON.stringify(prefs)) return;
-    Object.assign(prefs, d); bump(); updateNav(); refresh();
-  }, () => {});
-  db.collection("prix").onSnapshot(snap => {
-    for (const d of snap.docs) {
-      shards.add(d.id);
-      for (const [id, v] of Object.entries(d.data().o || {}))
-        if (!prices[id] || v.t >= prices[id].t) prices[id] = { p: v.p, t: v.t };
-    }
-    bump();
-    if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); say(""); }
-    refresh();
-  }, () => { clearTimeout(timer); say("Connexion à la base perdue. Recharge la page avant de saisir des prix."); });
+  fillServerSelects();
+  if (db) {
+    dbTimer = setTimeout(() => say("La base de données ne répond pas encore. Attends avant de saisir des prix."), 10000);
+    db.doc("prefs/main").onSnapshot(s => {
+      if (!s.exists || s.metadata.hasPendingWrites) return;
+      const { srv, ...d } = s.data();
+      if (JSON.stringify({ ...prefs, ...d }) === JSON.stringify(prefs)) return;
+      Object.assign(prefs, d); bump(); updateNav(); refresh();
+    }, () => {});
+  } else { restore(false); readPrices(); }
+  await loadPrices(); updateNav();
 }
 
 /* touch : met à jour la date même si le prix est identique (prix revu à l'écran) */
@@ -294,9 +408,9 @@ function savePrice(id, p, touch = false) {
   prices[id] = v; bump();
   if (remote) { remoteWrite(id); return; }
   if (!db) { backup(); return; }
-  const key = "s" + (id % 40);
+  const key = "s" + (id % 40), c = dbColl();
   enqueue(async () => {
-    const ref = db.doc("prix/" + key), body = { o: { [id]: v } };
+    const ref = db.doc(c + "/" + key), body = { o: { [id]: v } };
     if (shards.has(key)) await ref.update(body);
     else {
       const cur = await ref.get();
@@ -379,7 +493,7 @@ function starBtn(id) {
   b.onclick = () => { prefs.fav = isFav(id) ? prefs.fav.filter(x => x !== id) : [...prefs.fav, id]; savePrefs(); set(); refresh(); };
   return b;
 }
-function setQty(id, q) { if (q > 0) prefs.liste[id] = q; else delete prefs.liste[id]; savePrefs(); }
+function setQty(id, q) { if (remote && !user) { say("Connecte-toi pour garder ta liste de courses."); location.hash = "#connexion"; return; } if (q > 0) prefs.liste[id] = q; else delete prefs.liste[id]; savePrefs(); }
 function updateNav() { $("#nl").textContent = Object.keys(prefs.liste).length || ""; }
 function tile(it, c) {
   return el("div", { className: "tile" },
@@ -458,7 +572,7 @@ function homeView() {
       el("a", { href: "#saisie", textContent: "Ouvrir la saisie rapide" }));
   }
   app.replaceChildren(
-    el("div", { className: "hero" }, el("h1", {}, "Free", el("span", { textContent: "Kama" })), el("p", { textContent: "Le carnet de prix des crafteurs de Dofus." })),
+    el("div", { className: "hero" }, el("h1", {}, "Free", el("span", { textContent: "Kama" })), el("p", { textContent: "Le carnet de prix des crafteurs de Dofus." }), serverField("Serveur des prix")),
     el("div", { className: "home" },
       el("div", { className: "stack" },
         el("a", { className: "panel go", href: "#recherche" }, el("b", { textContent: "Rechercher" }),
@@ -486,7 +600,7 @@ function searchView() {
   const opt = ([v, t]) => el("option", { value: v, textContent: t });
   const search = ctl("input", "q", "q", { type: "search", className: "search", placeholder: "Nom de l'objet, par exemple coiffe bouftou" });
   search.setAttribute("aria-label", "Rechercher un objet");
-  const side = el("aside", { className: "panel filters" },
+  const side = el("aside", { className: "panel filters" }, serverField("Serveur"),
     el("label", {}, "Trier par", ctl("select", "tri", "sort", {}, ...Object.entries(sorts).map(opt))),
     el("label", {}, "Type", ctl("select", "type", "type", {}, opt(["", "Tous les types"]), ...types.map(opt))),
     el("label", {}, "Niveau", el("span", { className: "lv" },
@@ -602,6 +716,7 @@ function listNeeds() {
   return acc;
 }
 function listView() {
+  if (remote && !user) return needLogin("Liste de courses", "Ta liste de courses est liée à ton compte pour ne jamais être perdue. Connecte-toi ou crée un compte gratuit (pseudo et mot de passe).");
   const box = el("div");
   const copy = el("button", { type: "button", textContent: "Copier la liste" });
   copy.onclick = async () => {
@@ -710,13 +825,13 @@ function scopeIds(scope) {
   for (const id of roots) if (DATA.recettes[id]) { set.add(id); for (const [ing] of DATA.recettes[id]) set.add(ing); }
   return [...set].filter(need);
 }
-const quickTabs = active => el("div", { className: "seg" },
+const quickTabs = active => el("div", { className: "qt" }, el("div", { className: "seg" },
   el("a", { href: "#saisie", textContent: "Saisie manuelle", ...(active === "saisie" ? { ariaCurrent: "page" } : {}) }),
-  el("a", { href: "#lecture", textContent: "Lecture d'écran", ...(active === "lecture" ? { ariaCurrent: "page" } : {}) }));
+  el("a", { href: "#lecture", textContent: "Lecture d'écran", ...(active === "lecture" ? { ariaCurrent: "page" } : {}) })), serverField("Les prix iront sur le serveur"));
 function gate(title) {
   app.replaceChildren(el("h1", { textContent: title }), el("div", { style: "height:12px" }),
-    el("section", { className: "panel set" }, el("h2", { textContent: "Réservé à l'administrateur" }),
-      el("p", { className: "sub", textContent: "Tout le monde peut consulter les prix, mais seul l'administrateur peut les modifier." }),
+    el("section", { className: "panel set" }, el("h2", { textContent: "Réservé aux administrateurs" }),
+      el("p", { className: "sub", textContent: "Tout le monde peut consulter les prix, mais seuls les administrateurs peuvent les modifier." }),
       el("a", { href: "#connexion", textContent: user ? "Mon compte" : "Se connecter" })), credit());
 }
 function quickView() {
@@ -896,28 +1011,130 @@ function lectureView() {
   refresh = () => drawL(); drawL();
 }
 
-/* ---------- connexion ---------- */
-function loginView() {
-  const msg = el("p", { className: "old", role: "alert" });
-  if (!remote) { app.replaceChildren(el("h1", { textContent: "Connexion" }), el("p", { className: "sub", textContent: "Les comptes ne sont pas activés sur cette version : les prix restent dans ce navigateur." }), credit()); return; }
-  if (user) {
-    app.replaceChildren(el("h1", { textContent: "Mon compte" }), el("div", { style: "height:12px" }),
-      el("section", { className: "panel set" }, el("p", { textContent: user.email }),
-        el("p", { className: "sub", textContent: admin ? "Administrateur : tu peux modifier les prix." : "Ce compte n'est pas administrateur : consultation seulement." }),
-        el("button", { className: "main", type: "button", textContent: "Se déconnecter", onclick: async () => { await sb.auth.signOut(); } })), credit());
-    return;
-  }
-  const email = el("input", { id: "mail", type: "email", autocomplete: "username", required: true }), pw = el("input", { id: "mdp", type: "password", autocomplete: "current-password", required: true });
-  const form = el("form", { className: "panel set" },
-    el("label", {}, "Adresse e-mail", email), el("label", {}, "Mot de passe", pw), msg,
-    el("button", { className: "main", type: "submit", textContent: "Se connecter" }),
-    el("p", { className: "sub", textContent: "Pas de création de compte : l'accès est réservé à l'administrateur." }));
+/* ---------- connexion, création de compte, profil, administration ---------- */
+let authMode = "in";
+const errText = e => {
+  const m = (e?.message || "").toLowerCase();
+  if (m.includes("invalid login")) return "Pseudo ou mot de passe incorrect.";
+  if (m.includes("already") || m.includes("duplicate")) return "Ce pseudo est déjà pris.";
+  if (m.includes("password")) return "Mot de passe refusé : choisis-en un plus long ou plus varié.";
+  if (m.includes("rate") || m.includes("too many")) return "Trop d'essais. Attends une minute avant de recommencer.";
+  if (m.includes("database error")) return "Pseudo refusé (3 à 20 caractères : lettres, chiffres, _ ou -).";
+  return "Action impossible pour le moment. Vérifie ta connexion et recommence.";
+};
+async function toAvatar(file) {
+  const bmp = await createImageBitmap(file), c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const m = Math.min(bmp.width, bmp.height);
+  c.getContext("2d").drawImage(bmp, (bmp.width - m) / 2, (bmp.height - m) / 2, m, m, 0, 0, 128, 128);
+  return c.toDataURL("image/jpeg", 0.82);
+}
+const field = (label, props) => { const i = el("input", props); return [el("label", {}, label, i), i]; };
+function needLogin(title, why) {
+  app.replaceChildren(el("h1", { textContent: title }), el("div", { style: "height:12px" }),
+    el("section", { className: "panel set" }, el("h2", { textContent: "Connexion nécessaire" }),
+      el("p", { className: "sub", textContent: why }),
+      el("a", { className: "btn main", href: "#connexion", textContent: "Se connecter ou créer un compte" })), credit());
+}
+function authForm() {
+  const msg = el("p", { className: "old", role: "alert" }), up = authMode === "up";
+  const [l1, ps] = field("Pseudo", { id: "ps", autocomplete: "username", required: true, maxLength: 20, placeholder: "3 à 20 caractères" });
+  const [l2, pw] = field("Mot de passe", { id: "mdp", type: "password", autocomplete: up ? "new-password" : "current-password", required: true, minLength: up ? 8 : 1, placeholder: up ? "8 caractères minimum" : "" });
+  const [l3, pw2] = up ? field("Répète le mot de passe", { id: "mdp2", type: "password", autocomplete: "new-password", required: true }) : [null, null];
+  const [l4, ph] = up ? field("Photo de profil (facultatif)", { id: "photo", type: "file", accept: "image/*" }) : [null, null];
+  const go = el("button", { className: "main", type: "submit", textContent: up ? "Créer mon compte" : "Se connecter" });
+  const form = el("form", { className: "panel set" }, l1, l2, l3, l4, msg, go,
+    el("p", { className: "sub", textContent: up ? "Pas d'e-mail demandé : garde bien ton mot de passe, il ne peut pas être récupéré." : "Tu peux utiliser tout le site sans compte. Le compte sert à garder ta liste de courses et tes favoris." }));
   form.onsubmit = async e => {
-    e.preventDefault(); msg.textContent = "";
-    const { error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pw.value });
-    if (error) msg.textContent = "E-mail ou mot de passe incorrect.";
+    e.preventDefault(); msg.textContent = ""; go.disabled = true;
+    try {
+      const pseudo = ps.value.trim();
+      if (up) {
+        if (!/^[A-Za-z0-9_-]{3,20}$/.test(pseudo)) throw { message: "database error" };
+        if (pw.value.length < 8) throw { message: "password" };
+        if (pw.value !== pw2.value) { msg.textContent = "Les deux mots de passe sont différents."; return; }
+        const { data, error } = await sb.auth.signUp({ email: pseudoMail(pseudo), password: pw.value, options: { data: { pseudo } } });
+        if (error) throw error;
+        if (!data.session) { msg.textContent = "Compte créé, mais il faut le confirmer. L'administrateur doit désactiver « Confirm email » dans Supabase."; return; }
+        if (ph.files[0]) { try { await sb.from("profiles").update({ avatar: await toAvatar(ph.files[0]) }).eq("id", data.user.id); } catch {} }
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email: pseudoMail(pseudo), password: pw.value });
+        if (error) throw error;
+      }
+      await checkAdmin(); route();
+    } catch (err) { msg.textContent = errText(err); } finally { go.disabled = false; }
   };
-  app.replaceChildren(el("h1", { textContent: "Connexion" }), el("div", { style: "height:12px" }), form, credit());
+  return form;
+}
+function loginView() {
+  if (!remote) { app.replaceChildren(el("h1", { textContent: "Connexion" }), el("p", { className: "sub", textContent: "Les comptes ne sont pas activés sur cette version : les prix et ta liste restent dans ce navigateur." }), credit()); return; }
+  if (user) return profileView();
+  const tab = (m, t) => el("button", { type: "button", textContent: t, className: authMode === m ? "on" : "", onclick: () => { authMode = m; loginView(); } });
+  app.replaceChildren(el("h1", { textContent: authMode === "up" ? "Créer un compte" : "Connexion" }),
+    el("div", { className: "seg tabs" }, tab("in", "Connexion"), tab("up", "Créer un compte")), authForm(), credit());
+}
+function profileView() {
+  const msg = el("p", { className: "sub", role: "status" });
+  const head = el("section", { className: "panel prof" });
+  const drawHead = () => {
+    const file = el("input", { type: "file", accept: "image/*", id: "newphoto", hidden: true });
+    file.onchange = async () => {
+      if (!file.files[0]) return;
+      try { const a = await toAvatar(file.files[0]); const { error } = await sb.from("profiles").update({ avatar: a }).eq("id", user.id); if (error) throw error; profile = { ...profile, avatar: a }; updateAcct(); drawHead(); msg.textContent = "Photo mise à jour."; }
+      catch { msg.textContent = "La photo n'a pas pu être enregistrée."; }
+    };
+    head.replaceChildren(avatarEl(88), el("div", { className: "stack" },
+      el("h2", { textContent: profile?.pseudo || "Mon compte" }),
+      el("div", { className: "sub", textContent: admin ? "Administrateur : tu peux modifier les prix." : "Compte standard : tu consultes les prix, ta liste de courses est enregistrée." }),
+      el("div", { className: "btns" }, el("button", { type: "button", textContent: "Changer la photo", onclick: () => file.click() }), file,
+        profile?.avatar ? el("button", { type: "button", textContent: "Retirer la photo", onclick: async () => { await sb.from("profiles").update({ avatar: null }).eq("id", user.id); profile = { ...profile, avatar: null }; updateAcct(); drawHead(); } }) : null)));
+  };
+  drawHead();
+  const [l1, n1] = field("Nouveau mot de passe", { id: "npw", type: "password", autocomplete: "new-password", minLength: 8 });
+  const [l2, n2] = field("Répète le nouveau mot de passe", { id: "npw2", type: "password", autocomplete: "new-password" });
+  const pwForm = el("form", { className: "panel set" }, el("h2", { textContent: "Changer de mot de passe" }), l1, l2,
+    el("button", { type: "submit", textContent: "Enregistrer le mot de passe" }));
+  pwForm.onsubmit = async e => {
+    e.preventDefault();
+    if (n1.value.length < 8) { msg.textContent = "8 caractères minimum."; return; }
+    if (n1.value !== n2.value) { msg.textContent = "Les deux mots de passe sont différents."; return; }
+    const { error } = await sb.auth.updateUser({ password: n1.value });
+    msg.textContent = error ? errText(error) : "Mot de passe modifié."; if (!error) { n1.value = n2.value = ""; }
+  };
+  app.replaceChildren(el("h1", { textContent: "Mon compte" }), el("div", { style: "height:12px" }), head, el("div", { style: "height:16px" }), pwForm, msg,
+    el("div", { style: "height:16px" }), el("button", { className: "main", type: "button", textContent: "Se déconnecter", onclick: async () => { await sb.auth.signOut(); await checkAdmin(); location.hash = "#accueil"; route(); } }),
+    admin ? adminPanel() : null, credit());
+}
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+function adminPanel() {
+  const box = el("div", { className: "stack", style: "margin-top:24px" }), note = el("p", { className: "sub", role: "status" });
+  const confirmBtn = (label, fn) => { const b = el("button", { type: "button", textContent: label }); let armed = false;
+    b.onclick = async () => { if (!armed) { armed = true; b.textContent = "Confirmer ?"; setTimeout(() => { armed = false; b.textContent = label; }, 4000); return; } await fn(); }; return b; };
+  async function draw() {
+    const [ad, pr] = await Promise.all([sb.from("admins").select("user_id"), sb.from("profiles").select("id,pseudo")]);
+    const names = new Map((pr.data || []).map(p => [p.id, p.pseudo]));
+    const srvRows = servers.map(s => el("li", {}, el("span", { className: "name", textContent: s.nom }),
+      confirmBtn("Retirer", async () => { const { error } = await sb.from("serveurs").delete().eq("id", s.id); note.textContent = error ? "Suppression impossible." : "Serveur retiré (ses prix aussi)."; await loadServers(); if (prefs.srv !== s.id) draw(); else switchServer(servers[0].id).then(draw); })));
+    const [ln, nameIn] = field("Nouveau serveur", { id: "newsrv", placeholder: "Nom du serveur", maxLength: 40 });
+    const addS = el("form", { className: "bar" }, ln, el("button", { type: "submit", textContent: "Ajouter" }));
+    addS.onsubmit = async e => { e.preventDefault(); const nom = nameIn.value.trim(), id = slug(nom);
+      if (nom.length < 2 || id.length < 2) { note.textContent = "Nom trop court."; return; }
+      const { error } = await sb.from("serveurs").upsert({ id, nom, ordre: Math.max(0, ...servers.map(s => s.ordre || 0)) + 10 });
+      note.textContent = error ? "Ajout refusé." : "Serveur ajouté."; await loadServers(); draw(); };
+    const admRows = (ad.data || []).map(a => el("li", {}, el("span", { className: "name", textContent: names.get(a.user_id) || "(profil inconnu)" }),
+      a.user_id === user.id ? el("span", { className: "sub", textContent: "toi" }) : confirmBtn("Retirer", async () => { const { error } = await sb.from("admins").delete().eq("user_id", a.user_id); note.textContent = error ? "Retrait refusé." : "Administrateur retiré."; draw(); })));
+    const [la, admIn] = field("Ajouter un administrateur (son pseudo)", { id: "newadm", placeholder: "Pseudo exact", maxLength: 20 });
+    const addA = el("form", { className: "bar" }, la, el("button", { type: "submit", textContent: "Nommer admin" }));
+    addA.onsubmit = async e => { e.preventDefault(); const want = admIn.value.trim().toLowerCase();
+      const hit = (pr.data || []).find(p => p.pseudo.toLowerCase() === want);
+      if (!hit) { note.textContent = "Aucun compte avec ce pseudo."; return; }
+      const { error } = await sb.from("admins").upsert({ user_id: hit.id }); note.textContent = error ? "Ajout refusé." : hit.pseudo + " est maintenant administrateur."; draw(); };
+    box.replaceChildren(
+      el("section", { className: "panel set" }, el("h2", { textContent: "Serveurs de jeu" }), el("ul", { className: "rows" }, ...srvRows), addS,
+        el("p", { className: "sub", textContent: "Retirer un serveur supprime aussi tous ses prix." })),
+      el("section", { className: "panel set" }, el("h2", { textContent: "Administrateurs" }), el("ul", { className: "rows" }, ...admRows), addA), note);
+  }
+  draw(); return box;
 }
 
 /* ---------- réglages ---------- */
