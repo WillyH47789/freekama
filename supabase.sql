@@ -106,9 +106,12 @@ create trigger nouveau_profil after insert on auth.users for each row execute fu
 
 -- Serveurs de départ (les admins peuvent en ajouter ou retirer dans l'application)
 insert into public.serveurs (id, nom, ordre) values
-  ('draconiros','Draconiros',10), ('imagiro','Imagiro',20), ('hell-mina','Hell Mina',30), ('tylezia','Tylezia',40),
-  ('tal-kasha','Tal Kasha',50), ('mikhal-1','Mikhal 1',60), ('mikhal-2','Mikhal 2',70), ('ombre','Ombre',80)
-on conflict (id) do nothing;
+  ('salar','Salar',10), ('brial','Brial',20), ('rafal','Rafal',30), ('dakal','Dakal',40), ('kourial','Kourial',50),
+  ('mikhal','Mikhal',60), ('hell-mina','Hell Mina',70), ('tylezia','Tylezia',80), ('imagiro','Imagiro',90), ('draconiros','Draconiros',100)
+on conflict (id) do update set nom = excluded.nom, ordre = excluded.ordre;
+-- retire les anciens serveurs de test qui n'ont aucun prix
+delete from public.serveurs s where s.id in ('tal-kasha','mikhal-1','mikhal-2','ombre')
+  and not exists (select 1 from public.prix_serveur p where p.srv = s.id);
 
 -- ÉTAPE FINALE : devenir administrateur.
 -- 1) Crée ton compte sur le site (bouton « Connexion » > « Créer un compte »).
