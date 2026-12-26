@@ -268,12 +268,14 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 .leg .oui::before{background:var(--plus-bg);border-color:var(--plus)}.leg .non::before{background:var(--surface2);border-style:dashed;border-color:var(--mute)}
 @media (max-width:820px){.toile{height:62dvh}.tz{margin-left:0}}
 .colle ol{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:4px}.colle textarea{width:100%;font:inherit;padding:14px 16px;background:var(--bg);color:var(--ink);border:2px dashed var(--line);border-radius:10px;resize:none}.colle textarea:focus{border-color:var(--gold)}.coche{width:20px;height:20px;margin:0}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.arow .who{min-width:0}.arow>.peux{text-align:right}.ap{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.why{font-size:14px;line-height:1.4;margin-top:3px}.vact{margin:0;flex-wrap:nowrap;gap:8px}.vact button{white-space:nowrap;padding-inline:12px}.npx{width:126px;text-align:right}
+@media (max-width:1080px){.arow{grid-template-columns:minmax(0,1fr) auto}.arow>:last-child:not(button){grid-column:1/-1}.arow>.peux{grid-column:1/-1;grid-row:2;text-align:left}.npx{flex:1;width:auto;min-width:0}.arow{align-items:start}}
 [hidden],label.chk[hidden]{display:none!important}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.1</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.2</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -285,6 +287,7 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
       <a href="#chat" data-r="chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Chat</a>
       <a href="#stuff" data-r="stuff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 3 4-3 5 4-3 4-1-1v11H7V10l-1 1-3-4z"/></svg>Stuff</a>
       <a href="#liste" data-r="liste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Courses<span class="cnt" id="nl"></span></a>
+      <a href="#admin" data-r="admin" id="adm" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16v.5"/></svg>Admin</a>
       <a href="#reglages" data-r="reglages" id="reg" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Réglages</a>
     </div>
     <a class="acct" id="acct" href="#connexion" data-r="connexion" hidden><span class="avw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="t">Connexion</span></a>
@@ -333,7 +336,7 @@ function icon(id, size) {
 const DEFAULT_SERVERS = [["salar", "Salar"], ["brial", "Brial"], ["rafal", "Rafal"], ["dakal", "Dakal"], ["kourial", "Kourial"], ["mikhal", "Mikhal"], ["hell-mina", "Hell Mina"], ["tylezia", "Tylezia"], ["imagiro", "Imagiro"], ["draconiros", "Draconiros"]].map(([id, nom], i) => ({ id, nom, ordre: (i + 1) * 10 }));
 const LEGACY_SRV = "dakal";   // les prix saisis avant l'arrivée des serveurs appartiennent à Dakal
 let servers = DEFAULT_SERVERS.slice();
-const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], metiers: {}, alm: [], offr: [], srv: LEGACY_SRV };
+const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], metiers: {}, alm: [], offr: [], vu: {}, srv: LEGACY_SRV };
 const prices = {};               // id -> {p, t, k} pour le serveur choisi
 let sb = null, remote = false, ready = false, admin = false, user = null, profile = null, lastU = "", pend = new Map(), flushT = 0, acctT = 0;
 let db = null, shards = new Set(), queue = Promise.resolve(), loaded = false, memo = new Map(), unsub = [], dbTimer = 0;
@@ -365,7 +368,7 @@ const needAdmin = () => { if (admin) return false; say("Seuls les administrateur
 function savePrefs() {
   bump(); updateNav();
   const local = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, metiers: prefs.metiers, srv: prefs.srv };
-  if (!remote && !db) Object.assign(local, { fav: prefs.fav, liste: prefs.liste, lock: prefs.lock, alm: prefs.alm, offr: prefs.offr });
+  if (!remote && !db) Object.assign(local, { fav: prefs.fav, liste: prefs.liste, lock: prefs.lock, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu });
   else if (remote && !user) local.fav = prefs.fav;
   try { localStorage.setItem(LP, JSON.stringify(local)); } catch {}
   if (remote && user) pushAccount();
@@ -439,7 +442,7 @@ async function checkAdmin() {
       sb.from("profiles").select("pseudo,avatar").eq("id", user.id).maybeSingle(),
       sb.from("user_data").select("data").eq("user_id", user.id).maybeSingle()]);
     admin = !a.error && a.data.length > 0; profile = p.data || null;
-    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste", "metiers", "alm", "offr"]) if (x[k] !== undefined) prefs[k] = x[k]; }
+    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste", "metiers", "alm", "offr", "vu"]) if (x[k] !== undefined) prefs[k] = x[k]; }
     else if (!d.error) pushAccount();
     if (!admin && !a.error) { prefs.taxe = 2; prefs.perime = 7; }   // réglages réservés aux admins
   } else {
@@ -452,7 +455,7 @@ async function checkAdmin() {
 }
 function pushAccount() {
   clearTimeout(acctT);
-  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste, metiers: prefs.metiers, alm: prefs.alm, offr: prefs.offr };
+  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste, metiers: prefs.metiers, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu };
   if (!uid) return;
   acctT = setTimeout(async () => {
     const { error } = await sb.from("user_data").upsert({ user_id: uid, data, updated_at: new Date().toISOString() });
@@ -469,7 +472,7 @@ function avatarEl(size) {
   return n;
 }
 function updateAcct() {
-  $("#reg").hidden = !(ready && admin);
+  $("#reg").hidden = $("#adm").hidden = !(ready && admin);
   $("#quick").hidden = !(ready && admin);   // la saisie n'existe que pour les administrateurs
   const a = $("#acct"); if (!a) return;
   a.hidden = !remote;
@@ -519,7 +522,7 @@ async function connectRemote() {
     if (document.hidden || !user || acctT) return;
     const uid = user.id, { data } = await sb.from("user_data").select("data").eq("user_id", uid).maybeSingle();
     if (!data || acctT || user?.id !== uid) return;
-    for (const k of ["fav", "liste", "metiers", "alm", "offr"]) if (data.data?.[k] !== undefined) prefs[k] = data.data[k];
+    for (const k of ["fav", "liste", "metiers", "alm", "offr", "vu"]) if (data.data?.[k] !== undefined) prefs[k] = data.data[k];
     bump(); updateNav(); if (curRoute === "connexion") calRedraw(); else refresh();
   });
 }
@@ -1437,6 +1440,88 @@ function stuffView() {
   fill(); if (!stuff.rows.length && matchMedia("(pointer:fine)").matches) zone.focus({ preventScroll: true });
 }
 
+/* ---------- admin : prix qui paraissent trop élevés ---------- */
+/* Trois repères : les objets du même type et de niveau proche, le coût du craft, la vente des objets qui l'utilisent.
+   score 1 = suspect, 4 = très suspect */
+const VMIN = 1000, VFORT = 4;
+const quant = (a, f) => a[Math.min(a.length - 1, Math.floor(a.length * f))];
+const fois = x => (x >= 10 ? num(x) : (Math.round(x * 10) / 10).toLocaleString("fr-FR")) + " fois";
+function suspects() {
+  const ids = Object.keys(prices).map(Number).filter(id => price(id) > 0 && items.has(id)), byType = new Map(), out = [];
+  for (const id of ids) { const t = items.get(id).type; byType.set(t, [...(byType.get(t) || []), id]); }
+  for (const id of ids) {
+    const p = price(id), it = items.get(id);
+    if (p < VMIN || isLocked(id)) continue;
+    const near = l => l.filter(j => j !== id && Math.abs(items.get(j).level - it.level) <= 20).map(price).sort((a, b) => a - b);
+    let g = near(byType.get(it.type));   // même type d'abord, sinon toutes les ressources de ce niveau
+    if (g.length < 5) g = near(ids.filter(j => !DATA.recettes[j]));
+    const why = []; let s = 0;
+    if (g.length >= 5) {
+      const m = quant(g, .5), h = quant(g, .9), v = Math.max(p > 10 * m ? p / h / 3 : 0, p / m / 100);
+      if (v >= 1) { s = v; why.push([fois(p / m), `le prix courant des objets proches (${kamas(m)})`]); }
+    }
+    if (DATA.recettes[id]) {
+      const c = craftSum(id, true);
+      if (!c.m && c.c > 0 && p / c.c >= 3) { s = Math.max(s, p / c.c / 3); why.push([fois(p / c.c), `son coût de craft (${kamas(c.c)})`]); }
+    }
+    const use = (usedBy.get(id) || []).filter(r => price(r) && DATA.recettes[r]).map(r => p * DATA.recettes[r].find(x => x[0] === id)[1] / price(r)).sort((a, b) => a - b);
+    if (use.length && quant(use, .5) >= 2) { s = Math.max(s, quant(use, .5) / 2); why.push([fois(quant(use, .5)), "le prix de vente des objets qui l'utilisent"]); }
+    out.push({ id, p, s, why });
+  }
+  return out;
+}
+const vus = () => prefs.vu[prefs.srv] || {};
+const voir = (id, p) => { const v = { ...vus() }; if (p) v[id] = p; else delete v[id]; prefs.vu = { ...prefs.vu, [prefs.srv]: v }; savePrefs(); };
+let admF = "suspect", admT = "score";
+function adminView() {
+  const box = el("div"), done = new Map();   // id -> { old, now } : lignes traitées pendant cette visite
+  let srv = prefs.srv, order = [], max = 50;
+  const F = {
+    fort: ["Très suspects", o => o.s >= VFORT], suspect: ["Tous les suspects", o => o.s >= 1],
+    million: ["Plus d'un million", o => o.p >= 1e6], vus: ["Déjà validés", null]
+  };
+  const T = { score: ["Le plus suspect", (a, b) => b.s - a.s], prix: ["Prix le plus élevé", (a, b) => b.p - a.p], nom: ["Nom", (a, b) => items.get(a.id).name.localeCompare(items.get(b.id).name, "fr")] };
+  const pick = (id, label, src, cur, set) => { const s = el("select", { id }, ...Object.entries(src).map(([k, v]) => el("option", { value: k, textContent: v[0] }))); s.value = cur; s.onchange = () => { set(s.value); max = 50; done.clear(); fill(); }; return el("label", {}, label, s); };
+  const fF = pick("admf", "Afficher", F, admF, v => admF = v), fT = pick("admt", "Trier par", T, admT, v => admT = v);
+  const line = o => {
+    const it = items.get(o.id), d = done.get(o.id), err = el("div", { className: "old" });
+    const why = d ? "" : el("div", { className: "why" }, ...(o.why.length ? o.why.map(([x, t]) => el("div", {}, el("b", { className: o.s >= VFORT ? "hot" : "xp", textContent: x }), " " + t)) : [el("span", { className: "sub", textContent: admF === "vus" ? "Validé" : "Rien d'anormal à part le montant" })]));
+    const who = el("a", { className: "who", href: "#objet-" + o.id }, icon(o.id, 44), el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) }), why));
+    if (d) return el("div", { className: "arow" }, who, el("div", { className: "peux", textContent: d.ok ? `Validé à ${kamas(d.old)}` : d.now ? `Corrigé : ${kamas(d.old)} → ${kamas(d.now)}` : `Prix effacé (c'était ${kamas(d.old)})` }),
+      el("button", { type: "button", textContent: "Annuler", onclick: () => { if (d.ok) voir(o.id, 0); else { savePrice(o.id, d.old); prices[o.id].t = d.t; if (remote) remoteWrite(o.id); else backup(); } done.delete(o.id); fill(); } }));
+    const f = el("input", { type: "text", inputMode: "decimal", autocomplete: "off", placeholder: "Nouveau prix", className: "npx", id: "v" + o.id });
+    f.setAttribute("aria-label", "Nouveau prix de " + it.name);
+    const act = (now, ok) => { done.set(o.id, { old: o.p, t: prices[o.id].t, now, ok }); if (ok) voir(o.id, o.p); else savePrice(o.id, now); const n = order[order.indexOf(o.id) + 1]; fill(); $("#v" + n)?.focus(); };
+    f.onkeydown = e => { if (e.key !== "Enter" || !f.value.trim()) return; const v = parsePrice(f.value); if (v === null) err.textContent = "Écris un nombre : 12500, 12k ou 1,5m."; else if (v === o.p) act(0, true); else act(v); };
+    return el("div", { className: "arow" }, who,
+      el("div", { className: "ap" }, el("b", { textContent: kamas(o.p) }), el("div", { className: "sub", textContent: ageText(o.id) })),
+      el("div", {}, el("div", { className: "bar vact" }, f, admF === "vus" ? el("button", { type: "button", textContent: "Ne plus valider", onclick: () => { voir(o.id, 0); fill(); } }) : el("button", { type: "button", textContent: "C'est bon", onclick: () => act(0, true) }), el("button", { type: "button", textContent: "Effacer", title: "Remet le prix à 0", onclick: () => act(0) })), err));
+  };
+  function fill() {
+    if (srv !== prefs.srv) { srv = prefs.srv; done.clear(); }
+    if (!loaded) { box.replaceChildren(el("p", { className: "sub", textContent: "Chargement des prix…" })); return; }
+    const all = suspects(), v = vus(), ok = o => v[o.id] === o.p, by = new Map(all.map(o => [o.id, o]));
+    const free = all.filter(o => !ok(o)), n = k => free.filter(F[k][1]).length;
+    let list = admF === "vus" ? all.filter(ok) : free.filter(F[admF][1]);
+    list.sort((a, b) => T[admT][1](a, b) || a.id - b.id);
+    if (done.size) {   // les lignes traitées gardent leur place
+      const ids = list.map(o => o.id);
+      list = [...order.filter(id => done.has(id) || ids.includes(id)), ...ids.filter(id => !order.includes(id))].map(id => by.get(id) || { id, p: price(id), s: 0, why: [] });
+    }
+    order = list.map(o => o.id);
+    box.replaceChildren(
+      el("div", { className: "facts" }, ...[[n("fort"), "très suspects"], [n("suspect"), "suspects en tout"], [n("million"), "à plus d'un million"]].map(([a, t]) => el("div", {}, el("b", { textContent: num(a) }), el("span", { textContent: t })))),
+      el("section", { className: "panel" }, el("div", { className: "ctl" }, fF, fT),
+        list.length ? el("div", {}, ...list.slice(0, max).map(line))
+          : el("p", { className: "sub", textContent: admF === "vus" ? "Aucun prix validé pour l'instant." : "Rien à vérifier ici." }),
+        list.length > max ? el("button", { type: "button", className: "more", textContent: `Afficher la suite (${list.length - max})`, onclick: () => { max += 50; fill(); } }) : null));
+  }
+  app.replaceChildren(el("div", { className: "head" }, el("div", {}, el("h1", { textContent: "Prix à vérifier" }),
+    el("p", { textContent: "Ces prix sortent du lot. Certains sont normaux, comme les butins de boss : vérifie en jeu avant de corriger. Un prix validé ne revient que s'il change." }))), box, credit());
+  refresh = () => { if (!box.contains(document.activeElement) || !document.activeElement.value || document.activeElement.tagName !== "INPUT") { const id = document.activeElement?.id; fill(); if (id) document.getElementById(id)?.focus({ preventScroll: true }); } };
+  fill();
+}
+
 /* ---------- accueil ---------- */
 function homeView() {
   const list = el("ol", { className: "rows" }), note = el("p", { className: "sub" }), alm = el("section", { className: "panel" }), facts = el("div", { className: "facts" });
@@ -2076,13 +2161,14 @@ function route() {
   else if (mj >= 0) { r = "metiers"; metierView(mj); }
   else if (h === "metiers") { r = h; metiersView(); }
   else if (h === "prix") { r = h; priceView(); }
-  else if ((h === "saisie" || h === "lecture" || h === "reglages") && !(ready && admin)) {
+  else if ((h === "saisie" || h === "lecture" || h === "reglages" || h === "admin") && !(ready && admin)) {
     if (ready) { history.replaceState(null, "", "#accueil"); homeView(); } else app.textContent = "Chargement…";
   }
   else if (h === "recherche") { r = h; searchView(); }
   else if (h === "favoris") { r = h; favView(); }
   else if (h === "chat") { r = h; curRoute = h; chatView(); }
   else if (h === "stuff") { r = h; stuffView(); }
+  else if (h === "admin") { r = h; adminView(); }
   else if (h === "liste") { r = h; listView(); }
   else if (h === "almanax") { r = h; almView(); }
   else if (h === "reglages") { r = h; setView(); }
