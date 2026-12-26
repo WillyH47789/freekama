@@ -268,14 +268,18 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 .leg .oui::before{background:var(--plus-bg);border-color:var(--plus)}.leg .non::before{background:var(--surface2);border-style:dashed;border-color:var(--mute)}
 @media (max-width:820px){.toile{height:62dvh}.tz{margin-left:0}}
 .colle ol{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:4px}.colle textarea{width:100%;font:inherit;padding:14px 16px;background:var(--bg);color:var(--ink);border:2px dashed var(--line);border-radius:10px;resize:none}.colle textarea:focus{border-color:var(--gold)}.coche{width:20px;height:20px;margin:0}
-.arow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.arow .who{min-width:0}.arow>.peux{text-align:right}.ap{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.why{font-size:14px;line-height:1.4;margin-top:3px}.vact{margin:0;flex-wrap:nowrap;gap:8px}.vact button{white-space:nowrap;padding-inline:12px}.npx{width:126px;text-align:right}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.arow .who{min-width:0}.qui{display:flex;align-items:center;gap:12px;min-width:0}.cp{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0}.cp .i{width:20px;height:20px}.agrp{font-size:18px;margin:22px 0 10px}.agrp:first-child{margin-top:4px}.arow>.peux{text-align:right}.ap{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.why{font-size:14px;line-height:1.4;margin-top:3px}.vact{margin:0;flex-wrap:nowrap;gap:8px}.vact button{white-space:nowrap;padding-inline:12px}.npx{width:126px;text-align:right}
 @media (max-width:1080px){.arow{grid-template-columns:minmax(0,1fr) auto}.arow>:last-child:not(button){grid-column:1/-1}.arow>.peux{grid-column:1/-1;grid-row:2;text-align:left}.npx{flex:1;width:auto;min-width:0}.arow{align-items:start}}
+@media (max-width:560px){.arow{grid-template-columns:minmax(0,1fr)}.arow>.ap{text-align:left;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.arow>button{justify-self:start}.arow>.peux{grid-row:auto}.qui{align-items:flex-start}}
+@media (max-width:560px){.prow .p .sub{display:block;max-width:100px;white-space:normal;margin-left:auto}}.moy{font-size:12px;color:var(--mute)}.gain.douteux{color:var(--minus);background:var(--minus-bg);display:inline-block}.alp{display:block;color:var(--minus);font-size:13px;font-weight:700}
+.diff.louche{background:var(--minus-bg);color:var(--minus);border:1.5px solid var(--minus)}.diff .alx{margin:8px 0 0;font-weight:600}
+.cpn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;margin:-4px 0 -4px 4px;border:0;background:none;color:var(--mute);vertical-align:middle;border-radius:6px}.cpn .i{width:16px;height:16px}.cpn:hover{color:var(--gold-text);background:var(--line)}.cpn.fait{color:var(--plus)}h1 .cpn{width:36px;height:36px}h1 .cpn .i{width:20px;height:20px}
 [hidden],label.chk[hidden]{display:none!important}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.2.1</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.3</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -633,10 +637,15 @@ function calc(id) {
   const sale = price(id), cc = craftCost(id);
   const tax = Math.round(sale * prefs.taxe) / 100, complete = sale > 0 && cc.m === 0;
   const gain = complete ? sale - tax - cc.c : null;
-  return { sale, tax, cost: cc.c, missing: cc.m, complete, gain, pct: complete && cc.c > 0 ? gain / cc.c * 100 : null };
+  /* vente et craft trop éloignés : un des prix est sans doute faux. rang = bénéfice utilisé pour classer */
+  const x = complete && cc.c > 0 ? sale / cc.c : 1, douteux = x >= ECART || x <= 1 / ECART ? x : 0;
+  return { sale, tax, cost: cc.c, missing: cc.m, complete, gain, pct: complete && cc.c > 0 ? gain / cc.c * 100 : null, douteux, rang: douteux ? null : gain };
 }
+const ECART = 5;
+const ecartText = c => { const k = c.douteux >= 1 ? c.douteux : 1 / c.douteux, n = k >= 10 ? num(k) : (Math.floor(k * 10) / 10).toLocaleString("fr-FR"); return c.douteux >= 1 ? `la vente est ${n} fois plus chère que le craft` : `le craft est ${n} fois plus cher que la vente`; };
+const alertePrix = c => c.douteux ? el("span", { className: "alp", textContent: "⚠ Prix douteux", title: "Attention : " + ecartText(c) }) : null;
 const tone = g => g > 0 ? "plus" : g < 0 ? "minus" : "zero";
-const badge = c => c.complete ? el("span", { className: "gain " + tone(c.gain), textContent: signed(c.gain) }) : null;
+const badge = c => c.douteux ? el("span", { className: "gain douteux", textContent: "⚠ Prix douteux", title: "Attention : " + ecartText(c) }) : c.complete ? el("span", { className: "gain " + tone(c.gain), textContent: signed(c.gain) }) : null;
 const sub = it => `${DATA.types[it.type]} · niv. ${it.level}`;
 function hintFor(ing) {
   if (!prefs.cascade || !DATA.recettes[ing]) return "";
@@ -663,7 +672,7 @@ function tile(it, c) {
     el("a", { className: "tl", href: "#objet-" + it.id }, icon(it.id, 64),
       el("span", { className: "name", textContent: it.name }),
       el("span", { className: "sub", textContent: sub(it) }),
-      el("span", { className: "sub", textContent: c.sale ? "Prix " + kamas(c.sale) : "Prix 0 kamas" }),
+      el("span", { className: "sub", textContent: c.sale ? "Prix moyen " + kamas(c.sale) : "Pas de prix" }),
       craftTag(it.id), badge(c)),
     starBtn(it.id));
 }
@@ -694,10 +703,11 @@ function lockBox(id) {
   k.onchange = () => setLock(id, k.checked);
   return el("label", { className: "chk", title: "La lecture d'écran ne modifiera plus ce prix" }, k, "Garder mon prix");
 }
+const moyenNote = () => el("span", { className: "moy", textContent: "Prix moyen de l'HDV, il peut varier en jeu." });
 function priceField(id, label) {
   if (!admin) {
     queueMicrotask(() => updFields([id]));
-    return el("div", { className: "price" }, el("span", { className: "lab", textContent: label }), el("strong", { id: "p" + id }), el("span", { id: "a" + id }));
+    return el("div", { className: "price" }, el("span", { className: "lab", textContent: label }), el("strong", { id: "p" + id }), el("span", { id: "a" + id }), moyenNote());
   }
   const input = el("input", { id: "p" + id, className: "pi", inputMode: "decimal", autocomplete: "off", value: fieldValue(id) });
   const err = el("span", { className: "old" }), age = el("span", { id: "a" + id });
@@ -709,7 +719,7 @@ function priceField(id, label) {
     err.textContent = ""; savePrice(id, p, true); refresh();
   });
 
-  const l = el("div", { className: "price" }, el("label", { htmlFor: "p" + id, textContent: label }), input, err, age, lockBox(id));
+  const l = el("div", { className: "price" }, el("label", { htmlFor: "p" + id, textContent: label }), input, err, age, moyenNote(), lockBox(id));
   queueMicrotask(() => updFields([id]));
   return l;
 }
@@ -814,10 +824,10 @@ function metierView(j) {
     const lv = jobLevel(j), words = norm(jobF.q).split(/\s+/).filter(Boolean), by = sort.value;
     const rows = list.filter(it => words.every(w => it.key.includes(w)) && (!real || !jobF.mine || it.level <= lv)).map(it => {
       const c = calc(it.id), xp = real ? craftXp(it.id, lv) : 0, net = c.complete ? c.gain : c.missing ? null : -c.cost;
-      return { it, c, xp, net, kxp: xp && net !== null ? net / xp : null };
+      return { it, c, xp, net, kxp: xp && net !== null && !c.douteux ? net / xp : null };
     });
     const low = v => v ?? -Infinity;
-    const cmp = { xp: (a, b) => b.xp - a.xp || b.it.level - a.it.level, kxp: (a, b) => low(b.kxp) - low(a.kxp) || b.xp - a.xp || 0, gain: (a, b) => low(b.c.gain) - low(a.c.gain) || b.it.level - a.it.level || 0,
+    const cmp = { xp: (a, b) => b.xp - a.xp || b.it.level - a.it.level, kxp: (a, b) => low(b.kxp) - low(a.kxp) || b.xp - a.xp || 0, gain: (a, b) => low(b.c.rang) - low(a.c.rang) || b.it.level - a.it.level || 0,
       niv: (a, b) => b.it.level - a.it.level, nom: (a, b) => a.it.name.localeCompare(b.it.name, "fr") };
     rows.sort(cmp[by]);
     const th = (t, n = true) => el("th", { className: n ? "n" : "", textContent: t });
@@ -850,8 +860,8 @@ const priceF = { q: "", scope: "tout", type: "", sort: "nom", known: true };
 function priceRow(it) {
   const p = price(it.id);
   return el("a", { className: "prow", href: "#objet-" + it.id }, icon(it.id, 48),
-    el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) })),
-    el("span", { className: "p" }, el("b", { className: p ? "" : "none", textContent: p ? kamas(p) : "Pas de prix" }), p ? el("span", { className: "sub" + (stale(it.id) ? " old" : ""), textContent: ageText(it.id).replace("Relevé ", "") }) : null));
+    el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) }), DATA.recettes[it.id] ? alertePrix(calc(it.id)) : null),
+    el("span", { className: "p" }, el("b", { className: p ? "" : "none", textContent: p ? kamas(p) : "Pas de prix" }), p ? el("span", { className: "sub" + (stale(it.id) ? " old" : ""), textContent: "prix moyen · " + ageText(it.id).replace("Relevé ", "") }) : null));
 }
 function priceView() {
   let limit = 60;
@@ -919,7 +929,7 @@ function usedPanel(id) {
   let limit = 8;
   const list = el("ol", { className: "rows" }), more = el("button", { className: "more", type: "button", textContent: "Voir plus", onclick: () => { limit += 20; fill(); } });
   const fill = () => {
-    const res = ids.map(x => [items.get(x), calc(x)]).sort((a, b) => (b[1].gain ?? -Infinity) - (a[1].gain ?? -Infinity) || b[0].level - a[0].level || 0);
+    const res = ids.map(x => [items.get(x), calc(x)]).sort((a, b) => (b[1].rang ?? -Infinity) - (a[1].rang ?? -Infinity) || b[0].level - a[0].level || 0);
     list.replaceChildren(...res.slice(0, limit).map(([it, c]) => el("li", {}, el("a", { href: "#objet-" + it.id }, icon(it.id, 40),
       el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) })), badge(c) || ""))));
     more.hidden = res.length <= limit;
@@ -991,7 +1001,7 @@ function checkAlerts(fire) {
   const s = prefs.srv, old = al.etat[s] || {}, now = {}, fresh = [];
   for (const id of prefs.fav) {
     if (!DATA.recettes[id]) continue;
-    const c = calc(id); now[id] = c.complete && c.gain > 0 ? 1 : 0;
+    const c = calc(id); now[id] = c.complete && c.gain > 0 && !c.douteux ? 1 : 0;
     if (fire && old[id] === 0 && now[id]) fresh.push(id);
   }
   al.etat[s] = now;
@@ -1112,7 +1122,7 @@ function shareItem(id) {
 }
 function chatItem(id) {
   const it = items.get(id), p = price(id);
-  return el("a", { className: "citem", href: "#objet-" + id }, icon(id, 44), el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: p ? kamas(p) : "Pas de prix" })),
+  return el("a", { className: "citem", href: "#objet-" + id }, icon(id, 44), el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: p ? "Prix moyen " + kamas(p) : "Pas de prix" })),
     DATA.recettes[id] ? badge(calc(id)) : null);
 }
 function chatView() {
@@ -1430,7 +1440,7 @@ function stuffView() {
           el("button", { type: "button", textContent: all ? "Tout décocher" : "Tout cocher", onclick: () => { for (const x of rows) x.r.on = !all; saveStuff(); fill(); } }), add,
           el("button", { type: "button", textContent: "Effacer", onclick: () => { stuff = { ...stuff, rows: [], out: [] }; saveStuff(); note.textContent = ""; fill(); zone.focus(); } })),
         el("div", { className: "bar", style: "margin:0" }, cascadeBox()),
-        el("div", { className: "tblw" }, el("table", { className: "tbl" }, el("thead", {}, el("tr", {}, th(""), th("Objet"), th("Nombre", 1), th("Prix d'achat", 1), th("Coût du craft", 1), th("Le moins cher", 1))), el("tbody", {}, ...rows.map(line)))),
+        el("div", { className: "tblw" }, el("table", { className: "tbl" }, el("thead", {}, el("tr", {}, th(""), th("Objet"), th("Nombre", 1), th("Prix moyen", 1), th("Coût du craft", 1), th("Le moins cher", 1))), el("tbody", {}, ...rows.map(line)))),
         el("div", { className: "sum" }, el("div", {}, "Tout crafter" + part(known) + " :", el("b", { textContent: kamas(sum(known, x => x.c)) })), el("div", {}, "Tout acheter" + part(priced) + " :", el("b", { textContent: kamas(sum(priced, x => x.p)) })))) : "",
       stuff.out.length ? el("section", { className: "panel", style: "margin-top:16px" }, el("h2", { textContent: "Sans recette" }), el("p", { className: "sub", style: "margin:0 0 6px", textContent: "Ces objets ne se craftent pas (Dofus, montures…) ou ne sont pas dans FreeKama." }), el("p", { style: "margin:0", textContent: stuff.out.join(", ") })) : "");
   }
@@ -1462,7 +1472,8 @@ function suspects() {
     }
     if (DATA.recettes[id]) {
       const c = craftSum(id, true);
-      if (!c.m && c.c > 0 && p / c.c >= 3) { s = Math.max(s, p / c.c / 3); why.push([fois(p / c.c), `son coût de craft (${kamas(c.c)})`]); }
+      if (!c.m && c.c > 0 && p / c.c >= 5) { s = Math.max(s, p / c.c / 5);   // vendre 2 à 4 fois le coût du craft est courant
+        why.push([fois(p / c.c), `son coût de craft (${kamas(c.c)})`]); }
     }
     const use = (usedBy.get(id) || []).filter(r => price(r) && DATA.recettes[r]).map(r => p * DATA.recettes[r].find(x => x[0] === id)[1] / price(r)).sort((a, b) => a - b);
     if (use.length && quant(use, .5) >= 2) { s = Math.max(s, quant(use, .5) / 2); why.push([fois(quant(use, .5)), "le prix de vente des objets qui l'utilisent"]); }
@@ -1472,26 +1483,43 @@ function suspects() {
 }
 const vus = () => prefs.vu[prefs.srv] || {};
 const voir = (id, p) => { const v = { ...vus() }; if (p) v[id] = p; else delete v[id]; prefs.vu = { ...prefs.vu, [prefs.srv]: v }; savePrefs(); };
-let admF = "suspect", admT = "score";
+let admF = "suspect", admT = "score", admY = "", admAuto = false;
+try { admAuto = localStorage.getItem("freekama-copie") === "1"; } catch {}
+const COPIE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4V5a2 2 0 0 1 2-2h9v1"/></svg>', FAIT = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
 function adminView() {
   const box = el("div"), done = new Map();   // id -> { old, now } : lignes traitées pendant cette visite
   let srv = prefs.srv, order = [], max = 50;
   const F = {
-    fort: ["Très suspects", o => o.s >= VFORT], suspect: ["Tous les suspects", o => o.s >= 1],
+    suspect: ["Tous les suspects", o => o.s >= 1], fort: ["Très suspects", o => o.s >= VFORT], moyen: ["Suspects", o => o.s >= 1 && o.s < VFORT],
     million: ["Plus d'un million", o => o.p >= 1e6], vus: ["Déjà validés", null]
   };
-  const T = { score: ["Le plus suspect", (a, b) => b.s - a.s], prix: ["Prix le plus élevé", (a, b) => b.p - a.p], nom: ["Nom", (a, b) => items.get(a.id).name.localeCompare(items.get(b.id).name, "fr")] };
+  const typeOf = id => DATA.types[items.get(id).type], niv = o => o.s >= VFORT ? "Très suspects" : o.s >= 1 ? "Suspects" : "Sans anomalie";
+  const T = { score: ["Importance", (a, b) => b.s - a.s, niv], type: ["Type d'objet", (a, b) => typeOf(a.id).localeCompare(typeOf(b.id), "fr") || b.s - a.s, o => typeOf(o.id)], prix: ["Prix le plus élevé", (a, b) => b.p - a.p], nom: ["Nom", (a, b) => items.get(a.id).name.localeCompare(items.get(b.id).name, "fr")] };
   const pick = (id, label, src, cur, set) => { const s = el("select", { id }, ...Object.entries(src).map(([k, v]) => el("option", { value: k, textContent: v[0] }))); s.value = cur; s.onchange = () => { set(s.value); max = 50; done.clear(); fill(); }; return el("label", {}, label, s); };
   const fF = pick("admf", "Afficher", F, admF, v => admF = v), fT = pick("admt", "Trier par", T, admT, v => admT = v);
+  const sY = el("select", { id: "admy" }), fY = el("label", {}, "Type d'objet", sY);
+  sY.onchange = () => { admY = sY.value; max = 50; done.clear(); fill(); };
+  const auto = el("input", { type: "checkbox", checked: admAuto, id: "admc" });
+  auto.onchange = () => { admAuto = auto.checked; try { localStorage.setItem("freekama-copie", admAuto ? "1" : "0"); } catch {} };
+  /* copie le nom puis place le curseur dans le prix : il reste à coller dans l'HDV et à taper le prix lu */
+  async function copyName(id) {
+    let ok = true; $("#v" + id)?.focus();
+    try { await navigator.clipboard.writeText(items.get(id).name); } catch { ok = false; }
+    const b = $("#c" + id); if (!b) return;
+    b.innerHTML = ok ? FAIT : COPIE; b.classList.toggle("fait", ok); b.title = ok ? "Copié" : "Copie impossible ici";
+    clearTimeout(b.tm); b.tm = setTimeout(() => { b.innerHTML = COPIE; b.classList.remove("fait"); b.title = "Copier le nom"; }, 2000);
+  }
   const line = o => {
     const it = items.get(o.id), d = done.get(o.id), err = el("div", { className: "old" });
     const why = d ? "" : el("div", { className: "why" }, ...(o.why.length ? o.why.map(([x, t]) => el("div", {}, el("b", { className: o.s >= VFORT ? "hot" : "xp", textContent: x }), " " + t)) : [el("span", { className: "sub", textContent: admF === "vus" ? "Validé" : "Rien d'anormal à part le montant" })]));
-    const who = el("a", { className: "who", href: "#objet-" + o.id }, icon(o.id, 44), el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) }), why));
+    const cp = el("button", { type: "button", className: "cp", id: "c" + o.id, title: "Copier le nom", innerHTML: COPIE, onclick: () => copyName(o.id) });
+    cp.setAttribute("aria-label", "Copier le nom : " + it.name);
+    const who = el("div", { className: "qui" }, cp, el("a", { className: "who", href: "#objet-" + o.id }, icon(o.id, 44), el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) }), why)));
     if (d) return el("div", { className: "arow" }, who, el("div", { className: "peux", textContent: d.ok ? `Validé à ${kamas(d.old)}` : d.now ? `Corrigé : ${kamas(d.old)} → ${kamas(d.now)}` : `Prix effacé (c'était ${kamas(d.old)})` }),
       el("button", { type: "button", textContent: "Annuler", onclick: () => { if (d.ok) voir(o.id, 0); else { savePrice(o.id, d.old); prices[o.id].t = d.t; if (remote) remoteWrite(o.id); else backup(); } done.delete(o.id); fill(); } }));
     const f = el("input", { type: "text", inputMode: "decimal", autocomplete: "off", placeholder: "Nouveau prix", className: "npx", id: "v" + o.id });
     f.setAttribute("aria-label", "Nouveau prix de " + it.name);
-    const act = (now, ok) => { done.set(o.id, { old: o.p, t: prices[o.id].t, now, ok }); if (ok) voir(o.id, o.p); else savePrice(o.id, now); const n = order[order.indexOf(o.id) + 1]; fill(); $("#v" + n)?.focus(); };
+    const act = (now, ok) => { done.set(o.id, { old: o.p, t: prices[o.id].t, now, ok, s: o.s }); if (ok) voir(o.id, o.p); else savePrice(o.id, now); const n = order[order.indexOf(o.id) + 1]; fill(); if (n && admAuto && $("#v" + n)) copyName(n); else $("#v" + n)?.focus(); };
     f.onkeydown = e => { if (e.key !== "Enter" || !f.value.trim()) return; const v = parsePrice(f.value); if (v === null) err.textContent = "Écris un nombre : 12500, 12k ou 1,5m."; else if (v === o.p) act(0, true); else act(v); };
     return el("div", { className: "arow" }, who,
       el("div", { className: "ap" }, el("b", { textContent: kamas(o.p) }), el("div", { className: "sub", textContent: ageText(o.id) })),
@@ -1503,16 +1531,23 @@ function adminView() {
     const all = suspects(), v = vus(), ok = o => v[o.id] === o.p, by = new Map(all.map(o => [o.id, o]));
     const free = all.filter(o => !ok(o)), n = k => free.filter(F[k][1]).length;
     let list = admF === "vus" ? all.filter(ok) : free.filter(F[admF][1]);
+    const types = new Map(); for (const o of list) types.set(typeOf(o.id), (types.get(typeOf(o.id)) || 0) + 1);
+    if (admY && !types.has(admY)) types.set(admY, 0);
+    sY.replaceChildren(el("option", { value: "", textContent: `Tous (${list.length})` }), ...[...types].sort((a, b) => a[0].localeCompare(b[0], "fr")).map(([t, k]) => el("option", { value: t, textContent: `${t} (${k})` })));
+    sY.value = admY; if (admY) list = list.filter(o => typeOf(o.id) === admY);
     list.sort((a, b) => T[admT][1](a, b) || a.id - b.id);
     if (done.size) {   // les lignes traitées gardent leur place
       const ids = list.map(o => o.id);
-      list = [...order.filter(id => done.has(id) || ids.includes(id)), ...ids.filter(id => !order.includes(id))].map(id => by.get(id) || { id, p: price(id), s: 0, why: [] });
+      list = [...order.filter(id => done.has(id) || ids.includes(id)), ...ids.filter(id => !order.includes(id))].map(id => { const o = by.get(id) || { id, p: price(id), s: 0, why: [] }; return done.has(id) ? { ...o, s: done.get(id).s } : o; });
     }
     order = list.map(o => o.id);
+    const grp = T[admT][2], tot = new Map(); if (grp) for (const o of list) tot.set(grp(o), (tot.get(grp(o)) || 0) + 1);
+    const lines = []; let last = null;
+    for (const o of list.slice(0, max)) { const g = grp?.(o); if (g && g !== last) { last = g; lines.push(el("h2", { className: "agrp" }, g + " ", el("span", { className: "sub", textContent: tot.get(g) }))); } lines.push(line(o)); }
     box.replaceChildren(
       el("div", { className: "facts" }, ...[[n("fort"), "très suspects"], [n("suspect"), "suspects en tout"], [n("million"), "à plus d'un million"]].map(([a, t]) => el("div", {}, el("b", { textContent: num(a) }), el("span", { textContent: t })))),
-      el("section", { className: "panel" }, el("div", { className: "ctl" }, fF, fT),
-        list.length ? el("div", {}, ...list.slice(0, max).map(line))
+      el("section", { className: "panel" }, el("div", { className: "ctl" }, fF, fY, fT, el("label", { className: "chk", title: "Après chaque prix enregistré, le nom suivant est déjà copié" }, auto, "Copier le suivant tout seul")),
+        list.length ? el("div", {}, ...lines)
           : el("p", { className: "sub", textContent: admF === "vus" ? "Aucun prix validé pour l'instant." : "Rien à vérifier ici." }),
         list.length > max ? el("button", { type: "button", className: "more", textContent: `Afficher la suite (${list.length - max})`, onclick: () => { max += 50; fill(); } }) : null));
   }
@@ -1521,6 +1556,29 @@ function adminView() {
   refresh = () => { if (!box.contains(document.activeElement) || !document.activeElement.value || document.activeElement.tagName !== "INPUT") { const id = document.activeElement?.id; fill(); if (id) document.getElementById(id)?.focus({ preventScroll: true }); } };
   fill();
 }
+
+/* ---------- petit bouton « copier le nom » à côté de chaque objet ---------- */
+function addCopy(root) {
+  if (root.nodeType !== 1) return;
+  const page = /^#(objet|arbre)-/.test(location.hash) ? ",h1" : "";
+  for (const n of [...(root.matches(".name" + page) ? [root] : []), ...root.querySelectorAll(".name" + page)]) {
+    if (n.dataset.cp || n.closest(".arow,.set")) continue;   // l'onglet Admin a déjà son bouton
+    const nom = n.textContent.trim().replace(/^\d[\d\s]*×\s*/, "");
+    if (!nom || !DATA || !(n.closest('a[href^="#objet-"]') || byName(nom))) continue;
+    n.dataset.cp = "1";
+    const b = el("button", { type: "button", className: "cpn", title: "Copier le nom", innerHTML: COPIE });
+    b.setAttribute("aria-label", "Copier le nom : " + nom);
+    b.onclick = async e => {
+      e.preventDefault(); e.stopPropagation();   // le bouton est souvent dans un lien vers la fiche
+      let ok = true; try { await navigator.clipboard.writeText(nom); } catch { ok = false; }
+      b.innerHTML = ok ? FAIT : COPIE; b.classList.toggle("fait", ok); b.title = ok ? "Copié" : "Copie impossible ici";
+      clearTimeout(b.tm); b.tm = setTimeout(() => { b.innerHTML = COPIE; b.classList.remove("fait"); b.title = "Copier le nom"; }, 1800);
+    };
+    n.append(b);
+  }
+}
+const copyObs = new MutationObserver(l => { for (const m of l) for (const n of m.addedNodes) if (n.isConnected) addCopy(n); });
+for (const n of [app, $("#alertes")]) copyObs.observe(n, { childList: true, subtree: true });
 
 /* ---------- accueil ---------- */
 function homeView() {
@@ -1537,14 +1595,15 @@ function homeView() {
   hero.append(el("h1", { textContent: "Combien vaut ton craft ?" }), el("p", { textContent: "Les prix de l'hôtel de vente, le coût de chaque recette et le bénéfice après taxe." }), ask);
   const jobs = MET.metiers.map((_, j) => j).filter(jobReal);
   function fill() {
-    const best = craft.map(it => [it, calc(it.id)]).filter(x => x[1].complete).sort((a, b) => b[1].gain - a[1].gain);
+    const complets = craft.map(it => [it, calc(it.id)]).filter(x => x[1].complete), louches = complets.filter(x => x[1].douteux).length;
+    const best = complets.filter(x => !x[1].douteux).sort((a, b) => b[1].gain - a[1].gain);
     list.replaceChildren(...best.slice(0, limit).map(([it, c]) =>
       el("li", {}, el("a", { href: "#objet-" + it.id }, icon(it.id, 48),
         el("span", {}, el("div", { className: "name", textContent: it.name }),
-          el("div", { className: "sub", textContent: `Vente ${kamas(c.sale)} · craft ${kamas(c.cost)}` })),
+          el("div", { className: "sub", textContent: `Prix moyen ${kamas(c.sale)} · craft ${kamas(c.cost)}` })),
         badge(c)))));
     note.textContent = !loaded ? "Chargement des prix…"
-      : best.length ? `Bénéfice après la taxe de ${prefs.taxe.toLocaleString("fr-FR")} %, quand tous les prix sont connus.`
+      : best.length ? `Bénéfice après la taxe de ${prefs.taxe.toLocaleString("fr-FR")} %, quand tous les prix sont connus.` + (louches ? ` ${num(louches)} objets aux prix douteux sont retirés.` : "")
       : "Aucun objet complet pour l'instant sur ce serveur : il faut le prix de vente et celui de chaque ingrédient.";
     more.hidden = best.length <= limit;
     const known = Object.values(prices).filter(v => v.p > 0), last = Math.max(0, ...known.map(v => v.t));
@@ -1610,8 +1669,8 @@ function searchView() {
       nom: (a, b) => a[0].name.localeCompare(b[0].name, "fr"),
       nivUp: (a, b) => a[0].level - b[0].level,
       nivDown: (a, b) => b[0].level - a[0].level,
-      gain: (a, b) => (b[1].gain ?? -Infinity) - (a[1].gain ?? -Infinity) || 0,
-      pct: (a, b) => (b[1].pct ?? -Infinity) - (a[1].pct ?? -Infinity) || 0,
+      gain: (a, b) => (b[1].rang ?? -Infinity) - (a[1].rang ?? -Infinity) || 0,
+      pct: (a, b) => (b[1].douteux ? -Infinity : b[1].pct ?? -Infinity) - (a[1].douteux ? -Infinity : a[1].pct ?? -Infinity) || 0,
       recent: (a, b) => last(b[0]) - last(a[0]),
     };
     res.sort(by[filters.sort]);
@@ -1628,7 +1687,7 @@ function searchView() {
 function favView() {
   const grid = el("div", { className: "grid" }), note = el("p", { className: "sub" });
   function fill() {
-    const res = prefs.fav.filter(id => DATA.recettes[id]).map(id => [items.get(id), calc(id)]).sort((a, b) => (b[1].gain ?? -Infinity) - (a[1].gain ?? -Infinity) || 0);
+    const res = prefs.fav.filter(id => DATA.recettes[id]).map(id => [items.get(id), calc(id)]).sort((a, b) => (b[1].rang ?? -Infinity) - (a[1].rang ?? -Infinity) || 0);
     note.textContent = res.length ? "Tes favoris, du plus rentable au moins rentable." : "Aucun favori pour l'instant. Clique sur l'étoile d'un objet, dans la recherche ou sur sa fiche, pour le suivre ici.";
     grid.replaceChildren(...res.map(([it, c]) => tile(it, c)));
   }
@@ -1672,13 +1731,13 @@ function itemView(id) {
     updFields([id, ...rec.map(r => r[0])]);
     const full = hasTree(id) ? craftSum(id, true) : null;
     const c = calc(id), row = (t, v) => el("div", {}, el("dt", { textContent: t }), el("dd", { textContent: v }));
-    diff.className = "diff " + (c.complete ? tone(c.gain) : "zero");
-    const head = c.complete ? (c.gain > 0 ? "Rentable à crafter" : c.gain < 0 ? "Craft à perte" : "Ni gain ni perte") : "Bénéfice après taxe";
+    diff.className = "diff " + (c.douteux ? "louche" : c.complete ? tone(c.gain) : "zero");
+    const head = c.douteux ? "Bénéfice à ne pas croire" : c.complete ? (c.gain > 0 ? "Rentable à crafter" : c.gain < 0 ? "Craft à perte" : "Ni gain ni perte") : "Bénéfice après taxe";
     const hint = !c.sale && c.missing ? `Il manque le prix de vente et ${c.missing} prix d'ingrédient.`
       : !c.sale ? "Il manque le prix de vente." : c.missing ? `Il manque ${c.missing} prix d'ingrédient.`
       : `${num(Math.round(c.pct * 10) / 10)} % par rapport au coût du craft`;
     diff.replaceChildren(el("div", { textContent: head }), el("strong", { textContent: c.complete ? signed(c.gain) : "Prix incomplets" }),
-      el("div", { textContent: hint }),
+      el("div", { textContent: hint }), c.douteux ? el("p", { className: "alx", textContent: `⚠ Prix douteux : ${ecartText(c)}. Un des prix est sans doute faux, vérifie en jeu avant de crafter.` }) : "",
       el("dl", {}, row("Vente :", kamas(c.sale)), row(`Taxe HDV (${num(prefs.taxe)} %) :`, "−" + kamas(c.tax)),
         row(c.missing ? "Coût connu :" : "Coût du craft :", kamas(c.cost)),
         full && !full.m && (c.missing || full.c < c.cost - 0.5) ? row("Cascade avec tous les niveaux :", kamas(full.c)) : null));
@@ -1741,7 +1800,7 @@ function listView() {
           el("tbody", {}, ...own)))), offrSection(fill) || "",
       el("section", { className: "panel", style: "margin-top:16px" }, el("h2", { textContent: "Ressources à acheter" }),
         el("div", { className: "tblw" }, el("table", { className: "tbl" },
-          el("thead", {}, el("tr", {}, el("th", { textContent: "Ressource" }), el("th", { className: "n", textContent: "Quantité" }), el("th", { className: "n", textContent: "Prix unitaire" }), el("th", { className: "n", textContent: "Total" }))),
+          el("thead", {}, el("tr", {}, el("th", { textContent: "Ressource" }), el("th", { className: "n", textContent: "Quantité" }), el("th", { className: "n", textContent: "Prix moyen" }), el("th", { className: "n", textContent: "Total" }))),
           el("tbody", {}, ...res))),
         el("div", { className: "sum" },
           el("div", {}, "Achats :", el("b", { textContent: kamas(buyTotal) })),
