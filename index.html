@@ -282,7 +282,7 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.4</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.4.1</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -2152,7 +2152,7 @@ function authForm() {
   const form = el("form", { className: "panel set" },
     authCfg?.google ? googleBtn("Continuer avec Google", o => sb.auth.signInWithOAuth(o), msg) : null, authCfg?.google ? el("div", { className: "ou", textContent: "ou" }) : null,
     l0, l1, l2, l3, msg, info, go, oubli,
-    el("p", { className: "sub", textContent: up ? "Ton adresse sert à te connecter. Les autres joueurs ne la voient pas, ils voient seulement ton pseudo." : "Tu peux utiliser tout le site sans compte. Le compte sert à garder ta liste de courses, tes favoris et ton calendrier Almanax, et à écrire dans le chat." }));
+    el("p", { className: "sub", textContent: up ? "Ton adresse sert à te connecter. Les autres joueurs ne la voient pas, ils voient seulement ton pseudo. Le détail est dans la page Confidentialité, en bas." : "Tu peux utiliser tout le site sans compte. Le compte sert à garder ta liste de courses, tes favoris et ton calendrier Almanax, et à écrire dans le chat." }));
   form.onsubmit = async e => {
     e.preventDefault(); msg.textContent = info.textContent = ""; go.disabled = true;
     try {
@@ -2295,7 +2295,7 @@ function setView() {
   refresh = () => {};
 }
 
-const credit = () => el("footer", { textContent: `Données du jeu ${DATA.jeu} (Dofus Unity) via dofusdude, métiers et icônes via DofusDB. Application de fan, non affiliée à Ankama. Images et noms © Ankama.` });
+const credit = () => el("footer", { textContent: `Données du jeu ${DATA.jeu} (Dofus Unity) via dofusdude, métiers et icônes via DofusDB. Application de fan, non affiliée à Ankama. Images et noms © Ankama. ` }, el("a", { href: "confidentialite.html", textContent: "Confidentialité" }));
 
 /* ---------- navigation ---------- */
 let refresh = () => {};
