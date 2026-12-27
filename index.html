@@ -312,15 +312,29 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 .buts .grp{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}.elts{display:flex;flex-wrap:wrap;gap:6px}.elts button.on{background:var(--bg);border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
 .panos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.pano{border:1px solid var(--line);border-radius:10px;padding:12px}.pano .tete button{flex:none}
 .idee{margin-top:10px}.idee .choix{margin-top:4px}.choix.act{border-color:var(--gold)}
-.bsd{width:min(720px,calc(100vw - 24px));max-width:none;height:min(860px,calc(100dvh - 24px));max-height:none;padding:16px;margin:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden}.bsd[open]{display:flex;flex-direction:column}.bsd::backdrop{background:rgba(0,0,0,.6)}.bsd .liste{overflow-y:auto;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}.dtete{display:flex;gap:8px;align-items:center;margin-bottom:10px}.dtete h2{flex:1;margin:0}
+.bsd{width:min(760px,calc(100vw - 24px));max-width:none;height:min(860px,calc(100dvh - 24px));max-height:none;padding:16px;margin:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden}.bsd[open]{display:flex;flex-direction:column}.bsd::backdrop{background:rgba(0,0,0,.6)}.bsd .liste{overflow-y:auto;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}.dtete{display:flex;gap:8px;align-items:center;margin-bottom:10px}.dtete h2{flex:1;margin:0}
 .degs{display:flex;flex-direction:column;gap:2px;font-weight:700;font-variant-numeric:tabular-nums}.degs i{font:400 12px var(--f-b,inherit);color:var(--mute);margin-left:6px;white-space:nowrap}.degs span{white-space:nowrap}
 @media (max-width:860px){.bsgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.departs{grid-template-columns:1fr}.panos{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:minmax(0,1fr)}.pts{grid-template-columns:minmax(0,1fr) 76px auto}.pts>.sub{display:none}.bsd{padding:12px}}
+.conts{margin:0 0 8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.conts summary{cursor:pointer;font-weight:600}.conts[open] summary{margin-bottom:10px}.conts .elts button{padding:7px 11px}.conts .elts button.on{border-color:currentColor}
+.actifs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.cont{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:8px;padding:3px 4px 3px 9px;font-size:14px;font-weight:600}.cont input{width:66px;padding:5px 7px;background:var(--bg)}.cont .croix{border:0;padding:2px 9px}.donne{font-size:13px;font-weight:600;color:var(--gold-text)}
+@media (max-width:560px),(max-height:700px){.bsd{overflow-y:auto}.bsd[open]{display:block}.bsd .liste{overflow:visible}}
+.logo{display:inline-flex;align-items:center;gap:5px}.logo .sic{width:20px;height:20px}.tag.logo .sic{width:16px;height:16px}.tag.logo{gap:3px;padding-left:4px}.donne{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;margin:2px 0}.conts .elts button.logo,.elts button.logo{padding:6px 10px 6px 7px}
+.mpres{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px}.mpres>p{grid-column:1/-1}.mpres>p:empty{display:none}.mplus{font-size:22px;font-weight:700;color:var(--gold-text);padding:0 8px;flex:none!important}
+.mpbar{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden;margin:0 0 6px}.mpbar span{display:block;height:100%;background:var(--gold);border-radius:5px}
+.mprows{padding:4px 14px;margin-bottom:14px}.mprow{display:grid;grid-template-columns:minmax(150px,1.5fr) auto minmax(105px,.8fr) minmax(140px,1fr) auto;gap:8px 14px;align-items:center;padding:10px 0}.mprow+.mprow{border-top:1px solid var(--line)}.mprow>*{min-width:0}.mprow.off>:not(.fin){opacity:.7}.mprow .acts{display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;align-items:center}.mprow .fin{justify-content:flex-end}.mprow .acts button:not(.plus1){white-space:nowrap;padding:8px 10px;font-size:14px}.mpk{font-size:14px}.mpxp b{white-space:nowrap}
+@media (max-width:1180px){.mprow{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}.mprow .who{grid-column:1/3}.mprow .fin{grid-column:3;grid-row:1}.mpk{grid-column:3}.mprow .mpk{text-align:right}}
+@media (max-width:560px){.mprow{grid-template-columns:minmax(0,1fr) auto}.mprow .who{grid-column:1}.mprow .fin{grid-column:2}.mpk{grid-column:1/3}.mprow .mpk{text-align:left;display:flex;flex-wrap:wrap;gap:2px 14px}.mpxp{text-align:right}}
+.fams{display:grid;gap:8px;margin-bottom:10px}.fam{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:start}.famn{font-size:13px;font-weight:600;color:var(--mute);padding-top:9px;line-height:1.25}.fam .elts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}.fam .elts button{justify-content:flex-start;min-height:38px;font-size:14px;width:100%;text-align:left}
+.bsd:has(.conts[open]){overflow-y:auto}.bsd[open]:has(.conts[open]){display:block}.bsd:has(.conts[open]) .liste{overflow:visible}
+.fam .elts button:not(.logo){padding-left:32px}
+@media (max-width:560px){.fam{grid-template-columns:minmax(0,1fr);gap:4px}.famn{padding-top:4px}.fam .elts{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.fam .elts{gap:5px}.fam .elts button{font-size:12px;letter-spacing:-.01em;padding:4px 2px 4px 4px;gap:3px;min-height:40px}.fam .elts .sic{width:16px;height:16px}.fam .elts button:not(.logo){padding-left:23px}.conts{padding:10px 8px}}
+@media (min-width:960px){.bsd{width:920px}.fam .elts{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.6</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.7</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -381,7 +395,7 @@ function icon(id, size) {
 const DEFAULT_SERVERS = [["salar", "Salar"], ["brial", "Brial"], ["rafal", "Rafal"], ["dakal", "Dakal"], ["kourial", "Kourial"], ["mikhal", "Mikhal"], ["hell-mina", "Hell Mina"], ["tylezia", "Tylezia"], ["imagiro", "Imagiro"], ["draconiros", "Draconiros"]].map(([id, nom], i) => ({ id, nom, ordre: (i + 1) * 10 }));
 const LEGACY_SRV = "dakal";   // les prix saisis avant l'arrivée des serveurs appartiennent à Dakal
 let servers = DEFAULT_SERVERS.slice();
-const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], metiers: {}, alm: [], offr: [], vu: {}, stuffs: [], srv: LEGACY_SRV };
+const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], metiers: {}, alm: [], offr: [], vu: {}, stuffs: [], plans: {}, srv: LEGACY_SRV };
 const prices = {};               // id -> {p, t, k} pour le serveur choisi
 let sb = null, remote = false, ready = false, admin = false, user = null, profile = null, lastU = "", pend = new Map(), flushT = 0, acctT = 0;
 let db = null, shards = new Set(), queue = Promise.resolve(), loaded = false, memo = new Map(), unsub = [], dbTimer = 0;
@@ -412,7 +426,7 @@ function restore(withPrices = true) {
 const needAdmin = () => { if (admin) return false; say("Seuls les administrateurs peuvent modifier les prix."); return true; };
 function savePrefs() {
   bump(); updateNav();
-  const local = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, metiers: prefs.metiers, srv: prefs.srv };
+  const local = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, metiers: prefs.metiers, plans: prefs.plans, srv: prefs.srv };
   if (!remote && !db) Object.assign(local, { fav: prefs.fav, liste: prefs.liste, lock: prefs.lock, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu });
   else if (remote && !user) local.fav = prefs.fav;
   try { localStorage.setItem(LP, JSON.stringify(local)); } catch {}
@@ -499,7 +513,7 @@ async function checkAdmin() {
       sb.from("profiles").select("pseudo,avatar").eq("id", user.id).maybeSingle(),
       sb.from("user_data").select("data").eq("user_id", user.id).maybeSingle()]);
     admin = !a.error && a.data.length > 0; profile = p.data || null; sansPseudo = !p.error && !p.data;
-    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste", "metiers", "alm", "offr", "vu"]) if (x[k] !== undefined) prefs[k] = x[k]; if (stuCompte(x.stuffs)) pushAccount(); }
+    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste", "metiers", "alm", "offr", "vu", "plans"]) if (x[k] !== undefined) prefs[k] = x[k]; if (stuCompte(x.stuffs)) pushAccount(); }
     else if (!d.error) pushAccount();
     if (!admin && !a.error) { prefs.taxe = 2; prefs.perime = 7; }   // réglages réservés aux admins
   } else {
@@ -512,7 +526,7 @@ async function checkAdmin() {
 }
 function pushAccount() {
   clearTimeout(acctT);
-  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste, metiers: prefs.metiers, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu, stuffs: prefs.stuffs };
+  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste, metiers: prefs.metiers, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu, stuffs: prefs.stuffs, plans: prefs.plans };
   if (!uid) return;
   acctT = setTimeout(async () => {
     const { error } = await sb.from("user_data").upsert({ user_id: uid, data, updated_at: new Date().toISOString() });
@@ -581,7 +595,7 @@ async function connectRemote() {
     if (document.hidden || !user || acctT) return;
     const uid = user.id, { data } = await sb.from("user_data").select("data").eq("user_id", uid).maybeSingle();
     if (!data || acctT || user?.id !== uid) return;
-    for (const k of ["fav", "liste", "metiers", "alm", "offr", "vu", "stuffs"]) if (data.data?.[k] !== undefined) prefs[k] = data.data[k];
+    for (const k of ["fav", "liste", "metiers", "alm", "offr", "vu", "stuffs", "plans"]) if (data.data?.[k] !== undefined) prefs[k] = data.data[k];
     bump(); updateNav(); if (curRoute === "connexion") calRedraw(); else refresh();
   });
 }
@@ -1044,6 +1058,63 @@ function levelPlan(list, lv, goal, mode, cap = Infinity, budget = Infinity) {
   return [1 / 3, .5, .7, .9].flatMap(s => (mode === "low" ? [TOL] : [Infinity, TOL]).map(t => planPass(pool, lv, goal, s, cap, budget, t))).reduce((a, b) => b.lv > a.lv || (b.lv === a.lv && mieux(a, b)) ? b : a);
 }
 const bilan = net => net < 0 ? "Perte estimée" : "Gain estimé";
+/* --- mon plan : le joueur choisit ses objets, on calcule l'XP craft par craft --- */
+const monPlan = j => prefs.plans[MET.metiers[j]] || [];
+function saveMonPlan(j, l) { const p = { ...prefs.plans }; if (l.length) p[MET.metiers[j]] = l; else delete p[MET.metiers[j]]; prefs.plans = p; savePrefs(); }
+function simule(etapes, lv) {
+  let xp = xpTotal(lv); const x0 = xp;
+  const rows = etapes.map(([id, n]) => {
+    const it = items.get(id), r = { it, n, from: lv, xp: 0, g0: craftXp(id, lv), g1: 0, ko: lv < it.level }; r.g1 = r.g0;
+    if (!r.ko) for (let k = 0; k < n; k++) { const g = craftXp(id, lv); if (!g) break; r.g1 = g; r.xp += g; xp += g; while (lv < 200 && xp >= xpTotal(lv + 1)) lv++; }
+    const c = calc(id); r.to = lv; r.c = c; r.cost = c.missing ? 0 : c.cost * n; r.sale = c.complete && !c.douteux ? (c.sale - c.tax) * n : 0; return r;
+  });
+  const ok = rows.filter(r => !r.ko), s = f => ok.reduce((t, r) => t + f(r), 0);
+  return { rows, ok, lv, xp: xp - x0, part: lv < 200 ? (xp - xpTotal(lv)) / (xpTotal(lv + 1) - xpTotal(lv)) : 1, fin: xp, cost: s(r => r.cost), net: s(r => r.sale - r.cost), n: s(r => r.n), miss: ok.filter(r => r.c.missing).length, sansVente: ok.filter(r => !r.c.missing && !r.sale).length };
+}
+const niveauTxt = q => `${q.lv}${q.lv < 200 && q.part >= .01 ? ` et ${Math.floor(q.part * 100)} %` : ""}`;
+function monPlanPanel(list, lv, goal, redo, plans) {
+  const j = jobOf(list[0].id), set = new Set(list.map(i => i.id)), et = monPlan(j).filter(e => set.has(e[0])), q = simule(et, lv), garde = (l, focus) => { saveMonPlan(j, l); redo(); if (focus) $(focus)?.focus({ preventScroll: true }); };
+  const fact = (b, t, c = "") => el("div", {}, el("b", { className: c, textContent: b }), el("span", { textContent: t }));
+  /* recherche d'un objet à ajouter */
+  const res = el("div", { className: "mpres" }), cher = el("input", { type: "search", id: "mpq", autocomplete: "off", placeholder: "Nom de l'objet", value: jobF.mq || "" });
+  const propos = () => {
+    const m = norm(cher.value).split(/\s+/).filter(Boolean);
+    const l = list.filter(i => m.length ? m.every(w => i.key.includes(w)) : i.level <= q.lv).map(i => ({ i, g: craftXp(i.id, q.lv), c: calc(i.id) })).filter(x => m.length || (x.g && !x.c.missing)).sort((a, b) => m.length ? b.g - a.g || a.i.level - b.i.level : (a.c.cost / a.g) - (b.c.cost / b.g)).slice(0, m.length ? 12 : 6);
+    res.replaceChildren(el("p", { className: "sub", style: "margin:0", textContent: m.length ? (l.length ? "" : "Aucun objet de ce nom dans ce métier.") : `Les moins chers par XP au niveau ${q.lv} :` }), ...l.map(({ i, g, c }) => {
+      const haut = i.level > q.lv, b = el("button", { type: "button", className: "choix", disabled: haut }, icon(i.id, 40), el("span", {}, el("b", { textContent: i.name }), el("span", { className: "sub", textContent: ` niv. ${i.level}` }), el("div", { className: "sub", textContent: haut ? `Il faut être niveau ${i.level}` : `${g ? "+" + num(g) + " XP par craft" : "Ne donne plus d'XP à ce niveau"} · ${c.missing ? "prix manquant" : kamas(c.cost)}` })), haut ? "" : el("span", { className: "mplus", textContent: "+" }));
+      b.setAttribute("aria-label", (haut ? "Niveau trop haut : " : "Ajouter ") + i.name);
+      b.onclick = () => { jobF.mq = ""; const d = et[et.length - 1]; garde(d && d[0] === i.id ? [...et.slice(0, -1), [i.id, d[1] + 10]] : [...et, [i.id, 10]], "#mpn" + (d && d[0] === i.id ? et.length - 1 : et.length)); }; return b;
+    }));
+  };
+  cher.oninput = () => { jobF.mq = cher.value; propos(); }; propos();
+  const copier = Object.entries(MODES).filter(([m]) => plans[m].steps.length).map(([m, [t]]) => el("button", { type: "button", textContent: "Partir de la " + t.toLowerCase(), onclick: () => garde(plans[m].steps.map(s => [s.it.id, s.n])) }));
+  const ligne = (r, k) => {
+    const n = el("input", { type: "number", className: "qty", min: 1, max: 5000, value: r.n, id: "mpn" + k }); n.setAttribute("aria-label", "Nombre : " + r.it.name);
+    n.onchange = () => garde(et.map((e, i) => i === k ? [e[0], Math.min(5000, Math.max(1, Math.floor(+n.value) || 1))] : e));
+    const b = (t, titre, f, off) => { const x = el("button", { type: "button", className: "plus1", textContent: t, title: titre + " : " + r.it.name, disabled: !!off, onclick: f }); x.setAttribute("aria-label", x.title); return x; };
+    const monte = d => () => { const l = [...et]; [l[k], l[k + d]] = [l[k + d], l[k]]; garde(l); }, vise = r.ko || r.from >= goal ? null : craftsTo(r.it.id, r.from, goal);
+    return el("div", { className: "mprow" + (r.ko ? " off" : "") }, el("a", { className: "who", href: "#objet-" + r.it.id }, icon(r.it.id, 44), el("span", {}, el("div", { className: "name", textContent: r.it.name }), el("div", { className: r.ko ? "old" : "sub", textContent: r.ko ? `Il faut être niveau ${r.it.level}, tu seras ${r.from}` : r.xp ? `niveau ${r.from}${r.to > r.from ? " → " + r.to : ""}` : "Ne donne plus d'XP à ce niveau" }))),
+      el("div", { className: "acts" }, n, vise && vise !== r.n && vise <= 5000 ? el("button", { type: "button", title: `${num(vise)} crafts pour arriver au niveau ${goal}`, textContent: `Jusqu'au ${goal}`, onclick: () => garde(et.map((e, i) => i === k ? [e[0], vise] : e)) }) : ""),
+      el("div", { className: "mpxp" }, el("b", { className: "xp", textContent: r.ko ? "0 XP" : `+${num(r.xp)} XP` }), el("div", { className: "sub", textContent: r.ko ? "" : `${r.g0 === r.g1 ? num(r.g0) : `${num(r.g0)} → ${num(r.g1)}`} par craft` })),
+      el("div", { className: "mpk" }, el("div", { textContent: r.ko ? "Pas compté" : r.c.missing ? "prix manquant" : "Coût : " + kamas(r.c.cost * r.n) }), el("div", { className: "sub", textContent: r.ko ? "" : r.sale ? "Revente : " + kamas(r.sale) : "Revente inconnue" })),
+      el("div", { className: "acts fin" }, b("↑", "Monter", monte(-1), !k), b("↓", "Descendre", monte(1), k === et.length - 1), b("✕", "Retirer", () => garde(et.filter((_, i) => i !== k)))));
+  };
+  const liste = el("button", { type: "button", className: "main", textContent: "Ajouter mon plan à ma liste", disabled: !q.ok.length });
+  liste.onclick = () => {
+    if (remote && !user) { say("Connecte-toi pour garder ta liste de courses."); location.hash = "#connexion"; return; }
+    const m = new Map(); for (const r of q.ok) m.set(r.it.id, (m.get(r.it.id) || 0) + r.n);
+    for (const [id, n] of m) prefs.liste[id] = Math.max(prefs.liste[id] || 0, n); savePrefs(); liste.textContent = "✓ Dans ta liste";
+  };
+  const manque = xpTotal(goal) - q.fin, prog = Math.min(100, (q.fin - xpTotal(lv)) / (xpTotal(goal) - xpTotal(lv)) * 100);
+  const barre = el("div", { className: "mpbar" }, el("span", { style: `width:${prog}%` })); barre.setAttribute("role", "progressbar"); barre.setAttribute("aria-valuenow", Math.round(prog)); barre.setAttribute("aria-label", `Avancée vers le niveau ${goal}`);
+  return el("div", {}, el("div", { className: "facts f4" }, fact("+" + num(q.xp), "XP gagnée"), fact(niveauTxt(q), `niveau atteint, en partant du ${lv}`), fact(kamas(q.cost), "d'ingrédients à prévoir"), fact(kamas(Math.abs(q.net)), bilan(q.net).toLowerCase() + " à la revente", tone(q.net))),
+    barre, el("p", { className: "sub", textContent: manque > 0 ? `Il manque ${num(manque)} XP pour le niveau ${goal}.` : `Niveau ${goal} atteint.` }),
+    et.length ? el("div", {}, el("div", { className: "panel mprows" }, ...q.rows.map(ligne)),
+      el("div", { className: "ajout" }, liste, el("button", { type: "button", textContent: "Vider mon plan", onclick: () => garde([]) }), el("a", { href: "#liste", textContent: "Voir ma liste" })),
+      q.miss || q.sansVente ? el("p", { className: "sub", textContent: [q.miss ? `${num(q.miss)} objet${q.miss > 1 ? "s" : ""} sans coût connu` : "", q.sansVente ? `${num(q.sansVente)} sans prix de vente fiable` : ""].filter(Boolean).join(", ") + " : comptés à 0." }) : "") : "",
+    el("section", { className: "panel", style: "margin-bottom:14px" }, el("h2", { textContent: et.length ? "Ajouter un autre objet" : "Compose ton plan" }), el("div", { className: "ctl" }, el("label", { className: "large" }, "Chercher un objet du métier", cher)), res, !et.length && copier.length ? el("div", { className: "acts", style: "margin-top:12px" }, ...copier) : ""),
+    el("p", { className: "sub", textContent: "Les crafts sont comptés dans l'ordre du tableau, en partant du début de ton niveau, sans bonus d'XP. L'XP d'un objet baisse quand ton niveau monte." }));
+}
 function planPanel(list, lv, goal, redo) {
   if (lv >= 200) return el("p", { textContent: "Tu es déjà niveau 200 : rien à monter." });
   const equip = EQUIP.has(MET.metiers[jobOf(list[0]?.id)]), cap = equip ? jobF.cap || Infinity : Infinity;
@@ -1056,6 +1127,10 @@ function planPanel(list, lv, goal, redo) {
     b.onclick = () => { jobF.mode = m; jobF.tout = false; redo(); };
     return b;
   }));
+  const mq = simule(monPlan(jobOf(list[0]?.id)).filter(e => list.some(i => i.id === e[0])), lv), mb = el("button", { type: "button", className: jobF.mode === "mien" ? "on" : "" }, el("b", { textContent: "Mon plan" }), el("span", { className: "sub", textContent: "Tu choisis tes objets et tu vois l'XP que tu vas gagner." }),
+    el("span", { className: "res" }, ...(mq.rows.length ? [el("span", { textContent: `+${num(mq.xp)} XP` }), el("span", { textContent: `Niveau ${niveauTxt(mq)}` }), el("span", { textContent: `À dépenser : ${kamas(mq.cost)}` })] : [el("span", { textContent: "Vide pour l'instant" })])));
+  mb.setAttribute("aria-pressed", jobF.mode === "mien"); mb.onclick = () => { jobF.mode = "mien"; redo(); }; choix.append(mb);
+  if (jobF.mode === "mien" && list.length) return el("div", {}, choix, monPlanPanel(list, lv, goal, redo, plans));
   const capSel = el("select", { id: "jobcap" }, ...[[10, "10 fois"], [20, "20 fois"], [50, "50 fois"], [100, "100 fois"], [0, "Sans limite"]].map(([v, t]) => el("option", { value: v, textContent: t })));
   capSel.value = jobF.cap; capSel.onchange = () => { jobF.cap = +capSel.value; redo(); };
   const bud = el("input", { type: "text", inputMode: "decimal", autocomplete: "off", id: "jobbud", placeholder: "Ex. : 5m", value: jobF.budget ? num(jobF.budget) : "" }), budErr = el("p", { className: "old", hidden: true, textContent: "Écris un nombre : 500000, 500k ou 5m." });
@@ -1490,7 +1565,7 @@ const CAR = { 0: "Points de vie", 1: "PA", 23: "PM", 19: "Portée", 18: "Critiqu
   58: "Résistance fixe Neutre", 54: "Résistance fixe Terre", 55: "Résistance fixe Feu", 56: "Résistance fixe Eau", 57: "Résistance fixe Air", 87: "Résistance Critiques", 85: "Résistance Poussée", 121: "Résistance distance", 124: "Résistance mêlée",
   79: "Tacle", 78: "Fuite", 82: "Retrait PA", 83: "Retrait PM", 27: "Esquive PA", 28: "Esquive PM", 44: "Initiative", 48: "Prospection", 50: "Renvoi", 40: "Pods" };
 const CAR_PCT = new Set([18, 33, 34, 35, 36, 37, 120, 121, 122, 123, 124, 125]);
-const CAR_ORDRE = [1, 23, 19, 18, 26, 11, 12, 10, 15, 13, 14, 25, 16, 92, 88, 89, 90, 91, 86, 123, 122, 120, 125, 84, 69, 70, 49, 37, 33, 34, 35, 36, 58, 54, 55, 56, 57, 87, 85, 121, 124, 79, 78, 82, 83, 27, 28, 44, 48, 50, 40];
+const CAR_ORDRE = [1, 23, 19, 18, 26, 11, 12, 10, 15, 13, 14, 25, 16, 88, 89, 90, 91, 92, 86, 123, 122, 125, 120, 84, 70, 69, 49, 33, 34, 35, 36, 37, 54, 55, 56, 57, 58, 87, 85, 124, 121, 79, 78, 82, 83, 27, 28, 44, 48, 50, 40];
 const ELS = ["Neutre", "Terre", "Feu", "Eau", "Air", "Meilleur élément"], EL_CAR = [10, 10, 15, 13, 14], EL_DO = [92, 88, 89, 90, 91];
 const MAXI = { 1: 12, 23: 6, 19: 6 }, RES = [37, 33, 34, 35, 36];
 const carVal = (c, v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${num(Math.abs(v))}${CAR_PCT.has(+c) ? " %" : ""} ${CAR[c]}`;
@@ -1704,6 +1779,21 @@ document.addEventListener("paste", e => {
   const f = [...(e.clipboardData.files || [])].find(f => f.type.startsWith("image/"));
   e.preventDefault(); stuffPaste(e.clipboardData.getData("text/html"), e.clipboardData.getData("text/plain"), f);
 });
+/* contraintes de la recherche d'objet : gardées d'une case à l'autre tant que la page est ouverte */
+const bsC = new Map(), bsLim = { niv: 0, prix: 0 };
+/* familles de caractéristiques : les trois premières sont toujours visibles ; éléments toujours dans l'ordre Terre, Feu, Eau, Air, Neutre */
+const C_FAMILLES = [
+  ["Essentiel", [[1, "PA"], [23, "PM"], [19, "Portée"], [18, "Critique"], [11, "Vitalité"], [26, "Invocation"]]],
+  ["Caractéristiques", [[10, "Force"], [15, "Intelligence"], [13, "Chance"], [14, "Agilité"], [25, "Puissance"], [12, "Sagesse"]]],
+  ["Dommages", [[88, "Terre"], [89, "Feu"], [90, "Eau"], [91, "Air"], [92, "Neutre"], [16, "Tous"]]],
+  ["Dommages spéciaux", [[86, "Critiques"], [84, "Poussée"], [123, "Sorts"], [122, "Armes"], [125, "Mêlée"], [120, "Distance"], [70, "Pièges"], [69, "P. pièges"], [49, "Soins"]]],
+  ["Résistances en %", [[33, "Terre"], [34, "Feu"], [35, "Eau"], [36, "Air"], [37, "Neutre"], [124, "Mêlée"], [121, "Distance"]]],
+  ["Résistances fixes", [[54, "Terre"], [55, "Feu"], [56, "Eau"], [57, "Air"], [58, "Neutre"], [87, "Critiques"], [85, "Poussée"]]],
+  ["Placement", [[79, "Tacle"], [78, "Fuite"], [82, "Retrait PA"], [83, "Retrait PM"], [27, "Esquive PA"], [28, "Esquive PM"]]],
+  ["Divers", [[44, "Initiative"], [48, "Prospection"], [50, "Renvoi"], [40, "Pods"]]]];
+/* ce que l'objet donne lui-même, sans la panoplie ; « Dommages » tout court compte pour chaque élément */
+const objVal = (o, c, moy) => o.st.reduce((s, [k, lo, hi = lo]) => s + (k === c || (k === 16 && EL_DO.includes(c)) ? (moy ? Math.round((lo + hi) / 2) : hi) : 0), 0);
+const contraintes = (o, moy) => [...bsC].every(([c, min]) => objVal(o, c, moy) >= min) && o.level >= bsLim.niv && (!bsLim.prix || (items.has(o.id) && price(o.id) > 0 && price(o.id) <= bsLim.prix));
 function planche(url, i, col, nb, size) {
   const n = el("span", { className: "ic" }), l = Math.ceil(nb / col); n.setAttribute("aria-hidden", "true");
   n.style.cssText = `--s:${size}px;background-image:url(${url});background-size:${col * 100}% ${l * 100}%;background-position:${(i % col) / (col - 1) * 100}% ${l > 1 ? Math.floor(i / col) / (l - 1) * 100 : 0}%`;
@@ -1713,7 +1803,8 @@ const eqIcon = (o, size) => (items.get(o.id)?.pos ?? -1) >= 0 || o.pos < 0 ? ico
 const CL_ORDRE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21];
 const clIcon = (id, size) => planche("img/classes.webp", CL_ORDRE.indexOf(id), 20, 20, size);
 const nomStuff = b => b.n || `${SORTS.get(b.cl).n} niveau ${b.lv}`;
-const plur = (n, s, p = s + "s") => `${n} ${n > 1 ? p : s}`;
+const avecLogo = (n, c) => { if ([121, 124].includes(c)) return n; n.prepend(statIcon("1 " + ([120, 123, 125].includes(c) ? "Dommages" : CAR[c]))); n.classList.add("logo"); return n; }   // pas de logo dans le jeu pour ces deux résistances;
+const plur =(n, s, p = s + "s") => `${n} ${n > 1 ? p : s}`;
 const bouton = (textContent, onclick, className = "") => { const b = el("button", { type: "button", textContent, className }); b.onclick = onclick; return b; };
 const segs = (liste, val, choisir, nom) => { const s = el("div", { className: "seg" }, ...liste.map(([k, t]) => { const b = bouton(t, () => choisir(k), k === val ? "on" : ""); b.setAttribute("aria-pressed", k === val); return b; })); s.setAttribute("role", "group"); s.setAttribute("aria-label", nom); return s; };
 const clSelect = (val, choisir) => { const s = el("select", {}, ...[...SORTS.values()].map(c => el("option", { value: c.id, textContent: c.n }))); s.value = val; s.onchange = () => choisir(+s.value); return s; };
@@ -1721,8 +1812,8 @@ const nivInput = (val, choisir) => { const i = el("input", { type: "number", min
 /* différence de caractéristiques entre deux totaux, les plus parlantes d'abord */
 function diffTags(A, B, g, max = 9) {
   const d = {}, l = [], base = note({}, g); for (const c of CAR_ORDRE) { const x = (B[c] || 0) - (A[c] || 0); if (x && ![44, 40].includes(c)) l.push([c, x, Math.abs(note({ [c]: x }, g) - base) || Math.abs(x) * .01]); }
-  l.sort((x, y) => y[2] - x[2]);
-  return el("div", { className: "tags" }, ...l.slice(0, max).map(([c, x]) => el("span", { className: "tag " + (x > 0 ? "plus" : "minus"), textContent: carVal(c, x) })), l.length > max ? el("span", { className: "tag", textContent: "+" + (l.length - max) }) : "");
+  l.sort((x, y) => y[2] - x[2]); const trop = l.length - max; l.splice(max); l.sort((x, y) => CAR_ORDRE.indexOf(x[0]) - CAR_ORDRE.indexOf(y[0]));
+  return el("div", { className: "tags" }, ...l.map(([c, x]) => el("span", { className: "tag " + (x > 0 ? "plus" : "minus"), textContent: carVal(c, x) })).map((n, i) => avecLogo(n, l[i][0])), trop > 0 ? el("span", { className: "tag", title: "Autres différences", textContent: "+" + trop }) : "");
 }
 function stuffView(id = "") {
   stuffPaste = null; refresh = () => {};
@@ -1846,36 +1937,52 @@ function stuffEdit(id) {
           el("div", { className: "acts", style: "margin-top:10px" }, el("label", { className: "chk" }, par, " Parchemins : +100 partout"), pris ? bouton("Remettre à zéro", () => maj(b => { b.c = {}; })) : ""))),
       el("div", {}, el("section", { className: "panel" }, el("div", { className: "facts", style: "margin-bottom:12px" }, ...[["PV", T[0]], ["PA", plafond(T, 1)], ["PM", plafond(T, 23)]].map(([t, v]) => el("div", {}, el("b", { textContent: num(v) }), el("span", { textContent: t })))),
           segs([["max", "Jets parfaits"], ["moy", "Jets moyens"]], b.j, k => maj(b => { b.j = k; }), "Jets des objets"),
-          groupe("Principales", [19, 18, 26, 11, 12, 10, 15, 13, 14, 25], true), groupe("Dommages", [16, 92, 88, 89, 90, 91, 86, 84, 70, 69, 123, 122, 120, 125, 49]), groupe("Résistances", [37, 33, 34, 35, 36, 58, 54, 55, 56, 57, 87, 85, 121, 124]), groupe("Autres", [79, 78, 82, 83, 27, 28, 44, 48, 50, 40])),
+          groupe("Principales", [19, 18, 26, 11, 12, 10, 15, 13, 14, 25], true), groupe("Dommages", [16, 88, 89, 90, 91, 92, 86, 84, 70, 69, 123, 122, 125, 120, 49]), groupe("Résistances", [33, 34, 35, 36, 37, 54, 55, 56, 57, 58, 87, 85, 124, 121]), groupe("Autres", [79, 78, 82, 83, 27, 28, 44, 48, 50, 40])),
         p.length ? el("section", { className: "panel" }, el("h2", { textContent: "Bonus de panoplie" }), ...p.map(([s, n]) => el("div", { className: "bonus" }, el("b", { textContent: EQ.sets.get(s).name }), el("span", { className: "sub", textContent: ` ${n} objets sur ${EQ.sets.get(s).it.length}` }), tagsSt(bonusSet(s, n), b.j)))) : ""));
   }
-  const tagsSt = (st, j) => el("div", { className: "tags" }, ...st.map(([c, lo, hi = lo]) => { const v = j === "moy" ? Math.round((lo + hi) / 2) : hi; return el("span", { className: "tag " + (v < 0 ? "minus" : ""), textContent: carVal(c, v) }); }));
+  const tagsSt = (st, j) => el("div", { className: "tags" }, ...st.map(([c, lo, hi = lo]) => { const v = j === "moy" ? Math.round((lo + hi) / 2) : hi; return avecLogo(el("span", { className: "tag " + (v < 0 ? "minus" : ""), textContent: carVal(c, v) }), c); }));
   /* ce que le joueur cherche : sert aux suggestions et au choix d'un objet */
   const buts = (b, apres) => el("div", { className: "ctl buts" }, el("label", { className: "grp" }, "Je cherche", segs(Object.entries(BUTS).map(([k, v]) => [k, v[0]]), b.g.m, k => { maj(b => { b.g.m = k; }); apres?.(); }, "Type de stuff")),
-    el("div", { className: "grp" }, el("span", { textContent: "Mes éléments" }), el("div", { className: "elts" }, ...[1, 2, 3, 4].map(e => { const on = b.g.el.includes(e), x = bouton(ELS[e], () => { maj(b => { b.g.el = on ? b.g.el.filter(y => y !== e) : [...b.g.el, e]; }); apres?.(); }, "e" + e + (on ? " on" : "")); x.setAttribute("aria-pressed", on); return x; }))));
+    el("div", { className: "grp" }, el("span", { textContent: "Mes éléments" }), el("div", { className: "elts" }, ...[1, 2, 3, 4].map(e => { const on = b.g.el.includes(e), x = bouton(ELS[e], () => { maj(b => { b.g.el = on ? b.g.el.filter(y => y !== e) : [...b.g.el, e]; }); apres?.(); }, "e" + e + (on ? " on" : "")); x.setAttribute("aria-pressed", on); return avecLogo(x, EL_CAR[e]); }))));
   const sansEl = b => b.g.el.length ? "" : el("p", { className: "sub", textContent: "Choisis tes éléments pour des propositions plus justes. Sans choix, les quatre comptent pareil." });
   const ligneObjet = (b, k, x, choisi) => {
     const { o } = x, eq0 = pose(b.eq, k, 0), eq1 = pose(b.eq, k, o.id), T0 = totaux(b, b.eq), T1 = totaux(b, eq1), ko = !condOk(b, o, T1, eq1), n = o.set ? nbSets(eq1).get(o.set) : 0, pr = items.has(o.id) ? price(o.id) : 0, act = b.eq[k] === o.id;
     const r = el("button", { type: "button", className: "choix" + (act ? " act" : "") }); r.onclick = () => choisi(o);
-    r.append(eqIcon(o, 44), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: ` niv. ${o.level}${o.set ? ` · ${EQ.sets.get(o.set).name} (${n}/${EQ.sets.get(o.set).it.length})` : ""}${pr ? " · " + kamas(pr) : ""}` }), act ? el("div", { className: "sub", textContent: "Porté en ce moment" }) : diffTags(T0, T1, b.g), ko ? el("div", { className: "old", textContent: "Condition non remplie : " + condTxt(o) }) : ""));
+    r.append(eqIcon(o, 44), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: ` niv. ${o.level}${o.set ? ` · ${EQ.sets.get(o.set).name} (${n}/${EQ.sets.get(o.set).it.length})` : ""}${pr ? " · " + kamas(pr) : ""}` }), bsC.size && document.querySelector("dialog.bsd") ? el("div", { className: "donne" }, "Donne", ...[...bsC.keys()].map(c => avecLogo(el("span", { textContent: carVal(c, objVal(o, c, b.j === "moy")).replace("+", "") }), c))) : "", act ? el("div", { className: "sub", textContent: "Porté en ce moment" }) : diffTags(T0, T1, b.g), ko ? el("div", { className: "old", textContent: "Condition non remplie : " + condTxt(o) }) : ""));
     return r;
   };
   /* fenêtre de choix d'un objet */
   function choisir(k) {
-    const d = el("dialog", { className: "bsd" }), corps = el("div", { className: "liste" }), q = el("input", { type: "search", placeholder: "Nom de l'objet ou de la panoplie", autocomplete: "off" }), tri = el("select", {}, ...[["v", "Le plus utile"], ["n", "Niveau"], ["p", "Prix, du moins cher"]].map(([v, t]) => el("option", { value: v, textContent: t })));
-    q.setAttribute("aria-label", "Chercher un objet"); let nb = 30, tete = el("div"), lst = [];
+    const d = el("dialog", { className: "bsd" }), corps = el("div", { className: "liste" }), q = el("input", { type: "search", placeholder: "Nom de l'objet ou de la panoplie", autocomplete: "off" }), tri = el("select", {}, ...[["v", "Le plus utile"], ["c", "Le plus de ce que je veux"], ["n", "Niveau"], ["p", "Prix, du moins cher"]].map(([v, t]) => el("option", { value: v, textContent: t })));
+    q.setAttribute("aria-label", "Chercher un objet"); let nb = 30, tete = el("div"), lst = []; const cbox = el("div"), ouvert = { v: matchMedia("(min-width:561px)").matches };
     const fini = () => { d.close(); d.remove(); }; d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d) fini(); };
     const pris = o => { const b = B(), av = EQ.m.get(b.eq[k]); fini(); mettre(k, o.id, av && av.id !== o.id ? `${o.name} remplace ${av.name}.` : `${o.name} ajouté.`); };
     const calculer = () => { lst = propose(B(), k); };
     const remplit = () => {
-      const b = B(), m = cleanName(q.value); let l = lst.filter(x => !m || cleanName(x.o.name).includes(m) || (x.o.set && cleanName(EQ.sets.get(x.o.set).name).includes(m)));
-      const pr = x => (items.has(x.o.id) && price(x.o.id)) || Infinity; if (tri.value === "n") l = [...l].sort((x, y) => y.o.level - x.o.level || y.v - x.v); if (tri.value === "p") l = [...l].sort((x, y) => pr(x) - pr(y) || y.v - x.v);
-      corps.replaceChildren(...l.slice(0, nb).map(x => ligneObjet(b, k, x, pris)), l.length > nb ? bouton(`Voir plus (${l.length - nb})`, () => { nb += 40; remplit(); }) : "", l.length ? "" : el("p", { className: "sub", textContent: "Aucun objet de ce nom à ton niveau." }));
+      const b = B(), m = cleanName(q.value), moy = b.j === "moy"; let l = lst.filter(x => contraintes(x.o, moy)).filter(x => !m || cleanName(x.o.name).includes(m) || (x.o.set && cleanName(EQ.sets.get(x.o.set).name).includes(m)));
+      const pr = x => (items.has(x.o.id) && price(x.o.id)) || Infinity; if (tri.value === "c" && bsC.size) { const s = x => [...bsC].reduce((t, [c, min]) => t + objVal(x.o, c, moy) / min, 0); l = [...l].sort((x, y) => s(y) - s(x) || y.v - x.v); } if (tri.value === "n") l = [...l].sort((x, y) => y.o.level - x.o.level || y.v - x.v); if (tri.value === "p") l = [...l].sort((x, y) => pr(x) - pr(y) || y.v - x.v);
+      corps.replaceChildren(el("p", { className: "sub", role: "status", style: "margin:0", textContent: l.length ? plur(l.length, "objet") : "" }), ...l.slice(0, nb).map(x => ligneObjet(b, k, x, pris)), l.length > nb ? bouton(`Voir plus (${l.length - nb})`, () => { nb += 40; remplit(); }) : "", l.length ? "" : el("p", { className: "sub", textContent: filtre() ? "Aucun objet ne donne tout ça à ton niveau. Baisse un minimum ou retire une contrainte." : "Aucun objet de ce nom à ton niveau." }));
     };
+    const filtre = () => bsC.size > 0 || bsLim.niv > 0 || bsLim.prix > 0;
+    const change = () => { nb = 30; choix(); remplit(); };
+    function choix() {
+      const elDe = c => [EL_DO, RES, [58, 54, 55, 56, 57]].map(l => l.indexOf(c)).find(i => i >= 0) ?? -1, puce = ([c, t]) => { const on = bsC.has(c), e = elDe(c), x = bouton(t, () => { if (on) bsC.delete(c); else bsC.set(c, 1); change(); }, (e >= 0 ? "e" + e : "") + (on ? " on" : "")); x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", CAR[c]); x.title = CAR[c]; return avecLogo(x, c); };
+      const vus = C_FAMILLES.filter(([, l], i) => i < 3 || ouvert.tout || l.some(([c]) => bsC.has(c))), autre = bouton(ouvert.tout ? "Moins de choix" : "Plus de choix : résistances, soins, tacle…", () => { ouvert.tout = !ouvert.tout; choix(); }); autre.setAttribute("aria-expanded", !!ouvert.tout);
+      const actif = ([c, min]) => {
+        const i = el("input", { type: "number", min: 1, value: min }), x = bouton("×", () => { bsC.delete(c); change(); }, "croix"); i.setAttribute("aria-label", "Minimum : " + CAR[c]); x.setAttribute("aria-label", "Retirer la contrainte " + CAR[c]);
+        i.onchange = () => { bsC.set(c, Math.max(1, Math.floor(+i.value) || 1)); change(); }; return el("span", { className: "cont" }, statIcon("1 " + CAR[c]), CAR[c] + (CAR_PCT.has(c) ? " %" : ""), " ≥ ", i, x);
+      };
+      const nombre = (cle, max) => { const i = el("input", { type: "number", min: 0, max, value: bsLim[cle] || "", placeholder: "Libre" }); i.onchange = () => { bsLim[cle] = Math.max(0, +i.value || 0); change(); }; return i; };
+      const n = bsC.size + (bsLim.niv > 0) + (bsLim.prix > 0), dt = el("details", { className: "conts", open: ouvert.v }, el("summary", { textContent: "Je veux au moins" + (n ? ` (${n})` : "…") }),
+        el("div", { className: "fams" }, ...vus.map(([n, l]) => { const g = el("div", { className: "fam" }, el("span", { className: "famn", textContent: n }), el("div", { className: "elts" }, ...l.map(puce))); g.setAttribute("role", "group"); g.setAttribute("aria-label", n); return g; })), autre,
+        el("div", { className: "ctl", style: "margin:10px 0 0" }, el("label", {}, "Niveau minimum", nombre("niv", 200)), el("label", {}, "Prix maximum", nombre("prix")), n ? bouton("Tout enlever", () => { bsC.clear(); bsLim.niv = bsLim.prix = 0; change(); }) : ""));
+      dt.ontoggle = () => { ouvert.v = dt.open; };
+      cbox.replaceChildren(dt, bsC.size ? el("div", { className: "actifs" }, ...[...bsC].map(actif)) : "");
+    }
     const entete = () => { const b = B(), c = CASES.find(c => c[0] === k); tete.replaceChildren(el("div", { className: "dtete" }, el("h2", { textContent: c[1] }), b.eq[k] ? bouton("Retirer l'objet", () => { const n = EQ.m.get(b.eq[k]).name; fini(); mettre(k, 0, n + " retiré."); }) : "", bouton("Fermer", fini)), buts(b, () => { calculer(); entete(); remplit(); })); };
     q.oninput = tri.onchange = () => { nb = 30; remplit(); };
-    d.append(tete, el("div", { className: "ctl", style: "margin:0 0 10px" }, el("label", { className: "large" }, "Chercher", q), el("label", {}, "Trier par", tri)), corps);
-    calculer(); entete(); remplit(); document.body.append(d); d.showModal(); if (matchMedia("(pointer:fine)").matches) q.focus();
+    d.append(tete, el("div", { className: "ctl", style: "margin:0 0 10px" }, el("label", { className: "large" }, "Chercher", q), el("label", {}, "Trier par", tri)), cbox, corps);
+    document.body.append(d); calculer(); entete(); choix(); remplit(); d.showModal(); if (matchMedia("(pointer:fine)").matches) q.focus();
   }
   /* sorts */
   const COND_TXT = { 1: "sous condition", 2: "piège", 3: "glyphe", 4: "effet du sort", 5: "différé" };
