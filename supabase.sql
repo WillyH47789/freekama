@@ -169,6 +169,92 @@ end $$;
 revoke all on function public.message_avant() from public, anon, authenticated;
 drop trigger if exists message_avant on public.messages;
 create trigger message_avant before insert on public.messages for each row execute function public.message_avant();
+-- Historique des prix (4.0) : un point par jour et par objet, seulement quand le prix change. Un an gardé.
+-- Écrit par la base à chaque prix enregistré : personne ne peut l'écrire depuis le site.
+create table if not exists public.prix_histo (
+  srv  text    not null references public.serveurs(id) on delete cascade,
+  id   integer not null,
+  jour date    not null,
+  p    numeric not null check (p > 0),
+  primary key (srv, id, jour)
+);
+alter table public.prix_histo enable row level security;
+revoke all on public.prix_histo from anon, authenticated;
+grant select on public.prix_histo to anon, authenticated;
+drop policy if exists "histo lecture" on public.prix_histo;
+create policy "histo lecture" on public.prix_histo for select to anon, authenticated using (true);
+create or replace function public.prix_noter() returns trigger language plpgsql security definer set search_path = public as $$
+declare j date; avant record;
+begin
+  if new.p <= 0 then return null; end if;
+  j := (to_timestamp(new.t / 1000.0) at time zone 'Europe/Paris')::date;
+  if j > current_date + 1 then return null; end if;
+  select h.jour, h.p into avant from public.prix_histo h where h.srv = new.srv and h.id = new.id order by h.jour desc limit 1;
+  if avant.jour is not null and (avant.jour > j or avant.p = new.p) then return null; end if;
+  insert into public.prix_histo (srv, id, jour, p) values (new.srv, new.id, j, new.p)
+    on conflict (srv, id, jour) do update set p = excluded.p;
+  delete from public.prix_histo h where h.srv = new.srv and h.id = new.id and h.jour < current_date - 365;
+  return null;
+end $$;
+revoke all on function public.prix_noter() from public, anon, authenticated;
+drop trigger if exists prix_noter on public.prix_serveur;
+create trigger prix_noter after insert or update on public.prix_serveur for each row execute function public.prix_noter();
+-- premier point : les prix déjà connus
+insert into public.prix_histo (srv, id, jour, p)
+  select srv, id, (to_timestamp(t / 1000.0) at time zone 'Europe/Paris')::date, p from public.prix_serveur where p > 0
+  on conflict do nothing;
+
+-- Stuffs publics (4.0) : seuls les stuffs rendus publics sont ici. Un stuff privé reste dans user_data.
+-- Tout le monde lit ; chacun écrit et retire les siens ; les admins peuvent retirer. Pseudo et date posés par la base.
+create table if not exists public.stuffs_publics (
+  id      text primary key check (id ~ '^[a-z0-9]{8,24}$'),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  pseudo  text not null,
+  nom     text not null default '' check (char_length(nom) <= 60),
+  cl      smallint not null check (cl between 1 and 30),
+  lv      smallint not null check (lv between 1 and 200),
+  el      smallint[] not null default '{}' check (cardinality(el) <= 4),
+  style   text not null default 'deg' check (char_length(style) <= 10),
+  pa      smallint not null default 0,
+  pm      smallint not null default 0,
+  data    jsonb not null check (jsonb_typeof(data) = 'object' and pg_column_size(data) < 6000),
+  objets  integer[] not null default '{}',              -- posé par la base, pour chercher par objet
+  t       timestamptz not null default now()
+);
+create index if not exists stuffs_publics_t    on public.stuffs_publics (t desc);
+create index if not exists stuffs_publics_cl   on public.stuffs_publics (cl, lv);
+create index if not exists stuffs_publics_objets on public.stuffs_publics using gin (objets);
+create index if not exists stuffs_publics_user on public.stuffs_publics (user_id);
+alter table public.stuffs_publics enable row level security;
+revoke all on public.stuffs_publics from anon, authenticated;
+grant select (id, pseudo, nom, cl, lv, el, style, pa, pm, data, objets, t) on public.stuffs_publics to anon, authenticated;
+grant insert (id, nom, cl, lv, el, style, pa, pm, data), update (id, nom, cl, lv, el, style, pa, pm, data), delete on public.stuffs_publics to authenticated;
+drop policy if exists "stuffs lecture" on public.stuffs_publics;
+drop policy if exists "stuffs ajout"   on public.stuffs_publics;
+drop policy if exists "stuffs modif"   on public.stuffs_publics;
+drop policy if exists "stuffs retrait" on public.stuffs_publics;
+create policy "stuffs lecture" on public.stuffs_publics for select to anon, authenticated using (true);
+create policy "stuffs ajout"   on public.stuffs_publics for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "stuffs modif"   on public.stuffs_publics for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "stuffs retrait" on public.stuffs_publics for delete to authenticated using (user_id = (select auth.uid()) or public.is_admin());
+create or replace function public.stuff_avant() returns trigger language plpgsql security definer set search_path = public as $$
+declare ps text;
+begin
+  select pseudo into ps from public.profiles where id = auth.uid();
+  if ps is null then raise exception 'stuff compte requis'; end if;
+  if exists (select 1 from public.chat_muets where pseudo = lower(ps)) then raise exception 'stuff bloque'; end if;
+  if tg_op = 'INSERT' then
+    if (select count(*) from public.stuffs_publics where user_id = auth.uid() and id <> new.id) >= 40 then raise exception 'stuff trop'; end if;
+    new.user_id := auth.uid();
+  end if;
+  new.objets := array(select e.value::int from jsonb_each_text(new.data -> 'eq') e where e.value ~ '^[0-9]{1,9}$' limit 20);
+  if cardinality(new.objets) = 0 then raise exception 'stuff vide'; end if;
+  new.pseudo := ps; new.nom := btrim(new.nom); new.t := now();
+  return new;
+end $$;
+revoke all on function public.stuff_avant() from public, anon, authenticated;
+drop trigger if exists stuff_avant on public.stuffs_publics;
+create trigger stuff_avant before insert or update on public.stuffs_publics for each row execute function public.stuff_avant();
 -- ÉTAPE FINALE : devenir administrateur.
 -- 1) Crée ton compte sur le site (bouton « Connexion » > « Créer un compte »).
 -- 2) Remplace TONPSEUDO ci-dessous, puis exécute cette ligne seule :

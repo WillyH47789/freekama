@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#0a0f17">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>FreeKama</title>
+<meta name="description" content="Prix de l'hôtel de vente, coût des crafts, plans de métier et créateur de stuff pour Dofus. Gratuit, sans compte.">
+<meta property="og:title" content="FreeKama : prix, crafts et stuffs Dofus">
+<meta property="og:description" content="Prix de l'hôtel de vente, coût des crafts, plans de métier et créateur de stuff. Gratuit, sans compte.">
+<meta property="og:image" content="https://willyh47789.github.io/freekama/icon-512.png">
 <meta name="claude:search" content="FreeKama est un carnet de prix pour Dofus, sombre et moderne. On cherche un objet craftable, on saisit son prix et celui de ses ingrédients, et l'appli calcule le bénéfice après taxe, avec craft en cascade, liste de courses, favoris, Almanax du jour, saisie rapide et lecture d'écran de l'hôtel de vente.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
@@ -355,25 +359,68 @@ body{font-size:16px}.shell{grid-template-columns:256px minmax(0,1fr)}
 .bsgrid>div:nth-child(2)>.panel:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;align-items:start}.bsgrid>div:nth-child(2)>.panel:first-child>:not(div:has(>h3)){grid-column:1/-1;justify-self:start}.bsgrid>div:nth-child(2)>.panel:first-child>.facts{justify-self:stretch}
 .bsd{width:min(1400px,calc(100vw - 48px));height:min(1000px,calc(100dvh - 32px))}.bsd .liste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;gap:8px}.bsd .liste>p,.bsd .liste>button:not(.choix){grid-column:1/-1}
 .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.plist{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}.jobs{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.stuffs{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
+/* 4.0 : menu du téléphone, filtres repliés, tableaux en fiches */
+.suite{display:contents}#plusb{display:none}.links [data-r=prix]{order:1}.links [data-r=recherche]{order:2}.links [data-r=metiers]{order:3}.links [data-r=stuff]{order:4}.links .suite a:not([data-r=recherche]){order:5}
+.fbtn{display:none}
+@media (max-width:820px){
+ .links{overflow:visible;z-index:6}.links>a,#plusb{flex:1 1 0;min-width:0;order:0!important}
+ #plusb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;font-size:12px;border:0;background:none;color:var(--mute);position:relative}
+ #plusb circle{fill:currentColor;stroke:none}
+ .suite{display:none;position:absolute;right:8px;left:8px;bottom:calc(100% + 8px);grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 -10px 34px rgba(0,0,0,.45)}
+ .links.ouvert .suite{display:grid}.links.ouvert .suite a{padding:12px 4px;font-size:13px}
+ .links.ouvert #plusb{color:var(--ink)}.links:has(.suite [aria-current=page]) #plusb{background:var(--gold);color:var(--gold-ink)}
+ .links:has(#nf:not(:empty)) #plusb::after{content:"";position:absolute;top:6px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:var(--plus)}
+ .fbtn{display:block;width:100%;padding:12px}.repli{margin-bottom:12px}.repli>:not(.fbtn){display:none}.repli.ouvert>.fbtn{margin-bottom:10px}.repli.ouvert>aside{display:flex}.repli.ouvert>div{display:grid;grid-template-columns:1fr 1fr}.filters .srvf{display:none}
+}
+.pubf input[type=number]{width:120px;font-size:15px;font-weight:500}.pubf select{min-width:130px}@media (max-width:820px){.pubf input[type=number],.pubf select{width:100%;min-width:0}}
+@media (max-width:700px){
+ .cartes,.cartes tbody{display:block}.cartes thead{display:none}
+ .cartes tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:14px 0;border-top:1px solid var(--line)}.cartes tr:first-child{border-top:0}
+ .cartes td,.cartes td.n{display:block;border:0;padding:0;text-align:left;white-space:normal;min-width:0}
+ .cartes td:not([data-t=""])::before{content:attr(data-t);display:block;font-size:12px;color:var(--mute);font-weight:500}
+ .cartes td:has(.who){grid-column:1/-1}.cartes td:empty{display:none}.cartes .who{min-width:0}.cartes .gain{display:inline-block}.cartes .acts{flex-direction:row}
+}
+/* fiche craft : ingrédients en liste */
+.ings{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:8px}
+.ing{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;padding:10px 14px 10px 10px}
+.ing .qte{display:block;font-size:13px;color:var(--mute)}.ing .fin{text-align:right;font-variant-numeric:tabular-nums}.ing .tot{margin:0;font:700 16px var(--f-t);color:var(--gold-text)}
+.ing .price{display:block;width:auto;font-size:13px}.ing .price strong{font:inherit;color:inherit;letter-spacing:0}.ing .price>span:not(:empty)::before{content:" · "}.ing .price .lab,.ing .price label:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ing .price input.pi{width:120px;font-size:15px;padding:6px 9px;margin:4px 0}.ing .price label.chk{margin-top:4px}
+.histo{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 11px}.histo .i{width:16px;height:16px}.left button.histo:not(.star){width:auto;align-self:flex-start}
+.bsd.hdl{width:min(680px,calc(100vw - 24px));height:fit-content;max-height:calc(100dvh - 24px);overflow-y:auto}.bsd.hdl[open]{display:block}.hdl .dtete h2{overflow-wrap:anywhere}
+.courbe{position:relative;touch-action:pan-y}.courbe svg{display:block;max-width:100%}.courbe text{font:12px var(--f-b);fill:var(--mute)}.courbe .gl{stroke:var(--line);stroke-width:1}.courbe .ln{fill:none;stroke:var(--gold-text);stroke-width:2;stroke-linejoin:round}.courbe .pt{fill:var(--gold-text);stroke:var(--surface);stroke-width:2}.courbe .vi{stroke:var(--mute);stroke-width:1}
+.bulle{position:absolute;top:0;pointer-events:none;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;white-space:nowrap}.bulle span{display:block;color:var(--mute);font-size:12px}
+/* stuffs : partage et comparaison */
+.partage{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px}.partage .sub{flex:1 1 220px}
+.pubt{display:inline-block;margin-top:4px;padding:1px 7px;font-size:12px}.stuffs{margin-bottom:4px}
+.cmp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.cmp2 select.grand{width:100%}.cmp2 .champ{align-items:stretch}
+.exl a{grid-template-columns:auto minmax(0,1fr) auto!important}.exl b{white-space:nowrap;font-variant-numeric:tabular-nums}.cmpo>div>span:last-child{min-width:0;overflow-wrap:anywhere}.cmpo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:4px 14px;margin-top:12px}.cmpo>div{display:flex;gap:8px;align-items:center;min-width:0;font-size:14px;padding:3px 0}.cmpo b{display:block;line-height:1.25}.cmpo .commun{opacity:.5}
+.cmp{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.cmp th,.cmp td{padding:6px 8px;border-top:1px solid var(--line);text-align:right}.cmp thead th{border:0;color:var(--mute);font-size:13px}.cmp tbody th{text-align:left;font-weight:500}.cmp tbody th .sic,.cmp tbody th .ic{width:22px;height:22px;vertical-align:middle;margin-right:8px}.cmp .haut{color:var(--plus);font-weight:700}.cmp .bas{color:var(--minus);font-weight:700}
+@media (max-width:900px){.cmp2:not(:has(.panel>.champ)){grid-template-columns:minmax(0,1fr)}}@media (max-width:560px){.cmp2{gap:8px}.cmp2 .panel{padding:12px}.cmp th,.cmp td{padding:6px 4px;font-size:14px}}
+.log.vide{height:auto;min-height:120px;justify-content:center}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.10</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v4.0</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
       <a href="#prix" data-r="prix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 7.5v9M9.5 13l5-5.5M11.5 11l3.2 5.5"/></svg>Prix</a>
-      <a href="#recherche" data-r="recherche"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6zM12.5 8.5L4 17l3 3 8.5-8.5"/></svg>Crafts</a>
       <a href="#metiers" data-r="metiers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V7M19 21V3M3 21h18"/></svg>Métiers</a>
-      <a href="#almanax" data-r="almanax"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Almanax</a>
-      <a href="#favoris" data-r="favoris"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoris<span class="cnt" id="nf"></span></a>
-      <a href="#chat" data-r="chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Chat</a>
       <a href="#stuff" data-r="stuff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 3 4-3 5 4-3 4-1-1v11H7V10l-1 1-3-4z"/></svg>Stuff</a>
-      <a href="#liste" data-r="liste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Courses<span class="cnt" id="nl"></span></a>
-      <a href="#admin" data-r="admin" id="adm" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16v.5"/></svg>Admin</a>
-      <a href="#reglages" data-r="reglages" id="reg" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Réglages</a>
+      <div class="suite" id="suite">
+        <a href="#recherche" data-r="recherche"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6zM12.5 8.5L4 17l3 3 8.5-8.5"/></svg>Crafts</a>
+        <a href="#almanax" data-r="almanax"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Almanax</a>
+        <a href="#favoris" data-r="favoris"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoris<span class="cnt" id="nf"></span></a>
+        <a href="#liste" data-r="liste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Courses<span class="cnt" id="nl"></span></a>
+        <a href="#chat" data-r="chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Chat</a>
+        <a href="#admin" data-r="admin" id="adm" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16v.5"/></svg>Admin</a>
+        <a href="#reglages" data-r="reglages" id="reg" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Réglages</a>
+      </div>
+      <button type="button" id="plusb" aria-expanded="false" aria-controls="suite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Plus</button>
     </div>
+
     <a class="acct" id="acct" href="#connexion" data-r="connexion" hidden><span class="avw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="t">Connexion</span></a>
     <a class="quick" id="quick" href="#saisie" data-r="saisie" data-live="0" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Saisie rapide</a>
   </nav>
@@ -798,10 +845,10 @@ function lockBox(id) {
   return el("label", { className: "chk", title: "La lecture d'écran ne modifiera plus ce prix" }, k, "Garder mon prix");
 }
 const moyenNote = () => el("span", { className: "moy", textContent: "Prix moyen de l'HDV, il peut varier en jeu." });
-function priceField(id, label) {
+function priceField(id, label, court) {   // court : sur une ligne, dans la liste des ingrédients
   if (!admin) {
     queueMicrotask(() => updFields([id]));
-    return el("div", { className: "price" }, el("span", { className: "lab", textContent: label }), el("strong", { id: "p" + id }), el("span", { id: "a" + id }), moyenNote());
+    return el("div", { className: "price" }, el("span", { className: "lab", textContent: label }), el("strong", { id: "p" + id }), el("span", { id: "a" + id }), court ? null : moyenNote());
   }
   const input = el("input", { id: "p" + id, className: "pi", inputMode: "decimal", autocomplete: "off", value: fieldValue(id) });
   const err = el("span", { className: "old" }), age = el("span", { id: "a" + id });
@@ -813,7 +860,7 @@ function priceField(id, label) {
     err.textContent = ""; savePrice(id, p, true); refresh();
   });
 
-  const l = el("div", { className: "price" }, el("label", { htmlFor: "p" + id, textContent: label }), input, err, age, moyenNote(), lockBox(id));
+  const l = el("div", { className: "price" }, el("label", { htmlFor: "p" + id, textContent: label }), input, err, age, court ? null : moyenNote(), lockBox(id));
   queueMicrotask(() => updFields([id]));
   return l;
 }
@@ -1033,7 +1080,7 @@ function usedPanel(id) {
 }
 function resourceView(id) {
   app.replaceChildren(el("div", { className: "fiche" },
-    el("div", { className: "left" }, el("div", { className: "panel" }, icon(id, 150)), el("div", { className: "panel" }, priceField(id, "Prix à l'unité"))),
+    el("div", { className: "left" }, el("div", { className: "panel" }, icon(id, 150)), el("div", { className: "panel" }, priceField(id, "Prix à l'unité"), histoBtn(id))),
     el("div", { className: "right" }, infoPanel(id), usedPanel(id) || "")), credit());
   refresh = () => updFields([id]);
 }
@@ -1353,13 +1400,14 @@ function chatView() {
     if (k === sig) return;
     const low = log.scrollHeight - log.scrollTop - log.clientHeight < 60 || !sig; sig = k;
     const t = today(), when = s => { const d = new Date(s), h = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); return d.toLocaleDateString("en-CA", { timeZone: "Europe/Paris" }) === t ? h : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " " + h; };
-    log.replaceChildren(...(chat.err && !chat.rows.length ? [el("p", { className: "sub", textContent: chat.err })] : !chat.rows.length ? [el("p", { className: "sub", textContent: chat.full ? "Aucun message pour l'instant. Partage le premier bon plan." : "Chargement des messages…" })]
+    log.replaceChildren(...(chat.err && !chat.rows.length ? [el("p", { className: "sub", textContent: chat.err })] : !chat.rows.length ? [el("p", { className: "sub", textContent: chat.full ? "Personne n'a encore écrit ici. Tu vends un craft, tu cherches une ressource, tu as vu un bon prix ? Lance la discussion." : "Chargement des messages…" })]
       : chat.rows.map(r => el("div", { className: "msg" + (r.pseudo === me ? " moi" : "") },
         el("div", { className: "mh" }, el("b", { textContent: r.pseudo }), el("span", { className: "sub", textContent: when(r.created_at) }),
           r.pseudo === me || admin ? act("Supprimer", "Confirmer ?", () => sb.from("messages").delete().eq("id", r.id)) : null,
           admin && r.pseudo !== me ? act("Bloquer", "Bloquer ce compte ?", () => sb.from("chat_muets").insert({ pseudo: r.pseudo.toLowerCase() }).then(x => { drawMuted(); return x; })) : null),
         r.txt ? el("p", { textContent: r.txt }) : null,
         r.objets?.some(id => items.has(id)) ? el("div", { className: "chips" }, ...r.objets.filter(id => items.has(id)).map(chatItem)) : null))));
+    log.classList.toggle("vide", !chat.rows.length);
     if (low) log.scrollTop = log.scrollHeight;
   };
   const drawChips = () => chips.replaceChildren(...chat.objets.map(id => { const b = el("button", { type: "button", className: "chip", onclick: () => { chat.objets = chat.objets.filter(x => x !== id); drawChips(); } }, icon(id, 28), items.get(id).name, " ✕"); b.setAttribute("aria-label", "Retirer " + items.get(id).name); return b; }));
@@ -1702,7 +1750,9 @@ function noteB(T, b) {
   for (const [c, w] of [[1, 100], [23, 80], [19, 35]]) { const x = plafond(T, c), veut = V[c] ?? Infinity; s += Math.min(x, veut) * w + Math.max(0, x - veut) * w * .3; }   // au-delà de ce qui est demandé, le surplus compte peu
   return s - manques(T, V);
 }
-const valeur = (b, eq) => { const T = totaux(b, eq); return noteB(T, b) - soucis(b, T, eq).length * (b.g.seul !== undefined ? 1e8 : 5e4); };
+const valeur = (b, eq) => { const T = totaux(b, eq); return noteB(T, b) - soucis(b, T, eq).length * (b.g.seul !== undefined ? 1e8 : 5e4) - (b.bud ? surBudget(b, eq) : 0); };
+/* budget du magicien : dépasser est interdit ; lam fait payer chaque kama, pour répartir l'argent entre les cases */
+function surBudget(b, eq) { const B = b.bud; let s = 0; for (const k in eq) if (!B.garde[k]) s += B.px(eq[k]); return s * B.lam + (s > B.max ? (b.g.seul !== undefined ? 1e8 : 1e5) * (s / B.max) : 0); }
 const deja = (eq, o, k) => Object.entries(eq).some(([x, id]) => x !== k && (id === o.id || (o.t === 217 && EQ.m.get(id)?.t === 217)));   // pas deux fois le même objet, une seule prysmaradite
 function pose(eq, k, id) { const n = { ...eq }; if (id) n[k] = id; else delete n[k]; return n; }
 /* objets possibles pour une case, du plus utile au moins utile, bonus de panoplie compris */
@@ -1776,6 +1826,10 @@ function bati(b, w, dispo, garde) {
 async function fabrique(b, { ms = 3000, points = true, dire = () => {} } = {}) {
   const garde = {}; for (const k of b.loc || []) if (b.eq[k]) garde[k] = b.eq[k];
   const W = { ...b, eq: garde }, ban = new Set(b.ban || []); if (b.g.prix) for (const i of EQ.m.keys()) if (items.has(i) && price(i) > b.g.prix) ban.add(i);
+  if (b.g.bud > 0) {   // les prix inconnus ou douteux sont écartés, sauf accord du joueur ; les objets imposés ne comptent pas
+    const px = new Map(); for (const i of EQ.m.keys()) { const p = prixSur(i); px.set(i, p); if (p > b.g.bud || (!p && !b.g.sansp)) ban.add(i); }
+    W.bud = { max: b.g.bud, lam: 0, garde, px: i => px.get(i) || 0 };
+  }
   const libres = CASES.map(c => c[0]).filter(k => !garde[k]), t0 = performance.now(), tps = () => performance.now() - t0;
   if (!libres.length) return { eq: garde, c: points ? repartir(W, garde) : b.c };
   let graine = 7; const alea = n => { graine = graine * 1103515245 + 12345 & 0x7fffffff; return (graine >> 8) % n; };
@@ -1797,17 +1851,23 @@ async function fabrique(b, { ms = 3000, points = true, dire = () => {} } = {}) {
     }
     return { eq, v };
   };
-  pools(garde); let best = finir(garde); if (points) W.c = repartir(W, best.eq); pools(best.eq); best = finir(best.eq);
+  const sur = eq => { const B = W.bud; if (!B?.lam) return finir(eq); const l = B.lam, a = finir(eq); B.lam = 0; const r = finir(a.eq); B.lam = l; return r; };   // au prix du kama, puis on dépense le reste
+  pools(garde); let best = finir(garde); if (points) W.c = repartir(W, best.eq); pools(best.eq); best = sur(best.eq);
   const voir = x => { if (x.v > best.v + .01) best = x; };
-  const act = { ...garde }; for (const k of libres) { const o = EQ.m.get(b.eq[k]); if (o && dispo(o)) act[k] = o.id; } voir(finir(act));   // le stuff actuel sert aussi de départ
-  for (const c of cibles) { voir(finir(bati(b, { [c]: 1 }, dispo, garde))); await souffle(); }
-  if (cibles.length > 1) voir(finir(bati(b, Object.fromEntries(cibles.map(c => [c, 1 / Math.max(1, b.g.v[c])])), dispo, garde)));
+  if (W.bud) {   // quel prix donner au kama pour que le budget serve au mieux
+    const base = Math.abs(best.v) / W.bud.max; let l = 0;
+    for (const f of [.03, .08, .2, .45, 1, 2.2]) { W.bud.lam = f * base; pools(garde); const x = sur(garde); if (x.v > best.v + .01) { best = x; l = W.bud.lam; } await souffle(); }
+    W.bud.lam = l; if (points) W.c = repartir(W, best.eq); pools(best.eq); W.bud.lam = 0; best = finir(best.eq); W.bud.lam = l;
+  }
+  const act = { ...garde }; for (const k of libres) { const o = EQ.m.get(b.eq[k]); if (o && dispo(o)) act[k] = o.id; } voir(sur(act));   // le stuff actuel sert aussi de départ
+  for (const c of cibles) { voir(sur(bati(b, { [c]: 1 }, dispo, garde))); await souffle(); }
+  if (cibles.length > 1) voir(sur(bati(b, Object.fromEntries(cibles.map(c => [c, 1 / Math.max(1, b.g.v[c])])), dispo, garde)));
   /* départs : les meilleures panoplies, seules puis deux par deux */
   const ps = panos(W, garde).filter(p => p.mis.every(dispo)), tete = ps.slice(0, 14), suite = ps.slice(0, 45); for (const c of cibles) for (const p of ps.filter(p => bonusSet(p.s.id, p.n).some(x => x[0] === c && x[1] > 0)).slice(0, 8)) if (!suite.includes(p)) suite.push(p);
   let pause = performance.now(); const respire = async () => { if (performance.now() - pause > 40) { dire(Math.min(99, Math.round(tps() / ms * 100))); await souffle(); pause = performance.now(); } };
-  for (const p of tete) { if (tps() > ms * .5) break; voir(finir(p.eq)); await respire(); }
-  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8 && ps[j]; j++) { if (tps() > ms * .5) break; const q = posePano(ps[i].eq, ps[j].s, b.lv); if (q.mis.length > 1 && q.mis.every(dispo)) voir(finir(q.eq)); await respire(); }
-  if (points) { W.c = repartir(W, best.eq); pools(best.eq); best = finir(best.eq); }
+  for (const p of tete) { if (tps() > ms * .5) break; voir(sur(p.eq)); await respire(); }
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8 && ps[j]; j++) { if (tps() > ms * .5) break; const q = posePano(ps[i].eq, ps[j].s, b.lv); if (q.mis.length > 1 && q.mis.every(dispo)) voir(sur(q.eq)); await respire(); }
+  if (points) { W.c = repartir(W, best.eq); pools(best.eq); best = sur(best.eq); }
   /* puis on secoue le meilleur : on retire des objets ou on glisse une panoplie, et on recomplète */
   let mi = false;
   while (tps() < ms) {
@@ -1816,10 +1876,10 @@ async function fabrique(b, { ms = 3000, points = true, dire = () => {} } = {}) {
       const p = suite[alea(suite.length)], n = 2 + alea(Math.max(1, p.s.it.length - 1)), l = p.s.it.filter(dispo).sort(() => alea(3) - 1).slice(0, n);
       for (const o of l) { if (deja(e, o)) continue; const ks = libres.filter(k => caseGroupe[k] === o.g); if (ks.length) e[ks[alea(ks.length)]] = o.id; }
     } else for (let i = 2 + alea(4); i > 0; i--) delete e[libres[alea(libres.length)]];
-    voir(finir(e)); await respire();
-    if (!mi && points && tps() > ms * .75) { mi = true; W.c = repartir(W, best.eq); best = finir(best.eq); }
+    voir(sur(e)); await respire();
+    if (!mi && points && tps() > ms * .75) { mi = true; W.c = repartir(W, best.eq); best = sur(best.eq); }
   }
-  if (points) for (let i = 0; i < 2; i++) { W.c = repartir(W, best.eq); best = finir(best.eq); }
+  if (points) for (let i = 0; i < 2; i++) { W.c = repartir(W, best.eq); best = sur(best.eq); }
   return { eq: best.eq, c: W.c };
 }
 /* élément qui frappe le plus fort pour cette classe, quand le joueur n'en choisit pas */
@@ -1849,16 +1909,17 @@ function degat([e, lo, hi, soin, cond], T, crit, loin, arme) {
   if (e < 5) return { e, r: f(e), soin, cond };
   return [1, 2, 3, 4].map(x => ({ e: x, r: f(x), soin, cond })).sort((x, y) => y.r[1] - x.r[1])[0];
 }
-function calcSort(g, T) {   // g : [niveau, PA, portée min, portée, % critique, par tour, par cible, relance, lignes, lignes critiques]
-  const loin = g[3] > 1, n = g[8].map(l => degat(l, T, false, loin)), c = g[9].map(l => degat(l, T, true, loin)), cc = g[4] ? Math.min(100, Math.max(0, g[4] + (T[18] || 0))) : 0;
+const cibler = (l, ci) => ci ? l.map(x => x.soin === 2 || !ci[x.e] ? x : { ...x, r: x.r.map(v => Math.max(0, Math.floor(v * (100 - ci[x.e]) / 100))) }) : l;   // ci : résistances de la cible en %
+function calcSort(g, T, ci) {   // g : [niveau, PA, portée min, portée, % critique, par tour, par cible, relance, lignes, lignes critiques]
+  const loin = g[3] > 1, n = cibler(g[8].map(l => degat(l, T, false, loin)), ci), c = cibler(g[9].map(l => degat(l, T, true, loin)), ci), cc = g[4] ? Math.min(100, Math.max(0, g[4] + (T[18] || 0))) : 0;
   return { ...bilanDeg(n, c, cc, g[1]), nn: n, c, cc };
 }
 function bilanDeg(n, c, cc, pa) {
   const s = l => l.filter(x => x.soin !== 2 && x.cond !== 1).reduce((t, x) => t + (x.r[0] + x.r[1]) / 2, 0), a = s(n), z = c.length ? s(c) : a, moy = a * (1 - cc / 100) + z * cc / 100;
   return { moy, parPa: pa ? moy / pa : moy };
 }
-function calcArme(o, T) {
-  const [pa, cb, bonus, , , l] = o.w, loin = [2, 3].includes(o.t), n = l.map(x => degat([...x, 0], T, false, loin, true)), c = cb ? l.map(([e, a, z, s]) => degat([e, a + bonus, z + bonus, s, 0], T, true, loin, true)) : [], cc = cb ? Math.min(100, Math.max(0, cb + (T[18] || 0))) : 0;
+function calcArme(o, T, ci) {
+  const [pa, cb, bonus, , , l] = o.w, loin = [2, 3].includes(o.t), n = cibler(l.map(x => degat([...x, 0], T, false, loin, true)), ci), c = cb ? cibler(l.map(([e, a, z, s]) => degat([e, a + bonus, z + bonus, s, 0], T, true, loin, true)), ci) : [], cc = cb ? Math.min(100, Math.max(0, cb + (T[18] || 0))) : 0;
   return { ...bilanDeg(n, c, cc, pa), nn: n, c, cc };
 }
 /* --- stuffs enregistrés : dans le compte si on est connecté, sinon dans ce navigateur --- */
@@ -1871,7 +1932,7 @@ function stuCompte(recu) {   // à la connexion : on ajoute au compte les stuffs
   prefs.stuffs = [...m.values()]; return neuf;
 }
 function saveStuffs(b) {
-  if (b) b.t = Date.now();
+  if (b) { b.t = Date.now(); suivrePub(b); }
   if (remote && user) pushAccount(); else try { localStorage.setItem(LSTU, JSON.stringify(prefs.stuffs)); } catch {}
 }
 const STU_MAX = 40;
@@ -2046,15 +2107,17 @@ function demande(b, chg, ouvert) {   // chg(f, sansRedessiner)
   const plus = el("select", {}, el("option", { value: "", textContent: "Ajouter un objectif…" }), ...C_FAMILLES.map(([n, l]) => el("optgroup", { label: n }, ...l.filter(([c]) => !OBJ_BASE.includes(c) && !V[c]).map(([c]) => el("option", { value: c, textContent: CAR[c] })))));
   plus.setAttribute("aria-label", "Ajouter un objectif"); plus.onchange = () => { const c = +plus.value; if (c) chg(pose(c, CAR_PCT.has(c) || [26, 82, 83, 27, 28].includes(c) ? 1 : c === 12 || c === 25 || (c >= 10 && c <= 15) ? 100 : 10)); };
   const coche = (t, on, f) => { const i = el("input", { type: "checkbox", checked: on }); i.onchange = () => chg(b => f(b, i.checked), true); return el("label", { className: "chk" }, i, " " + t); };
-  const prix = el("input", { type: "number", min: 0, value: b.g.prix || "", placeholder: "Libre" }); prix.onchange = () => chg(b => { b.g.prix = Math.max(0, +prix.value || 0); }, true);
-  const dt = el("details", { className: "conts", open: ouvert.v }, el("summary", { textContent: "Options : parchemins, forgemagie, prix" }), el("div", { className: "opts" }, coche("Parchemins : +100 partout", b.par, (b, v) => { b.par = v; }),
+  const sous = (cle, ex) => { const i = el("input", { type: "text", inputMode: "decimal", autocomplete: "off", value: b.g[cle] ? num(b.g[cle]) : "", placeholder: ex }); i.onchange = () => { const v = parsePrice(i.value); i.setAttribute("aria-invalid", v === null); if (v === null) { errB.hidden = false; return; } errB.hidden = true; i.value = v ? num(v) : ""; chg(b => { b.g[cle] = v; }); }; return i; }, errB = el("p", { className: "old", hidden: true, textContent: "Écris un nombre : 500000, 500k ou 5m." });
+  const budget = el("div", { className: "bloc" }, el("h3", { textContent: "Budget" }), el("div", { className: "ctl", style: "margin:0" }, el("label", {}, "Budget total", sous("bud", "Ex. : 5m")), el("label", {}, "Prix maximum par objet", sous("prix", "Libre"))), errB,
+    b.g.bud > 0 ? coche("Accepter aussi les objets sans prix sûr", !!b.g.sansp, (b, v) => { b.g.sansp = v; }) : "", el("p", { className: "sub", textContent: b.g.bud > 0 ? "Le total compte les prix moyens de l'hôtel de vente. Les objets imposés ne comptent pas : c'est comme si tu les avais déjà." : "En kamas. Laisse vide si le prix ne compte pas." }));
+  const dt = el("details", { className: "conts", open: ouvert.v }, el("summary", { textContent: "Options : parchemins, forgemagie, jets" }), el("div", { className: "opts" }, coche("Parchemins : +100 partout", b.par, (b, v) => { b.par = v; }),
       ...[[1, "PA"], [23, "PM"], [19, "PO"]].map(([c, n]) => coche(`Forgemagie : +1 ${n}`, (b.exo || []).includes(c), (b, v) => { b.exo = (b.exo || []).filter(x => x !== c); if (v) b.exo.push(c); }))),
-    el("div", { className: "ctl", style: "margin:10px 0 0" }, el("label", {}, "Prix maximum par objet", prix), el("div", { className: "champ grp" }, el("span", { textContent: "Jets des objets" }), segs([["max", "Parfaits"], ["moy", "Moyens"]], b.j, k => chg(b => { b.j = k; }), "Jets des objets"))), el("p", { className: "sub", style: "margin:8px 0 0", textContent: "Les objets sans prix connu ne sont pas écartés par le prix maximum." }));
+    el("div", { className: "ctl", style: "margin:10px 0 0" }, el("div", { className: "champ grp" }, el("span", { textContent: "Jets des objets" }), segs([["max", "Parfaits"], ["moy", "Moyens"]], b.j, k => chg(b => { b.j = k; }), "Jets des objets"))));
   dt.ontoggle = () => { ouvert.v = dt.open; };
   return el("div", { className: "demande" },
     el("div", { className: "bloc" }, el("h3", { textContent: "Éléments" }), choixEls(b.g, chg), el("p", { className: "sub", textContent: b.g.el.length ? "" : "Aucun choisi : le magicien prend celui qui frappe le plus fort avec ta classe." })),
     el("div", { className: "bloc" }, el("h3", { textContent: "Style" }), segs(Object.entries(BUTS).map(([k, v]) => [k, v[0]]), b.g.m, k => chg(b => { b.g.m = k; }), "Style du stuff")),
-    el("div", { className: "bloc" }, el("h3", { textContent: "Je veux au moins" }), el("div", { className: "objs" }, ...[...OBJ_BASE, ...CAR_ORDRE.filter(c => !OBJ_BASE.includes(c) && V[c])].map(champ), plus), el("p", { className: "sub", textContent: "Rien n'est obligatoire. Ce que tu laisses libre passe après le reste. PA et PM : total du personnage." })), imposes(b, chg), dt);
+    el("div", { className: "bloc" }, el("h3", { textContent: "Je veux au moins" }), el("div", { className: "objs" }, ...[...OBJ_BASE, ...CAR_ORDRE.filter(c => !OBJ_BASE.includes(c) && V[c])].map(champ), plus), el("p", { className: "sub", textContent: "Rien n'est obligatoire. Ce que tu laisses libre passe après le reste. PA et PM : total du personnage." })), el("div", {}, budget, imposes(b, chg)), dt);
 }
 const nivInput = (val, choisir) => { const i = el("input", { type: "number", min: 1, max: 200, value: val }); i.onchange = () => choisir(clampLv(+i.value, val)); return i; };
 /* différence de caractéristiques entre deux totaux, les plus parlantes d'abord */
@@ -2070,6 +2133,7 @@ function stuffView(id = "") {
     const h = location.hash; loadEq().then(() => { ancienStuff(); if (location.hash === h) route(); }, () => { if (location.hash === h) app.replaceChildren(el("h1", { textContent: "Stuff" }), el("p", { textContent: "Les équipements n'ont pas pu être chargés. Vérifie ta connexion." }), bouton("Réessayer", () => route(), "main")); });
     return;
   }
+  if (id === "publics") return publicsView(); if (id === "comparer") return comparerView(); if (id.startsWith("vu-")) return vuView(id.slice(3)); if (id.startsWith("lien-")) return lienView(id.slice(5));
   const b = id && prefs.stuffs.find(b => b.id === id);
   if (b) stuffEdit(id); else if (id && remote && !ready) app.replaceChildren(el("h1", { textContent: "Stuff" }), el("p", { className: "sub", textContent: "Chargement de tes stuffs…" })); else stuffListe(!!id);
 }
@@ -2151,28 +2215,32 @@ function stuffListe(perdu) {
         const x = bouton("", () => mode(bsMode === k ? "" : k), (bsMode === k ? "on" : "") + (k === "magie" ? " mag" : "")); x.disabled = calcul; x.setAttribute("aria-expanded", bsMode === k); x.append(el("b", { textContent: t }), el("span", { textContent: s })); return x; })),
       panneau(), !bsMode && etat ? el("p", { className: "old", textContent: etat }) : "",
       el("h2", { style: "margin:26px 0 10px", textContent: "Mes stuffs" }),
-      l.length ? el("div", { className: "stuffs" }, ...l.map(b => {
-        const T = totaux(b), o = CASES.map(c => EQ.m.get(b.eq[c[0]])).filter(Boolean);
-        return el("a", { href: "#stuff-" + b.id, className: "panel" }, el("div", { className: "tete" }, clIcon(b.cl, 40), el("span", {}, el("b", { textContent: nomStuff(b) }), el("span", { className: "sub", textContent: `${SORTS.get(b.cl).n} · niv. ${b.lv} · ${plafond(T, 1)} PA · ${plafond(T, 23)} PM` }))), el("div", { className: "mini" }, ...o.map(x => eqIcon(x, 30)), o.length ? "" : el("span", { className: "sub", textContent: "Aucun objet" })));
-      })) : el("p", { className: "sub", textContent: "Aucun stuff pour l'instant. Choisis un départ ci-dessus." }),
+      l.length ? el("div", { className: "stuffs" }, ...l.map(b => carteStuff(b, "#stuff-" + b.id, b.pub ? el("span", { className: "gain plus pubt", textContent: "Public" }) : ""))) : el("p", { className: "sub", textContent: "Aucun stuff pour l'instant. Choisis un départ ci-dessus, ou regarde ceux des autres dans « Stuffs publics »." }),
       remote && !user ? el("p", { className: "sub" }, "Tes stuffs restent dans ce navigateur. ", el("a", { href: "#connexion", textContent: "Connecte-toi" }), " pour les retrouver partout.") : "");
   }
-  app.replaceChildren(el("h1", { textContent: "Stuff" }), el("p", { className: "sub", textContent: "Crée ton stuff, vois les dégâts de tes sorts et ce que coûtent les objets à crafter." }), box, credit());
+  app.replaceChildren(el("h1", { textContent: "Stuff" }), ongStuffs(""), el("p", { className: "sub", textContent: "Crée ton stuff, vois les dégâts de tes sorts et ce que coûtent les objets à crafter." }), box, credit());
   refresh = () => { if (!bsMode) draw(); }; draw();
 }
 /* --- éditeur --- */
-function stuffEdit(id) {
-  const box = el("div"), B = () => prefs.stuffs.find(x => x.id === id), $msg = el("p", { className: "sub", role: "status", id: "bsmsg", style: "min-height:20px;margin:8px 0" });
+function stuffEdit(id, lu) {   // lu : stuff de quelqu'un d'autre, en lecture seule
+  const box = el("div"), B = () => lu ? lu.b : prefs.stuffs.find(x => x.id === id), $msg = el("p", { className: "sub", role: "status", id: "bsmsg", style: "min-height:20px;margin:8px 0" });
   let sup = false, calcul = false, avant = null;
-  const maj = (f, msg = "") => { const b = B(); if (!b) return; f(b); saveStuffs(b); bsMsg = msg; const y = scrollY; draw(); scrollTo(0, y); };
+  const maj = (f, msg = "") => { const b = B(); if (!b) return; f(b); if (!lu) saveStuffs(b); bsMsg = msg; const y = scrollY; draw(); scrollTo(0, y); };
   const mettre = (k, i, msg) => maj(b => { b.eq = pose(b.eq, k, i); }, msg);
   function draw() {
     const b = B(); if (!b) { location.hash = "#stuff"; return; }
     const T = totaux(b), nom = el("input", { value: b.n, maxLength: 40, placeholder: nomStuff(b) }); nom.onchange = () => maj(b => { b.n = nom.value.trim(); });
-    const del = bouton(sup ? "Vraiment supprimer ?" : "Supprimer", () => { if (!sup) { sup = true; draw(); return; } prefs.stuffs = prefs.stuffs.filter(x => x.id !== id); saveStuffs(); location.hash = "#stuff"; });
+    const del = bouton(sup ? "Vraiment supprimer ?" : "Supprimer", async () => { if (!sup) { sup = true; draw(); return; } if (b.pub) { const m = await retirerPub(id); if (m) { $msg.textContent = m; return; } } prefs.stuffs = prefs.stuffs.filter(x => x.id !== id); saveStuffs(); location.hash = "#stuff"; });
     $msg.textContent = bsMsg;
+    const ong = lu && ["mage", "idees"].includes(bsOnglet) ? "equip" : bsOnglet;
+    if (lu) {
+      const lien = bouton("Copier le lien", () => copierLien(lienStuff(b), lien)), garde = bouton("Copier dans mes stuffs", () => { const m = garderCopie(b); if (m) $msg.textContent = m; }, "main"); let sur2 = false;
+      const ret = admin && b.pub ? bouton("Retirer du site", async () => { if (!sur2) { sur2 = true; ret.textContent = "Vraiment retirer ?"; return; } const m = await retirerPub(b.id); if (m) $msg.textContent = m; else { pubVus.delete(b.id); location.hash = "#stuff-publics"; } }) : "";
+      box.replaceChildren(el("div", { className: "tete", style: "justify-content:flex-start;margin:12px 0" }, clIcon(b.cl, 48), el("span", {}, el("b", { textContent: `${SORTS.get(b.cl).n} niveau ${b.lv}` }), el("div", { className: "sub", textContent: (b.auteur ? `par ${b.auteur}, mis à jour le ${new Date(b.le).toLocaleDateString("fr-FR")}` : "Reçu par lien") + " · " + coutTxt(b) }))), el("div", { className: "partage", style: "margin-bottom:14px" }, garde, lien, bouton("Comparer", () => comparer(b)), ret),
+        segs([["equip", "Équipement"], ["sorts", "Sorts"], ["craft", "Craft"]], ong, k => { bsOnglet = k; bsMsg = ""; draw(); }, "Partie du stuff"), $msg, ({ equip: ongEquip, sorts: ongSorts, craft: ongCraft })[ong](b, T)); return;
+    }
     box.replaceChildren(el("div", { className: "ctl bstete" }, clIcon(b.cl, 48), el("label", { className: "large" }, "Nom", nom), clChamp(clSelect(b.cl, v => maj(b => { b.cl = v; }))), el("label", {}, "Niveau", nivInput(b.lv, v => maj(b => { b.lv = v; }))),
-        bouton("Dupliquer", () => { if (prefs.stuffs.length >= STU_MAX) { $msg.textContent = `Maximum ${STU_MAX} stuffs.`; return; } const { id: _, ...x } = JSON.parse(JSON.stringify(B())), n = neufStuff({ ...x, n: (nomStuff(b) + " (copie)").slice(0, 40) }); location.hash = "#stuff-" + n.id; }), del),
+        bouton("Dupliquer", () => { if (prefs.stuffs.length >= STU_MAX) { $msg.textContent = `Maximum ${STU_MAX} stuffs.`; return; } const { id: _, pub: _p, ...x } = JSON.parse(JSON.stringify(B())), n = neufStuff({ ...x, n: (nomStuff(b) + " (copie)").slice(0, 40) }); location.hash = "#stuff-" + n.id; }), del), partageBox(B, draw),
       segs([["equip", "Équipement"], ["sorts", "Sorts"], ["mage", "Magicien"], ["idees", "Suggestions"], ["craft", "Craft"]], bsOnglet, k => { bsOnglet = k; bsMsg = ""; draw(); }, "Partie du stuff"), $msg,
       ({ equip: ongEquip, sorts: ongSorts, mage: ongMage, idees: ongIdees, craft: ongCraft })[bsOnglet](b, T));
   }
@@ -2180,25 +2248,26 @@ function stuffEdit(id) {
   function ongEquip(b, T) {
     const pb = new Map(soucis(b, T).map(([k, , t]) => [k, t])), nb = nbSets(b.eq);
     const tuile = ([k, lib]) => {
-      const o = EQ.m.get(b.eq[k]), x = el("button", { type: "button", className: "case" + (o ? "" : " vide") + (pb.has(k) ? " ko" : "") }); x.onclick = () => choisir(k); avecFiche(x, o);
-      x.append(o ? eqIcon(o, 44) : el("span", { className: "ic", style: "--s:44px" }), el("span", {}, el("b", { textContent: o ? o.name : lib }), el("span", { className: "sub", textContent: pb.get(k) || (o ? `niv. ${o.level}${o.set ? " · " + EQ.sets.get(o.set).name : ""}` : "Choisir") })));
+      const o = EQ.m.get(b.eq[k]), x = el(lu ? "div" : "button", { className: "case" + (o ? "" : " vide") + (pb.has(k) ? " ko" : "") }); if (!lu) { x.type = "button"; x.onclick = () => choisir(k); } avecFiche(x, o);
+      x.append(o ? eqIcon(o, 44) : el("span", { className: "ic", style: "--s:44px" }), el("span", {}, el("b", { textContent: o ? o.name : lib }), el("span", { className: "sub", textContent: pb.get(k) || (o ? `niv. ${o.level}${o.set ? " · " + EQ.sets.get(o.set).name : ""}` : lu ? "Vide" : "Choisir") })));
       return x;
     };
     const pris = ptsPris(b), tot = ptsTotal(b.lv), reste = tot - pris;
     const pts = c => {
+      if (lu) return el("div", { className: "pts" }, el("span", {}, statIcon("1 " + CAR[c]), CAR[c]), el("b", { textContent: num(b.c[c] || 0) }));
       const v = b.c[c] || 0, i = el("input", { type: "number", min: 0, value: v }), lim = () => maxPts(c, tot - pris + coutPts(c, v)); i.setAttribute("aria-label", "Points en " + CAR[c]);
       const met = n => maj(b => { n = Math.max(0, Math.min(lim(), Math.floor(n) || 0)); if (n) b.c[c] = n; else delete b.c[c]; }); i.onchange = () => met(+i.value);
       const m = bouton("Max", () => met(1e6)); m.setAttribute("aria-label", "Mettre le reste en " + CAR[c]); m.disabled = reste < PALIER(c, v);
       return el("div", { className: "pts" }, el("span", {}, statIcon("1 " + CAR[c]), CAR[c]), i, m, el("span", { className: "sub", textContent: v ? plur(coutPts(c, v), "point") : "" }));
     };
-    const par = el("input", { type: "checkbox", checked: b.par }); par.onchange = () => maj(b => { b.par = par.checked; });
+    const par = el("input", { type: "checkbox", checked: b.par, disabled: !!lu }); par.onchange = () => maj(b => { b.par = par.checked; });
     const ligne = c => el("li", { className: (T[c] || 0) < 0 ? "neg" : "" }, statIcon("1 " + CAR[c]), el("span", { textContent: CAR[c] }), el("b", { textContent: num(plafond(T, c)) + (CAR_PCT.has(c) ? " %" : "") + (MAXI[c] && T[c] > MAXI[c] ? ` (${T[c]})` : "") }));
     const groupe = (t, l, tous) => { const x = l.filter(c => tous || T[c]); return x.length ? el("div", {}, el("h3", { textContent: t }), el("ul", { className: "stats" }, ...x.map(ligne))) : ""; };
     const p = [...nb].filter(([, n]) => n > 1).sort((x, y) => y[1] - x[1]);
     return el("div", { className: "bsgrid" },
-      el("div", {}, el("section", { className: "panel" }, el("h2", { textContent: "Objets" }), el("div", { className: "cases" }, ...CASES.map(tuile))),
+      el("div", {}, el("section", { className: "panel" }, el("h2", { textContent: "Objets" }), el("div", { className: "cases" }, ...CASES.map(tuile)), Object.keys(b.eq).length ? el("p", { className: "sub", style: "margin:12px 0 0" }, "Prix du stuff : ", el("b", { className: "xp", textContent: coutTxt(b) })) : ""),
         el("section", { className: "panel" }, el("h2", { textContent: "Points de caractéristiques" }), el("p", { className: reste < 0 ? "old" : "sub", textContent: reste < 0 ? `${plur(-reste, "point")} de trop pour le niveau ${b.lv}` : `${plur(reste, "point")} à placer sur ${tot}` }), ...[11, 12, 10, 15, 13, 14].map(pts),
-          el("div", { className: "acts", style: "margin-top:10px" }, el("label", { className: "chk" }, par, " Parchemins : +100 partout"), pris ? bouton("Remettre à zéro", () => maj(b => { b.c = {}; })) : ""))),
+          el("div", { className: "acts", style: "margin-top:10px" }, el("label", { className: "chk" }, par, " Parchemins : +100 partout"), pris && !lu ? bouton("Remettre à zéro", () => maj(b => { b.c = {}; })) : ""))),
       el("div", {}, el("section", { className: "panel" }, el("div", { className: "facts", style: "margin-bottom:12px" }, ...[["PV", T[0]], ["PA", plafond(T, 1)], ["PM", plafond(T, 23)]].map(([t, v]) => el("div", {}, el("b", { textContent: num(v) }), el("span", { textContent: t })))),
           b.exo?.length ? el("p", { className: "sub", textContent: "Forgemagie comprise : " + b.exo.map(c => "+1 " + CAR[c]).join(", ") }) : "", segs([["max", "Jets parfaits"], ["moy", "Jets moyens"]], b.j, k => maj(b => { b.j = k; }), "Jets des objets"),
           groupe("Principales", [19, 18, 26, 11, 12, 10, 15, 13, 14, 25], true), groupe("Dommages", [16, 88, 89, 90, 91, 92, 86, 84, 70, 69, 123, 122, 125, 120, 49]), groupe("Résistances", [33, 34, 35, 36, 37, 54, 55, 56, 57, 58, 87, 85, 124, 121]), groupe("Autres", [79, 78, 82, 83, 27, 28, 44, 48, 50, 40])),
@@ -2253,12 +2322,12 @@ function stuffEdit(id) {
   const degs = l => l.length ? el("div", { className: "degs" }, ...l.map(x => el("span", { className: "e" + x.e }, `${num(x.r[0])}${x.r[1] !== x.r[0] ? " à " + num(x.r[1]) : ""}`, el("i", { textContent: (x.soin === 2 ? "soins " : x.soin ? "vol " : "") + ELS[x.e] + (x.cond ? ", " + COND_TXT[x.cond] : "") })))) : el("span", { className: "sub", textContent: "—" });
   function ongSorts(b, T) {
     const c = SORTS.get(b.cl), l = [], sans = [], tard = [];
-    c.s.forEach(p => p.forEach(s => { const g = gradeSort(s, b.lv); if (!g) tard.push(s); else if (!g[8].length) sans.push(s); else l.push({ n: s[1], ico: planche(`img/c${b.cl}.webp`, s[2], 11, 44, 38), pa: g[1], po: g[2] === g[3] ? g[3] : `${g[2]}-${g[3]}`, par: g[5], ...calcSort(g, T) }); }));
+    c.s.forEach(p => p.forEach(s => { const g = gradeSort(s, b.lv); if (!g) tard.push(s); else if (!g[8].length) sans.push(s); else l.push({ n: s[1], ico: planche(`img/c${b.cl}.webp`, s[2], 11, 44, 38), pa: g[1], po: g[2] === g[3] ? g[3] : `${g[2]}-${g[3]}`, par: g[5], ...calcSort(g, T, cibleAct()) }); }));
     const TRIS = { moy: ["Dégâts moyens", (x, y) => y.moy - x.moy], pa: ["Dégâts par PA", (x, y) => y.parPa - x.parPa], nom: ["Nom", (x, y) => x.n.localeCompare(y.n, "fr")] }; l.sort(TRIS[bsTri][1]);
-    const o = EQ.m.get(b.eq.arm); if (o?.w[5].length) l.unshift({ n: o.name, ico: eqIcon(o, 38), pa: o.w[0], po: "arme", par: o.w[3], ...calcArme(o, T) });
+    const o = EQ.m.get(b.eq.arm); if (o?.w[5].length) l.unshift({ n: o.name, ico: eqIcon(o, 38), pa: o.w[0], po: "arme", par: o.w[3], ...calcArme(o, T, cibleAct()) });
     const tri = el("select", {}, ...Object.entries(TRIS).map(([k, v]) => el("option", { value: k, textContent: v[0] }))); tri.value = bsTri; tri.onchange = () => { bsTri = tri.value; draw(); };
     const th = (t, n) => el("th", { className: n ? "n" : "", textContent: t }), noms = l => l.map(s => s[1] + (s[3][0][0] > b.lv ? ` (niv. ${s[3][0][0]})` : "")).join(", ");
-    return el("section", { className: "panel" }, el("h2", { textContent: `Sorts ${/^[AEIOUÉ]/.test(c.n) ? "d'" : "de "}${c.n} au niveau ${b.lv}` }), el("p", { className: "sub", textContent: "Dégâts sur une cible sans résistance, avec tes points, tes objets et tes panoplies. La moyenne compte tes coups critiques." }),
+    return el("section", { className: "panel" }, el("h2", { textContent: `Sorts ${/^[AEIOUÉ]/.test(c.n) ? "d'" : "de "}${c.n} au niveau ${b.lv}` }), el("p", { className: "sub", textContent: `Dégâts sur une cible ${cibleAct() ? "avec " + cibleTxt().replace("partout", "de résistance partout").replace("résistances choisies", "les résistances choisies") : "sans résistance"}, avec les points, les objets et les panoplies du stuff. La moyenne compte les coups critiques.` }), cibleBox(draw),
       el("div", { className: "ctl" }, el("label", {}, "Trier par", tri)),
       el("div", { className: "tblw" }, el("table", { className: "tbl sorts" }, el("thead", {}, el("tr", {}, th("Sort"), th("Dégâts"), th("Critique"), th("Moyenne", 1), th("Par PA", 1))),
         el("tbody", {}, ...l.map(x => el("tr", {}, el("td", {}, el("span", { className: "who" }, x.ico, el("span", {}, el("b", { textContent: x.n }), el("div", { className: "sub", textContent: `${x.pa} PA · ${x.po === "arme" ? "arme" : "portée " + x.po}${x.par ? ` · ${x.par} par tour` : ""}` })))), el("td", {}, degs(x.nn)), el("td", {}, x.cc ? el("div", { className: "sub", textContent: x.cc + " %" }) : "", degs(x.c)), el("td", { className: "n", textContent: x.moy ? num(x.moy) : "—" }), el("td", { className: "n", textContent: x.moy ? num(x.parPa) : "—" })))))),
@@ -2271,12 +2340,13 @@ function stuffEdit(id) {
       const veut = V[c], a = plafond(T, c), u = CAR_PCT.has(+c) ? " %" : "", mx = mg.lv === b.lv ? mg.m?.[c] : undefined, ok = a >= veut; let t = "";
       if (!ok) {
         if (MAXI[c] && veut > MAXI[c] && a >= MAXI[c]) t = `Pas possible : le jeu bloque à ${MAXI[c]}. Tu es au maximum.`;
-        else if (mx !== undefined && mx < veut) t = `Pas possible au niveau ${b.lv}${loc0 ? " avec tes objets imposés" : ""} : le plus haut que j'ai trouvé est ${num(mx)}${u}, en sacrifiant tout le reste.`;
+        else if (mx !== undefined && mx < veut) t = `Pas possible au niveau ${b.lv}${loc0 ? " avec tes objets imposés" : ""}${b.g.bud > 0 ? " avec ce budget" : ""} : le plus haut que j'ai trouvé est ${num(mx)}${u}, en sacrifiant tout le reste.`;
         else if (mx !== undefined) t = "Possible seul, mais pas avec tout le reste de ta demande.";
         else t = "Relance le magicien pour chercher.";
       }
       return el("li", { className: ok ? "ok" : "non" }, el("span", {}, statIcon("1 " + CAR[c]), CAR[c]), el("b", { textContent: num(a) + u }), el("span", { className: "sub", textContent: `${ok ? "✓ demandé" : "✗ demandé"} : ${num(veut)}${u}` }), t ? el("p", { textContent: t }) : "");
     };
+    const budLigne = () => { const c = coutStuff(b, true), ok = c.s <= b.g.bud; return el("li", { className: ok ? "ok" : "non" }, el("span", {}, el("span", { className: "sic", style: "background:none" }), "Prix du stuff"), el("b", { textContent: kamas(c.s) }), el("span", { className: "sub", textContent: `${ok ? "✓" : "✗"} budget : ${num(b.g.bud)}` }), !ok ? el("p", { textContent: "Au-dessus du budget : refais le stuff." }) : c.x ? el("p", { textContent: `${plur(c.x, "objet")} sans prix sûr, à vérifier en jeu.` }) : loc0 ? el("p", { textContent: "Sans compter les objets imposés." }) : ""); };
     const lancer = async () => {
       if (calcul) return; const h = tropHaut(B())[0]; if (h) { const n = box.querySelector("#mgetat"); if (n) n.textContent = `${h.name} demande le niveau ${h.level} : retire-le ou monte le niveau.`; return; } calcul = true; const av = JSON.parse(JSON.stringify(B())); draw(); const etat = t => { const n = box.querySelector("#mgetat"); if (n) n.textContent = t; };
       try {
@@ -2298,7 +2368,7 @@ function stuffEdit(id) {
     const go = () => { const x = bouton(calcul ? "Le magicien travaille…" : pose1.length ? "Refaire le stuff" : "Fabriquer le stuff", lancer, "main"); return x; }, vis = Object.keys(V).sort((x, y) => CAR_ORDRE.indexOf(+x) - CAR_ORDRE.indexOf(+y));
     const r = el("div", { className: "mage" },
       el("section", { className: "panel" }, el("div", { className: "facts", style: "margin-bottom:12px" }, ...[["PV", T[0]], ["PA", plafond(T, 1)], ["PM", plafond(T, 23)], ["PO", plafond(T, 19)], ["Critique", num(plafond(T, 18)) + " %"]].map(([t, v]) => el("div", {}, el("b", { textContent: typeof v === "number" ? num(v) : v }), el("span", { textContent: t })))),
-        vis.length ? el("ul", { className: "verdict" }, ...vis.map(verdict)) : "", mg.auto && b.g.el.length === 1 && b.g.el[0] === mg.auto ? el("p", { className: "sub", textContent: `Élément choisi par le magicien : ${ELS[mg.auto]}. Tu peux en prendre un autre plus bas.` }) : "",
+        vis.length || b.g.bud > 0 ? el("ul", { className: "verdict" }, ...vis.map(verdict), b.g.bud > 0 ? budLigne() : "") : "", mg.auto && b.g.el.length === 1 && b.g.el[0] === mg.auto ? el("p", { className: "sub", textContent: `Élément choisi par le magicien : ${ELS[mg.auto]}. Tu peux en prendre un autre plus bas.` }) : "",
         exo.length ? el("p", { className: "sub", textContent: "Forgemagie comprise : " + exo.map(c => "+1 " + CAR[c]).join(", ") + "." }) : "",
         ...pbs.map(([, o, t]) => el("p", { className: "old", textContent: `${o.name} : condition non remplie (${t}).` })),
         avant && !calcul ? el("div", {}, el("p", { style: "margin:8px 0 4px", textContent: "Par rapport au stuff d'avant :" }), diffTags(totaux(avant), T, b.g, 14), el("div", { className: "acts", style: "margin-top:10px" }, bouton("Revenir au stuff d'avant", () => { const a = avant; avant = null; maj(b => { for (const k of ["eq", "c", "g", "mg"]) b[k] = a[k]; }, "Stuff d'avant remis."); }))) : ""),
@@ -2344,7 +2414,7 @@ function stuffEdit(id) {
       el("div", { className: "sum" }, el("div", {}, "Tout crafter" + part(known) + " :", el("b", { textContent: kamas(sum(known, x => x.c)) })), el("div", {}, "Tout acheter" + part(priced) + " :", el("b", { textContent: kamas(sum(priced, x => x.p)) }))),
       sans.length ? el("p", { className: "sub", textContent: "Sans recette : " + sans.join(", ") }) : "");
   }
-  bsMsg = ""; app.replaceChildren(el("p", { style: "margin:0 0 6px" }, el("a", { href: "#stuff", textContent: "‹ Mes stuffs" })), el("h1", { textContent: "Mon stuff" }), box, credit());
+  bsMsg = ""; app.replaceChildren(el("p", { style: "margin:0 0 6px" }, el("a", { href: lu && !lu.lien ? "#stuff-publics" : "#stuff", textContent: lu && !lu.lien ? "‹ Stuffs publics" : "‹ Mes stuffs" })), el("h1", { textContent: lu ? nomStuff(lu.b) : "Mon stuff" }), box, credit());
   refresh = () => { if (!calcul && !box.contains(document.activeElement) && !document.querySelector("dialog.bsd")) draw(); }; draw();
 }
 addEventListener("hashchange", () => document.querySelector("dialog.bsd")?.remove());
@@ -2592,6 +2662,227 @@ function homeView() {
   refresh = fill; fill();
 }
 
+/* ---------- tableaux en fiches sur téléphone : chaque case porte le titre de sa colonne ---------- */
+function enFiches(root) {
+  if (root.nodeType !== 1 || curRoute === "admin") return;
+  for (const t of [...(root.matches(".tbl") ? [root] : []), ...root.querySelectorAll(".tbl")]) {
+    const th = [...t.querySelectorAll("thead th")].map(x => x.textContent); if (!th.length) continue;
+    t.classList.add("cartes"); for (const tr of t.tBodies[0]?.rows || []) [...tr.cells].forEach((td, i) => { td.dataset.t = i && !td.querySelector(".who") ? th[i] || "" : ""; });
+  }
+}
+new MutationObserver(l => { for (const m of l) for (const n of m.addedNodes) if (n.isConnected) enFiches(n); }).observe(app, { childList: true, subtree: true });
+/* menu « Plus » du téléphone */
+{
+  const b = $("#plusb"), ferme = () => { $(".links").classList.remove("ouvert"); b.setAttribute("aria-expanded", false); };
+  b.onclick = () => b.setAttribute("aria-expanded", $(".links").classList.toggle("ouvert"));
+  document.addEventListener("click", e => { if (!e.target.closest("#plusb")) ferme(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") ferme(); });
+}
+/* ---------- pages vides : une idée à la place d'un blanc ---------- */
+const meilleurs = n => craft.map(it => [it, calc(it.id)]).filter(x => x[1].complete && !x[1].douteux && x[1].gain > 0).sort((a, b) => b[1].gain - a[1].gain).slice(0, n);
+const liens = (...l) => el("div", { className: "acts", style: "flex-direction:row;flex-wrap:wrap;margin-top:14px" }, ...l.map(([t, h, m]) => el("a", { className: "btn " + (m ? "main" : "arb"), href: h, textContent: t })));
+function exempleListe() {
+  const x = meilleurs(1)[0]; if (!x) return "";
+  return el("section", { className: "panel", style: "margin-top:16px;max-width:760px" }, el("h2", { textContent: "Exemple" }), el("p", { className: "sub", textContent: `Tu ajoutes ${x[0].name}, le site te dit quoi acheter et combien ça coûte :` }),
+    el("ol", { className: "rows exl" }, ...DATA.recettes[x[0].id].map(([i, q]) => el("li", {}, el("a", { href: "#objet-" + i }, icon(i, 36), el("span", { className: "name", textContent: `${num(q)} × ${items.get(i).name}` }), el("b", { textContent: price(i) ? kamas(price(i) * q) : "—" }))))),
+    el("div", { className: "sum" }, el("div", {}, "Achats :", el("b", { textContent: kamas(x[1].cost) })), el("div", {}, "Bénéfice :", el("b", { className: "plus", textContent: signed(x[1].gain) }))));
+}
+
+/* ---------- historique du prix : un petit bouton sur la fiche ---------- */
+const COURBE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 3 8-9M21 5v5M21 5h-5"/></svg>';
+function histoBtn(id) {
+  if (!remote) return null;
+  const b = el("button", { type: "button", className: "histo", innerHTML: COURBE }); b.append("Historique"); b.setAttribute("aria-label", "Historique du prix de " + items.get(id).name);
+  b.onclick = () => histoOuvrir(id); return b;
+}
+const jourDe = t => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date(t));
+const courtK = v => v >= 1e6 ? (v / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " M" : v >= 1e4 ? (v / 1e3).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " k" : v.toLocaleString("fr-FR", { maximumFractionDigits: v < 100 ? 1 : 0 });
+async function histoOuvrir(id) {
+  const d = el("dialog", { className: "bsd hdl" }), corps = el("div", {}, el("p", { className: "sub", role: "status", textContent: "Chargement…" })), fini = () => d.close(), s = prefs.srv;
+  d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d) fini(); };
+  const x = el("button", { type: "button", textContent: "Fermer" }); x.onclick = fini;
+  d.append(el("div", { className: "dtete" }, icon(id, 40), el("h2", { textContent: items.get(id).name }), x), corps); document.body.append(d); d.showModal();
+  let r; try { r = await sb.from("prix_histo").select("jour,p").eq("srv", s).eq("id", id).order("jour"); } catch { r = { error: true }; }
+  if (r.error) { corps.replaceChildren(el("p", { className: "old", textContent: "L'historique n'a pas pu être chargé. Vérifie ta connexion et recommence." })); return; }
+  corps.replaceChildren(...histoContenu(r.data.map(v => ({ j: v.jour, p: Number(v.p) })), prices[id]));
+}
+/* pts : un point par jour où le prix a changé ; act : dernier prix relevé, qui prolonge la courbe */
+function histoContenu(pts, act) {
+  pts = [...pts]; if (act?.p) { const j = jourDe(act.t), z = pts[pts.length - 1]; if (!z || j > z.j) pts.push({ j, p: act.p }); }
+  const jj = s => Date.parse(s + "T12:00:00Z") / DAY, date = (s, an) => new Date(s + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "short", ...(an ? { year: "numeric" } : {}) });
+  if (!pts.length) return [el("p", { textContent: "Aucun prix relevé pour cet objet." })];
+  const fin = pts[pts.length - 1];
+  if (pts.length < 2) return [el("p", {}, "Dernier prix : ", el("b", { textContent: kamas(fin.p) }), ` (${date(fin.j)})`), el("p", { className: "sub", textContent: "Le suivi vient de commencer. La courbe apparaîtra dès le prochain relevé, un autre jour." })];
+  const il = n => { const l = pts.filter(v => jj(v.j) <= jj(fin.j) - n); return l[l.length - 1]; }, ps = pts.map(v => v.p);
+  const evo = (t, v) => { const e = v ? (fin.p - v.p) / v.p * 100 : null; return el("div", {}, el("b", { textContent: e === null ? "—" : `${e > .5 ? "▲ +" : e < -.5 ? "▼ −" : ""}${Math.abs(e).toLocaleString("fr-FR", { maximumFractionDigits: Math.abs(e) < 10 ? 1 : 0 })} %` }), el("span", { textContent: t })); };
+  const fait = (v, t) => el("div", {}, el("b", { textContent: courtK(v) }), el("span", { textContent: t }));
+  const zone = el("div", { className: "courbe" }), NS = "http://www.w3.org/2000/svg", S = (t, a, x) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (x !== undefined) n.textContent = x; return n; };
+  const dessine = () => {
+    const W = Math.max(260, zone.clientWidth || 600), H = 230, g = 58, dr = 14, h = 14, bas = 26, x0 = jj(pts[0].j), x1 = jj(fin.j), lo = Math.min(...ps), hi = Math.max(...ps), m = (hi - lo) * .12 || hi * .1 || 1, y0 = Math.max(0, lo - m), y1 = hi + m;
+    const X = v => g + (jj(v.j) - x0) / (x1 - x0 || 1) * (W - g - dr), Y = p => h + (y1 - p) / (y1 - y0) * (H - h - bas);
+    const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `Prix du ${date(pts[0].j)} au ${date(fin.j)}, de ${kamas(lo)} à ${kamas(hi)}` });
+    const brut = (y1 - y0) / 3, p10 = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 2.5, 5, 10].map(k => k * p10).find(k => k >= brut) || brut;
+    for (let v = Math.ceil(y0 / pas) * pas; v <= y1; v += pas) svg.append(S("line", { x1: g, x2: W - dr, y1: Y(v), y2: Y(v), class: "gl" }), S("text", { x: g - 8, y: Y(v) + 4, "text-anchor": "end" }, courtK(v)));
+    svg.append(S("text", { x: g, y: H - 6 }, date(pts[0].j)), S("text", { x: W - dr, y: H - 6, "text-anchor": "end" }, date(fin.j)));
+    svg.append(S("path", { d: pts.map((v, i) => (i ? "L" : "M") + X(v).toFixed(1) + " " + Y(v.p).toFixed(1)).join(""), class: "ln" }));
+    for (const v of pts.length <= 40 ? pts : [fin]) svg.append(S("circle", { cx: X(v), cy: Y(v.p), r: 4, class: "pt" }));
+    const viseur = S("line", { y1: h, y2: H - bas, class: "vi", visibility: "hidden" }), rond = S("circle", { r: 5, class: "pt", visibility: "hidden" }), bulle = el("div", { className: "bulle", hidden: true }); svg.append(viseur, rond);
+    const montre = i => { const v = pts[i], x = X(v); for (const n of [viseur, rond]) n.setAttribute("visibility", "visible"); viseur.setAttribute("x1", x); viseur.setAttribute("x2", x); rond.setAttribute("cx", x); rond.setAttribute("cy", Y(v.p)); bulle.hidden = false; bulle.replaceChildren(el("b", { textContent: kamas(v.p) }), el("span", { textContent: date(v.j, true) })); bulle.style.left = Math.max(0, Math.min(W - bulle.offsetWidth, x - bulle.offsetWidth / 2)) + "px"; };
+    const cache = () => { viseur.setAttribute("visibility", "hidden"); rond.setAttribute("visibility", "hidden"); bulle.hidden = true; };
+    svg.onpointermove = svg.onpointerdown = e => { const x = e.clientX - svg.getBoundingClientRect().left; let i = 0; pts.forEach((v, k) => { if (Math.abs(X(v) - x) < Math.abs(X(pts[i]) - x)) i = k; }); montre(i); }; svg.onpointerleave = cache;
+    zone.replaceChildren(svg, bulle);
+  };
+  new ResizeObserver(() => { if (zone.clientWidth && zone.clientWidth !== zone.w) { zone.w = zone.clientWidth; dessine(); } }).observe(zone);
+  return [el("div", { className: "facts f4", style: "margin:4px 0 12px" }, evo("sur 7 jours", il(7)), evo("sur 30 jours", il(30)), fait(Math.min(...ps), "plus bas"), fait(Math.max(...ps), "plus haut")), zone,
+    el("details", { className: "conts", style: "margin-top:12px" }, el("summary", { textContent: "Voir les valeurs" }), el("ul", { className: "stats" }, ...[...pts].reverse().slice(0, 60).map(v => el("li", {}, el("span", { textContent: date(v.j, true) }), el("b", { textContent: kamas(v.p) })))))];
+}
+
+/* ---------- stuffs : prix, cible, partage ---------- */
+const prixSur = i => items.has(i) && price(i) > 0 && !(DATA.recettes[i] && calc(i).douteux) ? price(i) : 0;   // 0 : inconnu ou douteux
+function coutStuff(b, sansImposes) { let s = 0, x = 0; for (const k in b.eq) { if (sansImposes && b.loc?.includes(k)) continue; const p = prixSur(b.eq[k]); if (p) s += p; else x++; } return { s, x }; }
+const coutTxt = b => { const c = coutStuff(b); return (c.s ? kamas(c.s) : "prix inconnu") + (c.x && c.s ? ` + ${plur(c.x, "objet")} sans prix sûr` : ""); };
+/* résistances de la cible, en %, dans l'ordre Neutre, Terre, Feu, Eau, Air */
+let ciblePct = [0, 0, 0, 0, 0], cibleVue = false; try { const v = JSON.parse(localStorage.getItem("freekama-cible") || "[]"); if (v.length === 5) ciblePct = v.map(x => Math.max(-100, Math.min(100, +x || 0))); } catch {}
+const cibleAct = () => ciblePct.some(x => x) ? ciblePct : null;
+const cibleTxt = () => !cibleAct() ? "sans résistance" : ciblePct.every(x => x === ciblePct[0]) ? `${ciblePct[0]} % partout`.replace("-", "−") : "résistances choisies";
+function cibleBox(redo) {
+  const met = v => { ciblePct = v; try { localStorage.setItem("freekama-cible", JSON.stringify(v)); } catch {} redo(); }, tous = ciblePct.every(x => x === ciblePct[0]) ? ciblePct[0] : null;
+  const dt = el("details", { className: "conts", open: cibleVue }, el("summary", { textContent: "Cible : " + cibleTxt() }), segs([[0, "Sans résistance"], [10, "10 %"], [20, "20 %"], [30, "30 %"], [50, "50 %"]], tous, k => met([k, k, k, k, k]), "Résistances de la cible"),
+    el("div", { className: "objs", style: "margin-top:10px" }, ...[1, 2, 3, 4, 0].map(e => { const i = el("input", { type: "number", min: -100, max: 100, value: ciblePct[e] || "", placeholder: "0" }); i.setAttribute("aria-label", "Résistance " + ELS[e] + " de la cible, en %"); i.onchange = () => met(ciblePct.map((x, k) => k === e ? Math.max(-100, Math.min(100, Math.floor(+i.value) || 0)) : x)); return el("label", { className: "obj" }, el("span", {}, statIcon("1 " + CAR[RES[e]]), ELS[e] + " %"), i); })),
+    el("p", { className: "sub", style: "margin:8px 0 0", textContent: "Mets un nombre négatif pour une faiblesse. Les joueurs sont bloqués à 50 %." }));
+  dt.ontoggle = () => { cibleVue = dt.open; }; return dt;
+}
+/* un stuff reçu d'ailleurs (lien, base) n'est jamais pris tel quel : on ne garde que ce qui existe */
+const PTS_C = [10, 11, 12, 13, 14, 15];
+function propreStuff(d) {
+  if (!d || typeof d !== "object" || !SORTS.has(+d.cl)) return null;
+  const n = (v, a, z) => Math.max(a, Math.min(z, Math.floor(+v) || 0)), eq = {}, c = {}, l = v => Array.isArray(v) ? v.map(Number) : [];
+  for (const [k, , g] of CASES) { const o = EQ.m.get(+d.eq?.[k]); if (o && o.g === g && !deja(eq, o, k)) eq[k] = o.id; }
+  for (const k of PTS_C) { const v = n(d.c?.[k], 0, 995); if (v) c[k] = v; }
+  return { n: String(d.n || "").slice(0, 60), cl: +d.cl, lv: n(d.lv, 1, 200), eq, c, par: !!d.par, j: d.j === "moy" ? "moy" : "max", exo: [1, 23, 19].filter(x => l(d.exo).includes(x)), g: { el: [1, 2, 3, 4].filter(e => l(d.g?.el).includes(e)), m: Object.hasOwn(BUTS, d.g?.m) ? d.g.m : "deg" } };
+}
+/* lien direct : tout le stuff tient dans l'adresse, rien n'est envoyé au site */
+function lienCode(b) {
+  const nom = encodeURIComponent(b.n || "").replace(/[.!'()*~_-]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  return [1, b.cl, b.lv, CASES.map(c => (b.eq[c[0]] || 0).toString(36)).join("-"), PTS_C.map(c => (b.c[c] || 0).toString(36)).join("-"), (b.par ? 1 : 0) + (b.j === "moy" ? 2 : 0) + [1, 23, 19].reduce((s, c, i) => s + ((b.exo || []).includes(c) ? 4 << i : 0), 0), b.g.el.join("") || 0, b.g.m, nom].join(".");
+}
+function lienLu(s) {
+  try {
+    const [v, cl, lv, eq, c, f, e, m, n = ""] = s.split("."); if (v !== "1") return null; const ids = eq.split("-"), cs = c.split("-");
+    return propreStuff({ cl, lv, eq: Object.fromEntries(CASES.map((x, i) => [x[0], parseInt(ids[i], 36)])), c: Object.fromEntries(PTS_C.map((x, i) => [x, parseInt(cs[i], 36)])), par: f & 1, j: f & 2 ? "moy" : "max", exo: [1, 23, 19].filter((_, i) => f & 4 << i), g: { el: [...e].map(Number), m }, n: decodeURIComponent(n) });
+  } catch { return null; }
+}
+const lienStuff = b => siteUrl() + (b.pub ? "#stuff-vu-" + b.id : "#stuff-lien-" + lienCode(b));
+async function copierLien(url, b) { const t = b.textContent; try { await navigator.clipboard.writeText(url); b.textContent = "Lien copié"; } catch { prompt("Copie ce lien :", url); } setTimeout(() => { b.textContent = t; }, 2000); }
+/* publication : la ligne publique suit le stuff à chaque changement */
+const pubT = new Map(), PUB_COL = "id,pseudo,nom,cl,lv,el,style,pa,pm,data,t";
+async function publier(b, neuf) {
+  if (!remote || !user) return "Connecte-toi pour rendre un stuff public.";
+  if (!Object.keys(b.eq).length) return "Ajoute au moins un objet avant de le rendre public.";
+  const T = totaux(b), { n, ...data } = propreStuff(b), r = { nom: b.n || "", cl: b.cl, lv: b.lv, el: b.g.el, style: b.g.m, pa: Math.max(0, plafond(T, 1)), pm: Math.max(0, plafond(T, 23)), data };
+  let x; try { x = neuf ? await sb.from("stuffs_publics").upsert({ id: b.id, ...r }) : await sb.from("stuffs_publics").update(r).eq("id", b.id).select("id"); } catch { x = { error: { message: "" } }; }
+  if (!x.error && !neuf && !x.data.length) { b.pub = false; saveStuffs(); return "Ce stuff n'est plus public : il a été retiré du site."; }
+  const m = x.error?.message || ""; return !x.error ? "" : /bloque/.test(m) ? "Un administrateur a bloqué ton compte pour le chat et les stuffs publics." : /trop/.test(m) ? "Tu as déjà 40 stuffs publics." : /compte requis/.test(m) ? "Choisis d'abord ton pseudo." : "Le stuff public n'a pas pu être mis à jour. Vérifie ta connexion.";
+}
+function suivrePub(b) { if (!b?.pub || !remote || !user) return; clearTimeout(pubT.get(b.id)); pubT.set(b.id, setTimeout(async () => { pubT.delete(b.id); const c = prefs.stuffs.find(x => x.id === b.id); if (!c?.pub) return; const m = await publier(c); if (m) say(m); }, 1500)); }
+async function retirerPub(id) { clearTimeout(pubT.get(id)); pubT.delete(id); try { const { error } = await sb.from("stuffs_publics").delete().eq("id", id); return error ? "Le stuff public n'a pas pu être retiré. Vérifie ta connexion et recommence." : ""; } catch { return "Le stuff public n'a pas pu être retiré. Vérifie ta connexion et recommence."; } }
+function partageBox(B, redo) {
+  const b = B(), info = el("span", { className: "sub", role: "status", textContent: b.pub ? "Visible par tous dans les stuffs publics. Tes changements suivent tout seuls." : "Seules les personnes à qui tu envoies le lien le voient." }), url = () => lienStuff(B());
+  const lien = bouton("Copier le lien", () => copierLien(url(), lien));
+  const s = segs([[false, "Privé"], [true, "Public"]], !!b.pub, async k => {
+    const c = B(); if (k === !!c.pub) return; for (const x of s.children) x.disabled = true; info.textContent = "Un instant…";
+    const m = k ? await publier(c, true) : await retirerPub(c.id); if (!m) { c.pub = k; saveStuffs(); redo(); } else { for (const x of s.children) x.disabled = false; info.textContent = m; if (k && remote && !user) info.append(" ", el("a", { href: "#connexion", textContent: "Me connecter" })); }
+  }, "Visibilité du stuff");
+  return el("div", { className: "partage" }, remote ? s : "", lien, bouton("Comparer", () => comparer(B())), info);
+}
+/* onglets communs aux pages de stuff */
+const ongStuffs = act => { const l = [["", "Mes stuffs"], ["-publics", "Stuffs publics"], ["-comparer", "Comparer"]]; return el("div", { className: "seg", style: "margin:12px 0 14px" }, ...l.map(([k, t]) => { const a = el("a", { href: "#stuff" + k, textContent: t }); a.setAttribute("aria-current", k === act ? "page" : "false"); return a; })); };
+
+/* ---------- stuffs publics : recherche ---------- */
+const PUB_VIDE = { q: "", cl: "", min: "", max: "", el: "", m: "", pa: "", pm: "", tri: "t" }, pubF = { ...PUB_VIDE }, pubVus = new Map();
+const pubLigne = r => { const b = propreStuff({ ...r.data, cl: r.cl, lv: r.lv, n: r.nom }); if (b) { b.id = r.id; b.auteur = r.pseudo; b.le = r.t; b.pub = true; pubVus.set(r.id, b); } return b; };
+function pubRequete(de, n) {
+  let q = sb.from("stuffs_publics").select(PUB_COL), f = pubF;
+  if (f.cl) q = q.eq("cl", +f.cl); if (f.min) q = q.gte("lv", +f.min); if (f.max) q = q.lte("lv", +f.max); if (f.el) q = q.contains("el", [+f.el]); if (f.m) q = q.eq("style", f.m); if (f.pa) q = q.gte("pa", +f.pa); if (f.pm) q = q.gte("pm", +f.pm);
+  const t = f.q.trim().replace(/[^\p{L}\p{N} '_-]/gu, " ").trim();
+  if (t) { const m = cleanName(t), ids = m.length > 2 ? [...EQ.m.values()].filter(o => cleanName(o.name).includes(m)).slice(0, 60).map(o => o.id) : []; q = q.or(`nom.ilike."%${t}%",pseudo.ilike."%${t}%"` + (ids.length ? `,objets.ov.{${ids.join(",")}}` : "")); }
+  if (f.tri === "lv") q = q.order("lv", { ascending: false }); if (f.tri === "lvb") q = q.order("lv");
+  return q.order("t", { ascending: false }).order("id").range(de, de + n - 1);
+}
+function carteStuff(b, href, extra) {
+  const T = totaux(b), o = CASES.map(c => EQ.m.get(b.eq[c[0]])).filter(Boolean);
+  return el("a", { href, className: "panel" }, el("div", { className: "tete" }, clIcon(b.cl, 40), el("span", {}, el("b", { textContent: nomStuff(b) }), el("span", { className: "sub", textContent: `${SORTS.get(b.cl).n} · niv. ${b.lv} · ${plafond(T, 1)} PA · ${plafond(T, 23)} PM` }), extra || "")), el("div", { className: "mini" }, ...o.map(x => eqIcon(x, 30)), o.length ? "" : el("span", { className: "sub", textContent: "Aucun objet" })));
+}
+function publicsView() {
+  const tete = [el("h1", { textContent: "Stuff" }), ongStuffs("-publics")];
+  if (!remote) { app.replaceChildren(...tete, el("p", { className: "sub", textContent: ready ? "Les stuffs publics fonctionnent seulement sur la version en ligne." : "Connexion…" }), credit()); return; }
+  const grille = el("div", { className: "stuffs" }), info = el("p", { className: "sub", role: "status" }), plus = bouton("Voir plus", () => charge(true), "more"), PAGE = 24; let rows = [], tour = 0, tm = 0; plus.hidden = true;
+  const charge = async suite => {
+    const n = ++tour; if (!suite) { rows = []; info.textContent = "Recherche…"; } let r; try { r = await pubRequete(rows.length, PAGE + 1); } catch { r = { error: true }; }
+    if (n !== tour || !grille.isConnected) return; if (r.error) { info.textContent = "Les stuffs publics n'ont pas pu être chargés. Vérifie ta connexion."; return; }
+    rows.push(...r.data.slice(0, PAGE)); plus.hidden = r.data.length <= PAGE; const l = rows.map(pubLigne).filter(Boolean), filtre = Object.keys(PUB_VIDE).some(k => k !== "tri" && pubF[k]);
+    info.textContent = l.length ? "" : filtre ? "Aucun stuff public ne correspond. Retire un filtre." : "Aucun stuff public pour l'instant. Rends un des tiens public : ouvre-le, puis choisis « Public »."; info.hidden = !!l.length;
+    grille.replaceChildren(...l.map(b => carteStuff(b, "#stuff-vu-" + b.id, el("span", { className: "sub", textContent: `par ${b.auteur} · ${coutTxt(b)}` }))));
+  };
+  const lance = () => { clearTimeout(tm); tm = setTimeout(charge, 300); };
+  const champ = (k, props) => { const i = el("input", { ...props, value: pubF[k] }); i.oninput = () => { pubF[k] = i.value; lance(); }; return i; }, choix = (k, l) => { const s = el("select", {}, ...l.map(([v, t]) => el("option", { value: v, textContent: t }))); s.value = pubF[k]; s.onchange = () => { pubF[k] = s.value; lance(); }; return s; };
+  const q = champ("q", { type: "search", className: "search", id: "pubq", placeholder: "Nom du stuff, pseudo ou objet porté" }); q.setAttribute("aria-label", "Chercher un stuff public"); q.style.marginBottom = "12px";
+  const niv = (k, p) => champ(k, { type: "number", min: 1, max: 200, placeholder: p }), nb = k => champ(k, { type: "number", min: 0, max: 12, placeholder: "Libre" });
+  const f = el("div", { className: "ctl pubf" }, el("label", {}, "Classe", choix("cl", [["", "Toutes"], ...[...SORTS.values()].sort((a, b) => a.n.localeCompare(b.n, "fr")).map(c => [c.id, c.n])])), el("label", {}, "Niveau minimum", niv("min", "1")), el("label", {}, "Niveau maximum", niv("max", "200")), el("label", {}, "Élément", choix("el", [["", "Tous"], [1, "Terre"], [2, "Feu"], [3, "Eau"], [4, "Air"]])),
+    el("label", {}, "Style", choix("m", [["", "Tous"], ...Object.entries(BUTS).map(([k, v]) => [k, v[0]])])), el("label", {}, "PA minimum", nb("pa")), el("label", {}, "PM minimum", nb("pm")), el("label", {}, "Trier par", choix("tri", [["t", "Plus récents"], ["lv", "Niveau, du plus haut"], ["lvb", "Niveau, du plus bas"]])));
+  app.replaceChildren(...tete, q, repliable(f, () => Object.keys(PUB_VIDE).filter(k => !["q", "tri"].includes(k) && pubF[k]).length), info, grille, plus, credit());
+  refresh = () => {}; charge();
+}
+/* sur téléphone, un bloc de filtres se cache derrière un bouton */
+function repliable(bloc, compte) {
+  const b = el("button", { type: "button", className: "fbtn" }), z = el("div", { className: "repli" }, b, bloc), t = () => { const n = compte(); b.textContent = (z.classList.contains("ouvert") ? "Masquer les filtres" : "Filtres et tri") + (n ? ` (${n})` : ""); };
+  b.setAttribute("aria-expanded", false); b.onclick = () => { b.setAttribute("aria-expanded", z.classList.toggle("ouvert")); t(); }; bloc.addEventListener("input", () => setTimeout(t)); t(); return z;
+}
+async function vuView(id) {
+  const montre = b => stuffEdit("", { b: JSON.parse(JSON.stringify(b)) });
+  if (pubVus.has(id)) { montre(pubVus.get(id)); return; }
+  const non = t => app.replaceChildren(el("h1", { textContent: "Stuff" }), ongStuffs(""), el("p", { textContent: t }), liens(["Voir les stuffs publics", "#stuff-publics", 1]), credit());
+  if (!remote) { if (ready) non("Ce lien marche seulement sur la version en ligne."); else app.replaceChildren(el("h1", { textContent: "Stuff" }), el("p", { className: "sub", textContent: "Chargement du stuff…" })); return; }
+  app.replaceChildren(el("h1", { textContent: "Stuff" }), el("p", { className: "sub", role: "status", textContent: "Chargement du stuff…" })); const h = location.hash;
+  let r; try { r = await sb.from("stuffs_publics").select(PUB_COL).eq("id", id).maybeSingle(); } catch { r = { error: true }; }
+  if (location.hash !== h) return; const b = r.data && pubLigne(r.data);
+  if (b) montre(b); else non(r.error ? "Ce stuff n'a pas pu être chargé. Vérifie ta connexion." : "Ce stuff n'existe plus ou n'est plus public.");
+}
+function lienView(code) {
+  const b = lienLu(code); if (b) { stuffEdit("", { b, lien: true }); return; }
+  app.replaceChildren(el("h1", { textContent: "Stuff" }), el("p", { textContent: "Ce lien est incomplet ou abîmé. Demande à la personne de le recopier en entier." }), liens(["Mes stuffs", "#stuff", 1]), credit());
+}
+function garderCopie(b) {
+  if (prefs.stuffs.length >= STU_MAX) return `Tu as déjà ${STU_MAX} stuffs : supprime-en un d'abord.`;
+  const { auteur, le, pub, id, off, tri, ...x } = JSON.parse(JSON.stringify(b)), n = neufStuff(x); bsOnglet = "equip"; location.hash = "#stuff-" + n.id; return "";
+}
+
+/* ---------- comparer deux stuffs ---------- */
+const cmpS = { a: "", b: "" }, cmpExt = new Map();   // cmpExt : stuffs vus ailleurs, le temps de la visite
+function comparer(b) {
+  const mien = prefs.stuffs.some(x => x.id === b.id) && !b.auteur, k = mien ? b.id : "ext-" + (b.id || lienCode(b)); if (!mien) cmpExt.set(k, b);
+  cmpS.a = k; if (cmpS.b === k) cmpS.b = ""; location.hash = "#stuff-comparer";
+}
+function comparerView() {
+  const zone = el("div"), mes = [...prefs.stuffs].sort((a, b) => b.t - a.t), tous = new Map([...mes.map(b => [b.id, b]), ...cmpExt]), cles = [...tous.keys()];
+  if (!tous.has(cmpS.a)) cmpS.a = cles[0] || ""; if (!tous.has(cmpS.b) || cmpS.b === cmpS.a) cmpS.b = cles.find(k => k !== cmpS.a) || "";
+  const sel = k => { const nom = ([i, b]) => el("option", { value: i, textContent: nomStuff(b) + (b.auteur ? ` (par ${b.auteur})` : "") }), s = el("select", { className: "grand" }, mes.length ? el("optgroup", { label: "Mes stuffs" }, ...mes.map(b => nom([b.id, b]))) : "", cmpExt.size ? el("optgroup", { label: "Vus sur le site" }, ...[...cmpExt].map(nom)) : ""); s.value = cmpS[k]; s.onchange = () => { const o = k === "a" ? "b" : "a"; if (cmpS[o] === s.value) cmpS[o] = cmpS[k]; cmpS[k] = s.value; comparerView(); }; return s; };
+  app.replaceChildren(el("h1", { textContent: "Stuff" }), ongStuffs("-comparer"), zone, credit()); refresh = () => {};
+  if (tous.size < 2) { zone.replaceChildren(el("section", { className: "panel" }, el("h2", { textContent: "Il faut deux stuffs" }), el("p", { className: "sub", textContent: "Crée-en deux, ou ouvre un stuff public et touche « Comparer » : il s'ajoutera ici." }), liens(["Mes stuffs", "#stuff", 1], ["Stuffs publics", "#stuff-publics"]))); return; }
+  const A = tous.get(cmpS.a), Z = tous.get(cmpS.b), TA = totaux(A), TZ = totaux(Z), ci = cibleAct(), ca = coutStuff(A), cz = coutStuff(Z);
+  const ligne = (nom, a, b, u = "", sens = 1, manque) => { const d = b - a; return el("tr", {}, el("th", { scope: "row" }, ...[nom].flat()), el("td", { textContent: a === null ? "—" : num(a) + u }), el("td", { textContent: b === null ? "—" : num(b) + u }), el("td", { className: "ec " + (a === null || b === null || !d || manque ? "" : d * sens > 0 ? "haut" : "bas"), textContent: a === null || b === null ? "" : !d ? "=" : `${d > 0 ? "+" : "−"}${num(Math.abs(d))}${u}` })); };
+  const table = (titre, l, note) => l.length ? el("section", { className: "panel" }, el("h2", { textContent: titre }), note || "", el("table", { className: "cmp" }, el("thead", {}, el("tr", {}, el("th"), el("th", { textContent: "1" }), el("th", { textContent: "2" }), el("th", { textContent: "Écart" }))), el("tbody", {}, ...l))) : "";
+  const car = c => ligne([statIcon("1 " + CAR[c]), CAR[c]], c ? plafond(TA, c) : TA[0], c ? plafond(TZ, c) : TZ[0], CAR_PCT.has(c) ? " %" : ""), stats = [0, ...CAR_ORDRE].filter(c => c === 0 || TA[c] || TZ[c]);
+  const sorts = (b, T) => { const l = SORTS.get(b.cl).s.flat().map(s => [s, gradeSort(s, b.lv)]).filter(x => x[1]?.[8].length).map(([s, g]) => ({ n: s[1], ico: () => planche(`img/c${b.cl}.webp`, s[2], 11, 44, 28), v: Math.round(calcSort(g, T, ci).moy) })).filter(x => x.v), o = EQ.m.get(b.eq.arm); if (o?.w[5].length) l.push({ n: "Arme", ico: () => eqIcon(o, 28), v: Math.round(calcArme(o, T, ci).moy) }); return l.sort((x, y) => y.v - x.v); };
+  const sa = sorts(A, TA), sz = sorts(Z, TZ), meme = A.cl === Z.cl, noteC = el("p", { className: "sub", textContent: "Dégâts moyens d'un lancer, critiques compris." });
+  const deg = meme ? [...new Set([...sa, ...sz].map(x => x.n))].map(n => { const a = sa.find(x => x.n === n), b = sz.find(x => x.n === n); return ligne([(a || b).ico(), n], a ? a.v : null, b ? b.v : null); })
+    : sa.slice(0, 8).map((a, i) => { const b = sz[i]; return el("tr", {}, el("th", { scope: "row", textContent: `${i + 1}${i ? "e" : "er"} sort` }), el("td", {}, a.n, el("br"), el("b", { textContent: num(a.v) })), el("td", {}, ...(b ? [b.n, el("br"), el("b", { textContent: num(b.v) })] : ["—"])), el("td", { className: "ec " + (b ? b.v > a.v ? "haut" : b.v < a.v ? "bas" : "" : ""), textContent: b ? signed(b.v - a.v).replace(" kamas", "") || "=" : "" })); });
+  const portes = new Set(Object.values(A.eq).filter(i => Object.values(Z.eq).includes(i))), objs = b => el("div", { className: "cmpo" }, ...CASES.filter(c => EQ.m.has(b.eq[c[0]])).map(([k]) => { const o = EQ.m.get(b.eq[k]); return avecFiche(el("div", { className: portes.has(o.id) ? "commun" : "" }, eqIcon(o, 30), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: prixSur(o.id) ? kamas(prixSur(o.id)) : "prix inconnu" }))), o); }));
+  const tete = (k, n) => { const b = tous.get(cmpS[k]); return el("div", { className: "panel" }, el("label", { className: "champ" }, "Stuff " + n, sel(k)), el("div", { className: "tete", style: "justify-content:flex-start;margin-top:12px" }, clIcon(b.cl, 40), el("span", {}, el("b", { textContent: `${SORTS.get(b.cl).n} niveau ${b.lv}` }), el("span", { className: "sub", style: "display:block", textContent: coutTxt(b) }))), objs(b)); };
+  zone.replaceChildren(el("div", { className: "cmp2" }, tete("a", 1), tete("b", 2)), portes.size ? el("p", { className: "sub", style: "margin:8px 0 0", textContent: `${plur(portes.size, "objet en commun", "objets en commun")}, en grisé.` }) : "",
+    el("div", { className: "cmp2", style: "margin-top:16px;align-items:start" }, table("Caractéristiques", [...stats.map(car), ca.s && cz.s ? ligne("Prix connu, en kamas", ca.s, cz.s, "", -1, ca.x || cz.x) : ""].filter(Boolean)),
+      el("div", {}, table(meme ? "Dégâts des sorts" : "Meilleurs sorts de chaque classe", deg, el("div", {}, noteC, cibleBox(comparerView))))));
+}
 /* ---------- recherche ---------- */
 const filters = { q: "", type: "", job: "", min: "", max: "", sort: "nom", full: false, can: false };
 function searchView() {
@@ -2642,20 +2933,22 @@ function searchView() {
     grid.replaceChildren(...res.slice(0, limit).map(([it, c]) => tile(it, c)));
     more.hidden = res.length <= limit;
   }
-  app.replaceChildren(el("div", { className: "head" }, el("h1", { textContent: "Crafts" })), search, el("div", { className: "split" }, side, el("div", {}, count, grid, more)), credit());
+  app.replaceChildren(el("div", { className: "head" }, el("h1", { textContent: "Crafts" })), search, el("div", { className: "split" }, repliable(side, () => ["type", "job", "min", "max", "full", "can"].filter(k => filters[k]).length), el("div", {}, count, grid, more)), credit());
   refresh = fill; fill();
-  if (!filters.q) search.focus({ preventScroll: true });
+  if (!filters.q && matchMedia("(pointer:fine)").matches) search.focus({ preventScroll: true });
 }
 
 /* ---------- favoris ---------- */
 function favView() {
-  const grid = el("div", { className: "grid" }), note = el("p", { className: "sub" });
+  const grid = el("div", { className: "grid" }), note = el("p", { className: "sub" }), aller = liens(["Chercher un craft", "#recherche", 1]);
   function fill() {
     const res = prefs.fav.filter(id => DATA.recettes[id]).map(id => [items.get(id), calc(id)]).sort((a, b) => (b[1].rang ?? -Infinity) - (a[1].rang ?? -Infinity) || 0);
-    note.textContent = res.length ? "Tes favoris, du plus rentable au moins rentable." : "Aucun favori pour l'instant. Clique sur l'étoile d'un objet, dans la recherche ou sur sa fiche, pour le suivre ici.";
-    grid.replaceChildren(...res.map(([it, c]) => tile(it, c)));
+    const idees = res.length || !loaded ? [] : meilleurs(6);
+    note.textContent = res.length ? "Tes favoris, du plus rentable au moins rentable." : "Touche l'étoile d'un objet pour le suivre ici : tu es prévenu dès qu'il devient rentable." + (idees.length ? " Pour commencer, voici les crafts les plus rentables du moment :" : "");
+    grid.replaceChildren(...(res.length ? res : idees).map(([it, c]) => tile(it, c)));
+    aller.hidden = res.length > 0;
   }
-  app.replaceChildren(el("h1", { textContent: "Favoris" }), note, notifyBox() || el("div", { style: "height:12px" }), grid, credit());
+  app.replaceChildren(el("h1", { textContent: "Favoris" }), note, notifyBox() || el("div", { style: "height:12px" }), grid, aller, credit());
   refresh = fill; fill();
 }
 
@@ -2667,8 +2960,7 @@ function itemView(id) {
   const ings = rec.map(([ing, q]) => {
     const x = items.get(ing), total = el("div", { className: "sub tot" }), hint = el("div", { className: "cheap" });
     const name = el("a", { className: "name", href: "#objet-" + ing, textContent: x.name });
-    return { ing, q, total, hint, node: el("div", { className: "panel ing" }, icon(ing, 56), name,
-      el("span", { className: "sub", textContent: "Quantité : " + q }), hint, total, priceField(ing, "Prix d'achat à l'unité")) };
+    return { ing, q, total, hint, node: el("div", { className: "panel ing" }, icon(ing, 44), el("div", {}, name, el("span", { className: "qte", textContent: "Quantité : " + num(q) }), priceField(ing, "Prix d'achat à l'unité", true), hint), el("div", { className: "fin" }, total)) };
   });
   const listBtn = el("button", { type: "button" }), qty = el("input", { type: "number", min: 1, className: "qty" });
   qty.setAttribute("aria-label", "Nombre à crafter");
@@ -2681,15 +2973,15 @@ function itemView(id) {
     el("div", { className: "fiche" },
       el("div", { className: "left" },
         el("div", { className: "panel" }, icon(id, 150), starBtn(id)),
-        el("div", { className: "panel" }, priceField(id, "Prix de vente de l'objet")),
+        el("div", { className: "panel" }, priceField(id, "Prix de vente de l'objet"), histoBtn(id)),
         el("div", { className: "panel" }, listBtn, el("label", { className: "sub" }, "Nombre à crafter", qty))),
       el("div", { className: "right" }, info, el("div", { className: "bar", style: "margin:0" }, cascadeBox(), treeBtn, admin && el("span", { className: "sub", textContent: "Astuce : 12k, 1,5m ou 5000/10 (lot de 10)." })), diff,
-        el("section", {}, el("h2", { textContent: "Ingrédients" }), el("div", { className: "ings" }, ...ings.map(i => i.node))), usedPanel(id))),
+        el("section", {}, el("h2", { textContent: `Ingrédients (${rec.length})` }), el("p", { className: "sub", style: "margin:4px 0 0", textContent: "Prix moyens de l'hôtel de vente, à l'unité. Ils peuvent varier en jeu." }), el("div", { className: "ings" }, ...ings.map(i => i.node))), usedPanel(id))),
     credit());
   refresh = () => {
     for (const i of ings) {
       const r = cost(i.ing);
-      i.total.textContent = r.c === null ? "Total : prix manquant" : "Total : " + kamas(r.c * i.q);
+      i.total.textContent = r.c === null ? "Prix manquant" : kamas(r.c * i.q);
       i.hint.textContent = hintFor(i.ing); i.hint.hidden = !i.hint.textContent;
     }
     updFields([id, ...rec.map(r => r[0])]);
@@ -2722,7 +3014,7 @@ function listNeeds() {
   return acc;
 }
 function listView() {
-  if (remote && !user) return needLogin("Liste de courses", "Ta liste de courses est liée à ton compte pour ne jamais être perdue. Connecte-toi ou crée un compte gratuit.");
+  if (remote && !user) { const ex = () => { needLogin("Liste de courses", "Ta liste de courses est liée à ton compte pour ne jamais être perdue. Connecte-toi ou crée un compte gratuit."); app.lastElementChild.before(exempleListe()); }; refresh = ex; ex(); return; }
   const box = el("div");
   const copy = el("button", { type: "button", textContent: "Copier la liste" });
   copy.onclick = async () => {
@@ -2735,7 +3027,7 @@ function listView() {
   const fill = () => {
     const ids = Object.keys(prefs.liste).map(Number).filter(id => DATA.recettes[id]);
     const offr = offrDays(), offrCost = offr.reduce((s, [, e]) => s + (cost(e[1]).c || 0) * e[2], 0);
-    if (!ids.length && !offr.length) { box.replaceChildren(el("p", { className: "sub", textContent: "Ta liste est vide. Ajoute un craft depuis sa fiche, un plan de métier, ou les offrandes du mois depuis l'Almanax." })); return; }
+    if (!ids.length && !offr.length) { box.replaceChildren(el("p", { textContent: "Ta liste est vide. Ajoute un craft depuis sa fiche, un plan de métier, ou les offrandes du mois depuis l'Almanax." }), liens(["Choisir un craft", "#recherche", 1], ["Plan de métier", "#metiers"], ["Offrandes de l'Almanax", "#almanax"]), exempleListe()); return; }
     const needs = listNeeds();
     let buyTotal = 0, unknown = 0, sales = 0, taxes = 0;
     const own = ids.map(id => {
