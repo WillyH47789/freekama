@@ -34,7 +34,7 @@ button.main:hover:not(:disabled){background:var(--gold-2);border-color:var(--gol
 .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* structure */
-.shell{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100dvh}
 .nav{position:sticky;top:0;align-self:start;height:100dvh;display:flex;flex-direction:column;gap:4px;padding:20px 14px 18px max(18px,env(safe-area-inset-left,0px));overflow-y:auto}
 .nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:600}
 .nav a:hover{color:var(--ink);background:var(--surface)}
@@ -346,11 +346,20 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 .farme .e0{color:var(--e0)}.farme .e1{color:var(--e1)}.farme .e2{color:var(--e2)}.farme .e3{color:var(--e3)}.farme .e4{color:var(--e4)}
 @media (pointer:coarse){[data-eq]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
 .imps,.impres{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.imps{margin-bottom:10px}.impres:not(:empty){margin-top:8px}.imp{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--gold);border-radius:10px;background:var(--surface2)}.imp.ko{border-color:var(--minus)}.imp.ko .sub{color:var(--minus)}.imp .sub,.impres .sub{display:block}.impres button{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 8px;font-size:14px;min-width:0}#impq{width:100%;max-width:420px}.bloc .old:empty{display:none}
+/* grands écrans : toute la largeur sert, avec un texte un peu plus gros */
+.mage{display:grid;gap:16px}#bsmsg+.mage>.panel+.panel{margin:0}.mage>.panel{min-width:0}.mage .facts b{white-space:nowrap;font-size:clamp(19px,1.7vw,30px)}
+@media (min-width:1300px){.colle .demande{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px}.colle .demande>.conts{grid-column:1/-1}.mage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}.mage>.panel:nth-child(3){grid-column:2;grid-row:1/3}.mage>.panel:nth-child(4){grid-column:1/-1}}
+@media (min-width:1500px){
+body{font-size:16px}.shell{grid-template-columns:256px minmax(0,1fr)}
+.cases{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.bsgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.bsgrid>div:nth-child(2)>.panel:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;align-items:start}.bsgrid>div:nth-child(2)>.panel:first-child>:not(div:has(>h3)){grid-column:1/-1;justify-self:start}.bsgrid>div:nth-child(2)>.panel:first-child>.facts{justify-self:stretch}
+.bsd{width:min(1400px,calc(100vw - 48px));height:min(1000px,calc(100dvh - 32px))}.bsd .liste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;gap:8px}.bsd .liste>p,.bsd .liste>button:not(.choix){grid-column:1/-1}
+.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.plist{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}.jobs{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.stuffs{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.9</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.10</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
