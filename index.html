@@ -342,11 +342,15 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 @media (max-width:560px){.clg{grid-template-columns:repeat(2,minmax(0,1fr));max-height:60vh;overflow-y:auto}.regles,.gardes{grid-template-columns:minmax(0,1fr)}.objs{grid-template-columns:minmax(0,1fr)}.verdict li{grid-template-columns:minmax(0,1fr) auto}.verdict li>.sub{grid-column:1/-1;text-align:left}}
 .mage .facts{grid-template-columns:repeat(5,minmax(0,1fr))}.mage .facts>div{padding-left:12px}
 @media (max-width:560px){.mage .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.eqfi{position:fixed;inset:auto;margin:0;z-index:99;width:300px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:hidden;padding:12px 14px;background:var(--surface);color:var(--ink);border:1px solid var(--gold);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5);pointer-events:none;font-size:14px}.eqfi[hidden]{display:none}.ftete{display:flex;gap:10px;align-items:center;margin-bottom:8px}.ftete .sub{display:block}.eqfi p{margin:6px 0 0}.eqfi .stats{margin:0}.eqfi .stats li{padding:1px 0;font-size:13px;line-height:1.35}.eqfi .stats .sic{width:20px;height:20px}.farme{margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.farme .e0{color:var(--e0)}.farme .e1{color:var(--e1)}.farme .e2{color:var(--e2)}.farme .e3{color:var(--e3)}.farme .e4{color:var(--e4)}
+@media (pointer:coarse){[data-eq]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+.imps,.impres{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.imps{margin-bottom:10px}.impres:not(:empty){margin-top:8px}.imp{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--gold);border-radius:10px;background:var(--surface2)}.imp.ko{border-color:var(--minus)}.imp.ko .sub{color:var(--minus)}.imp .sub,.impres .sub{display:block}.impres button{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 8px;font-size:14px;min-width:0}#impq{width:100%;max-width:420px}.bloc .old:empty{display:none}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.8</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.9</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -1942,7 +1946,36 @@ function planche(url, i, col, nb, size) {
   n.style.cssText = `--s:${size}px;background-image:url(${url});background-size:${col * 100}% ${l * 100}%;background-position:${(i % col) / (col - 1) * 100}% ${l > 1 ? Math.floor(i / col) / (l - 1) * 100 : 0}%`;
   return n;
 }
-const eqIcon = (o, size) => (items.get(o.id)?.pos ?? -1) >= 0 || o.pos < 0 ? icon(o.id, size) : planche("img/equip.webp", o.pos, 25, 600, size);
+const avecFiche = (n, o) => { if (o) n.dataset.eq = o.id; return n; };   // la fiche de l'objet s'ouvre au survol
+const eqIcon = (o, size) => avecFiche((items.get(o.id)?.pos ?? -1) >= 0 || o.pos < 0 ? icon(o.id, size) : planche("img/equip.webp", o.pos, 25, 600, size), o);
+/* --- fiche d'un objet : survol à la souris, clavier, ou appui long au doigt --- */
+let ficheEl = null, ficheDe = null, ficheT = 0, ficheClic = false;
+function fiche(o) {
+  const st = [...o.st].sort((x, y) => CAR_ORDRE.indexOf(x[0]) - CAR_ORDRE.indexOf(y[0])), pr = items.has(o.id) ? price(o.id) : 0, s = o.set && EQ.sets.get(o.set), lib = CASES.find(c => c[2] === o.g)[1];
+  const jet = ([c, lo, hi = lo]) => el("li", { className: hi < 0 || (hi === 0 && lo < 0) ? "neg" : "" }, statIcon("1 " + ([120, 123, 125].includes(c) ? "Dommages" : CAR[c])), el("span", { textContent: CAR[c] }), el("b", { textContent: (lo === hi ? num(lo) : `${num(lo)} à ${num(hi)}`).replace(/-/g, "−") + (CAR_PCT.has(c) ? " %" : "") }));
+  const w = o.w, arme = w ? el("div", { className: "farme" }, el("div", { className: "sub", textContent: [`${w[0]} PA`, w[1] ? `${w[1]} % critique (+${w[2]})` : "", w[3] ? `${w[3]} par tour` : "", w[4] ? "deux mains" : ""].filter(Boolean).join(" · ") }), ...w[5].map(([e, a, z, soin]) => el("div", { className: "e" + e, textContent: `${num(a)}${z !== a ? " à " + num(z) : ""} ${soin === 2 ? "soins " : soin ? "vol " : "dégâts "}${ELS[e]}` }))) : "";
+  return [el("div", { className: "ftete" }, eqIcon(o, 40), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: `${lib} · niv. ${o.level}` }))), arme, st.length ? el("ul", { className: "stats" }, ...st.map(jet)) : el("p", { className: "sub", textContent: "Aucune caractéristique." }),
+    s ? el("p", { textContent: `${s.name} (${s.it.length} objets)` }) : "", o.cr && condTxt(o) ? el("p", { className: "old", textContent: "Condition : " + condTxt(o) }) : "", el("p", { className: "sub", textContent: pr ? "Prix : " + kamas(pr) : "Prix inconnu" })];
+}
+function cacherFiche() { clearTimeout(ficheT); ficheDe = null; if (ficheEl) { if (ficheEl.matches(":popover-open")) ficheEl.hidePopover(); ficheEl.hidden = true; } }
+function montrerFiche(n) {
+  const o = EQ?.m.get(+n.dataset.eq); if (!o || !n.isConnected) return; ficheDe = n;
+  if (!ficheEl) { ficheEl = el("div", { className: "eqfi", id: "eqfi" }); ficheEl.setAttribute("role", "tooltip"); ficheEl.setAttribute("popover", "manual"); document.body.append(ficheEl); }
+  ficheEl.replaceChildren(...fiche(o)); ficheEl.hidden = false; if (ficheEl.showPopover && !ficheEl.matches(":popover-open")) ficheEl.showPopover();   // au-dessus de tout, même des fenêtres
+  const r = n.getBoundingClientRect(), W = document.documentElement.clientWidth, H = innerHeight, w = ficheEl.offsetWidth, h = ficheEl.offsetHeight, m = 8;
+  let x = r.right + m, y = r.top; if (x + w > W - m) x = r.left - w - m;   // à droite, sinon à gauche, sinon dessous ou dessus
+  if (x < m) { x = Math.max(m, Math.min(r.left, W - w - m)); y = r.bottom + m + h <= H ? r.bottom + m : r.top - h - m; }
+  ficheEl.style.left = x + "px"; ficheEl.style.top = Math.max(m, Math.min(y, H - h - m)) + "px";
+}
+const ficheCible = e => { const n = e.target.closest?.("[data-eq]"); return n?.parentElement?.closest("[data-eq]") || n; };
+document.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const n = ficheCible(e); if (n === ficheDe) return; cacherFiche(); if (n) { ficheDe = n; ficheT = setTimeout(() => montrerFiche(n), 120); } });
+document.addEventListener("focusin", e => { const n = ficheCible(e); if (n && e.target.matches(":focus-visible")) montrerFiche(n); else if (!n) cacherFiche(); });
+document.addEventListener("pointerdown", e => { cacherFiche(); ficheClic = false; if (e.pointerType !== "touch") return; const n = ficheCible(e); if (n) ficheT = setTimeout(() => { ficheClic = true; montrerFiche(n); }, 420); });
+for (const t of ["pointerup", "pointercancel"]) document.addEventListener(t, e => { if (e.pointerType === "touch" && !ficheClic) cacherFiche(); });
+document.addEventListener("contextmenu", e => { if (ficheClic) e.preventDefault(); });
+document.addEventListener("click", e => { if (ficheClic) { ficheClic = false; e.preventDefault(); e.stopPropagation(); } else cacherFiche(); }, true);   // l'appui long ne choisit pas l'objet
+document.addEventListener("keydown", e => { if (e.key === "Escape") cacherFiche(); });
+addEventListener("scroll", () => cacherFiche(), true); addEventListener("hashchange", () => cacherFiche());
 const CL_ORDRE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21];
 const clIcon = (id, size) => planche("img/classes.webp", CL_ORDRE.indexOf(id), 20, 20, size);
 const nomStuff = b => b.n || `${SORTS.get(b.cl).n} niveau ${b.lv}`;
@@ -1966,6 +1999,37 @@ function garderFocus(box, f) { const q = "button,input,select,summary", i = [...
 /* --- la demande faite au magicien : même formulaire à la création et dans l'onglet Magicien --- */
 const OBJ_BASE = [1, 23, 19, 18, 11];
 const choixEls = (g, chg) => el("div", { className: "elts" }, ...[1, 2, 3, 4].map(e => { const on = g.el.includes(e), x = bouton(ELS[e], () => chg(b => { b.g.el = on ? b.g.el.filter(y => y !== e) : [...b.g.el, e]; }), "e" + e + (on ? " on" : "")); x.setAttribute("aria-pressed", on); return avecLogo(x, EL_CAR[e]); }));
+/* met un objet dans une case et l'y garde ; renvoie un message si ce n'est pas possible */
+function imposerObjet(b, o) {
+  const loc = new Set(b.loc || []), eq = { ...b.eq }, cs = CASES.filter(c => c[2] === o.g).map(c => c[0]), nom = k => EQ.m.get(eq[k])?.name;
+  if (o.level > b.lv) return `${o.name} demande le niveau ${o.level}.`;
+  let k = cs.find(k => eq[k] === o.id);
+  if (!k) {
+    if (o.t === 217) { const p = CASES.map(c => c[0]).find(k => EQ.m.get(eq[k])?.t === 217); if (p && loc.has(p)) return `Une seule prysmaradite à la fois : retire d'abord ${nom(p)}.`; if (p) k = p; }
+    k ||= cs.find(k => !eq[k]) || cs.find(k => !loc.has(k)); if (!k) return cs.length > 1 ? `Les ${cs.length} places sont déjà imposées : retires-en une d'abord.` : `Retire d'abord ${nom(cs[0])}.`;
+  }
+  const autre = k === "arm" && o.w[4] ? "bou" : k === "bou" && EQ.m.get(eq.arm)?.w[4] ? "arm" : "";
+  if (autre && eq[autre]) { if (loc.has(autre)) return `Impossible avec ${nom(autre)} : l'arme se tient à deux mains.`; delete eq[autre]; }
+  eq[k] = o.id; loc.add(k); b.eq = eq; b.loc = [...loc]; b.ban = (b.ban || []).filter(i => i !== o.id); return "";
+}
+const tropHaut = b => (b.loc || []).map(k => EQ.m.get(b.eq[k])).filter(o => o && o.level > b.lv);
+function imposes(b, chg) {
+  const q = el("input", { type: "search", placeholder: "Nom d'un objet ou d'une panoplie", autocomplete: "off", id: "impq" }), res = el("div", { className: "impres" }), info = el("p", { className: "old", role: "status" }); q.setAttribute("aria-label", "Chercher un objet à imposer");
+  const prend = o => { let m = ""; const essai = { ...b }; m = imposerObjet(essai, o); if (m) { info.textContent = m; return; } chg(b => { imposerObjet(b, o); }); $("#impq")?.focus({ preventScroll: true }); };
+  const cherche = () => {
+    const m = cleanName(q.value); info.textContent = ""; if (m.length < 2) { res.replaceChildren(); return; }
+    const pose = new Set((b.loc || []).map(k => b.eq[k])), rang = o => { const n = cleanName(o.name); return n.startsWith(m) ? 0 : n.includes(m) ? 1 : 2; }, l = [...EQ.m.values()].filter(o => !pose.has(o.id) && (cleanName(o.name).includes(m) || (o.set && cleanName(EQ.sets.get(o.set).name).includes(m))));
+    const ok = l.filter(o => o.level <= b.lv).sort((x, y) => rang(x) - rang(y) || y.level - x.level), haut = l.length - ok.length;
+    res.replaceChildren(...ok.slice(0, 12).map(o => { const x = bouton("", () => prend(o)); x.append(eqIcon(o, 34), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: `${CASES.find(c => c[2] === o.g)[1]} · niv. ${o.level}${o.set ? " · " + EQ.sets.get(o.set).name : ""}` }))); return avecFiche(x, o); }),
+      ok.length > 12 ? el("p", { className: "sub", textContent: `Et ${ok.length - 12} autres : précise le nom.` }) : "", ok.length ? "" : el("p", { className: "sub", textContent: haut ? `Trouvé, mais au-dessus du niveau ${b.lv}.` : "Aucun objet de ce nom." }));
+  };
+  q.oninput = cherche; q.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); res.querySelector("button")?.click(); } };
+  const l = CASES.filter(c => (b.loc || []).includes(c[0]) && EQ.m.has(b.eq[c[0]])).map(([k]) => {
+    const o = EQ.m.get(b.eq[k]), x = bouton("×", () => chg(b => { b.loc = b.loc.filter(y => y !== k); if (!b.id) b.eq = pose(b.eq, k, 0); }), "croix"); x.setAttribute("aria-label", "Ne plus imposer " + o.name);
+    return el("div", { className: "imp" + (o.level > b.lv ? " ko" : "") }, eqIcon(o, 34), avecFiche(el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: o.level > b.lv ? `niveau ${o.level} requis` : `niv. ${o.level}` })), o), x);
+  });
+  return el("div", { className: "bloc" }, el("h3", { textContent: "Objets imposés" + (l.length ? ` (${l.length})` : "") }), l.length ? el("div", { className: "imps" }, ...l) : "", q, info, res, el("p", { className: "sub", textContent: "Le magicien les garde et construit le reste autour." }));
+}
 function demande(b, chg, ouvert) {   // chg(f, sansRedessiner)
   const V = b.g.v || {}, pose = (c, n) => b => { b.g.v = { ...b.g.v }; if (n > 0) b.g.v[c] = n; else delete b.g.v[c]; };
   const champ = c => { const i = el("input", { type: "number", min: 0, value: V[c] || "", placeholder: "Libre", inputMode: "numeric" }); i.setAttribute("aria-label", "Minimum voulu : " + CAR[c]); i.onchange = () => { const n = Math.max(0, Math.floor(+i.value) || 0); i.value = n || ""; chg(pose(c, n), true); };
@@ -1981,7 +2045,7 @@ function demande(b, chg, ouvert) {   // chg(f, sansRedessiner)
   return el("div", { className: "demande" },
     el("div", { className: "bloc" }, el("h3", { textContent: "Éléments" }), choixEls(b.g, chg), el("p", { className: "sub", textContent: b.g.el.length ? "" : "Aucun choisi : le magicien prend celui qui frappe le plus fort avec ta classe." })),
     el("div", { className: "bloc" }, el("h3", { textContent: "Style" }), segs(Object.entries(BUTS).map(([k, v]) => [k, v[0]]), b.g.m, k => chg(b => { b.g.m = k; }), "Style du stuff")),
-    el("div", { className: "bloc" }, el("h3", { textContent: "Je veux au moins" }), el("div", { className: "objs" }, ...[...OBJ_BASE, ...CAR_ORDRE.filter(c => !OBJ_BASE.includes(c) && V[c])].map(champ), plus), el("p", { className: "sub", textContent: "Rien n'est obligatoire. Ce que tu laisses libre passe après le reste. PA et PM : total du personnage." })), dt);
+    el("div", { className: "bloc" }, el("h3", { textContent: "Je veux au moins" }), el("div", { className: "objs" }, ...[...OBJ_BASE, ...CAR_ORDRE.filter(c => !OBJ_BASE.includes(c) && V[c])].map(champ), plus), el("p", { className: "sub", textContent: "Rien n'est obligatoire. Ce que tu laisses libre passe après le reste. PA et PM : total du personnage." })), imposes(b, chg), dt);
 }
 const nivInput = (val, choisir) => { const i = el("input", { type: "number", min: 1, max: 200, value: val }); i.onchange = () => choisir(clampLv(+i.value, val)); return i; };
 /* différence de caractéristiques entre deux totaux, les plus parlantes d'abord */
@@ -2039,6 +2103,7 @@ function stuffListe(perdu) {
   };
   const fabriquer = async () => {
     if (calcul) return; if (prefs.stuffs.length >= STU_MAX) { dire(`Tu as déjà ${STU_MAX} stuffs : supprime-en un avant d'en créer un autre.`); return; }
+    const h = tropHaut(dm)[0]; if (h) { dire(`${h.name} demande le niveau ${h.level} : retire-le ou monte le niveau.`); return; }
     calcul = true; draw(); const d = JSON.parse(JSON.stringify(dm));
     try {
       const r = await magie(d, dire); if (!box.isConnected || !calcul) return;
@@ -2106,7 +2171,7 @@ function stuffEdit(id) {
   function ongEquip(b, T) {
     const pb = new Map(soucis(b, T).map(([k, , t]) => [k, t])), nb = nbSets(b.eq);
     const tuile = ([k, lib]) => {
-      const o = EQ.m.get(b.eq[k]), x = el("button", { type: "button", className: "case" + (o ? "" : " vide") + (pb.has(k) ? " ko" : "") }); x.onclick = () => choisir(k);
+      const o = EQ.m.get(b.eq[k]), x = el("button", { type: "button", className: "case" + (o ? "" : " vide") + (pb.has(k) ? " ko" : "") }); x.onclick = () => choisir(k); avecFiche(x, o);
       x.append(o ? eqIcon(o, 44) : el("span", { className: "ic", style: "--s:44px" }), el("span", {}, el("b", { textContent: o ? o.name : lib }), el("span", { className: "sub", textContent: pb.get(k) || (o ? `niv. ${o.level}${o.set ? " · " + EQ.sets.get(o.set).name : ""}` : "Choisir") })));
       return x;
     };
@@ -2137,7 +2202,7 @@ function stuffEdit(id) {
   const sansEl = b => b.g.el.length ? "" : el("p", { className: "sub", textContent: "Choisis tes éléments pour des propositions plus justes. Sans choix, les quatre comptent pareil." });
   const ligneObjet = (b, k, x, choisi) => {
     const { o } = x, eq0 = pose(b.eq, k, 0), eq1 = pose(b.eq, k, o.id), T0 = totaux(b, b.eq), T1 = totaux(b, eq1), ko = !condOk(b, o, T1, eq1), n = o.set ? nbSets(eq1).get(o.set) : 0, pr = items.has(o.id) ? price(o.id) : 0, act = b.eq[k] === o.id;
-    const r = el("button", { type: "button", className: "choix" + (act ? " act" : "") }); r.onclick = () => choisi(o);
+    const r = el("button", { type: "button", className: "choix" + (act ? " act" : "") }); r.onclick = () => choisi(o); avecFiche(r, o);
     r.append(eqIcon(o, 44), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: ` niv. ${o.level}${o.set ? ` · ${EQ.sets.get(o.set).name} (${n}/${EQ.sets.get(o.set).it.length})` : ""}${pr ? " · " + kamas(pr) : ""}` }), bsC.size && document.querySelector("dialog.bsd") ? el("div", { className: "donne" }, "Donne", ...[...bsC.keys()].map(c => avecLogo(el("span", { textContent: carVal(c, objVal(o, c, b.j === "moy")).replace("+", "") }), c))) : "", act ? el("div", { className: "sub", textContent: "Porté en ce moment" }) : diffTags(T0, T1, b.g), ko ? el("div", { className: "old", textContent: "Condition non remplie : " + condTxt(o) }) : ""));
     return r;
   };
@@ -2192,19 +2257,19 @@ function stuffEdit(id) {
   }
   /* le magicien : ce qui était demandé, ce qu'on obtient, et de quoi ajuster */
   function ongMage(b, T) {
-    const chg = (f, garde) => { const b = B(); f(b); saveStuffs(b); if (!garde) { const y = scrollY; garderFocus(box, draw); scrollTo(0, y); } }, V = b.g.v || {}, mg = b.mg || {}, exo = b.exo || [];
+    const chg = (f, garde) => { const b = B(); f(b); saveStuffs(b); if (!garde) { const y = scrollY; garderFocus(box, draw); scrollTo(0, y); } }, V = b.g.v || {}, mg = b.mg || {}, exo = b.exo || [], loc0 = (b.loc || []).length > 0, pbs = soucis(b, T);
     const verdict = c => {
       const veut = V[c], a = plafond(T, c), u = CAR_PCT.has(+c) ? " %" : "", mx = mg.lv === b.lv ? mg.m?.[c] : undefined, ok = a >= veut; let t = "";
       if (!ok) {
         if (MAXI[c] && veut > MAXI[c] && a >= MAXI[c]) t = `Pas possible : le jeu bloque à ${MAXI[c]}. Tu es au maximum.`;
-        else if (mx !== undefined && mx < veut) t = `Pas possible au niveau ${b.lv} : le plus haut que j'ai trouvé est ${num(mx)}${u}, en sacrifiant tout le reste.`;
+        else if (mx !== undefined && mx < veut) t = `Pas possible au niveau ${b.lv}${loc0 ? " avec tes objets imposés" : ""} : le plus haut que j'ai trouvé est ${num(mx)}${u}, en sacrifiant tout le reste.`;
         else if (mx !== undefined) t = "Possible seul, mais pas avec tout le reste de ta demande.";
         else t = "Relance le magicien pour chercher.";
       }
       return el("li", { className: ok ? "ok" : "non" }, el("span", {}, statIcon("1 " + CAR[c]), CAR[c]), el("b", { textContent: num(a) + u }), el("span", { className: "sub", textContent: `${ok ? "✓ demandé" : "✗ demandé"} : ${num(veut)}${u}` }), t ? el("p", { textContent: t }) : "");
     };
     const lancer = async () => {
-      if (calcul) return; calcul = true; const av = JSON.parse(JSON.stringify(B())); draw(); const etat = t => { const n = box.querySelector("#mgetat"); if (n) n.textContent = t; };
+      if (calcul) return; const h = tropHaut(B())[0]; if (h) { const n = box.querySelector("#mgetat"); if (n) n.textContent = `${h.name} demande le niveau ${h.level} : retire-le ou monte le niveau.`; return; } calcul = true; const av = JSON.parse(JSON.stringify(B())); draw(); const etat = t => { const n = box.querySelector("#mgetat"); if (n) n.textContent = t; };
       try {
         const r = await magie(av, etat); calcul = false; const b = B(); if (!b) return;
         avant = av; b.eq = r.eq; b.c = r.c; b.g = { ...b.g, el: r.el }; b.mg = { auto: r.auto, ...r.mx }; saveStuffs(b); if (!box.isConnected) return;
@@ -2217,7 +2282,7 @@ function stuffEdit(id) {
     };
     const loc = new Set(b.loc || []), ban = new Set(b.ban || []), pose1 = CASES.filter(c => EQ.m.has(b.eq[c[0]])), ligne = ([k, lib]) => {
       const o = EQ.m.get(b.eq[k]), g = loc.has(k), r = ban.has(o.id), bt = (t, on, f) => { const x = bouton(t, f, on ? "on" : ""); x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", `${t} ${o.name}`); return x; };
-      return el("div", { className: "garde" + (r ? " off" : "") }, eqIcon(o, 36), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: r ? "sera remplacé" : lib })),
+      return el("div", { className: "garde" + (r ? " off" : "") }, eqIcon(o, 36), avecFiche(el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: r ? "sera remplacé" : lib })), o),
         bt("Garder", g, () => chg(b => { b.loc = g ? b.loc.filter(x => x !== k) : [...(b.loc || []), k]; b.ban = (b.ban || []).filter(x => x !== o.id); })), bt("Refuser", r, () => chg(b => { b.ban = r ? b.ban.filter(x => x !== o.id) : [...(b.ban || []), o.id]; b.loc = (b.loc || []).filter(x => x !== k); })));
     };
     const refus = [...ban].filter(i => EQ.m.has(i) && !Object.values(b.eq).includes(i)), pts = el("input", { type: "checkbox", checked: b.pts !== false }); pts.onchange = () => chg(b => { b.pts = pts.checked; }, true);
@@ -2226,18 +2291,19 @@ function stuffEdit(id) {
       el("section", { className: "panel" }, el("div", { className: "facts", style: "margin-bottom:12px" }, ...[["PV", T[0]], ["PA", plafond(T, 1)], ["PM", plafond(T, 23)], ["PO", plafond(T, 19)], ["Critique", num(plafond(T, 18)) + " %"]].map(([t, v]) => el("div", {}, el("b", { textContent: typeof v === "number" ? num(v) : v }), el("span", { textContent: t })))),
         vis.length ? el("ul", { className: "verdict" }, ...vis.map(verdict)) : "", mg.auto && b.g.el.length === 1 && b.g.el[0] === mg.auto ? el("p", { className: "sub", textContent: `Élément choisi par le magicien : ${ELS[mg.auto]}. Tu peux en prendre un autre plus bas.` }) : "",
         exo.length ? el("p", { className: "sub", textContent: "Forgemagie comprise : " + exo.map(c => "+1 " + CAR[c]).join(", ") + "." }) : "",
+        ...pbs.map(([, o, t]) => el("p", { className: "old", textContent: `${o.name} : condition non remplie (${t}).` })),
         avant && !calcul ? el("div", {}, el("p", { style: "margin:8px 0 4px", textContent: "Par rapport au stuff d'avant :" }), diffTags(totaux(avant), T, b.g, 14), el("div", { className: "acts", style: "margin-top:10px" }, bouton("Revenir au stuff d'avant", () => { const a = avant; avant = null; maj(b => { for (const k of ["eq", "c", "g", "mg"]) b[k] = a[k]; }, "Stuff d'avant remis."); }))) : ""),
       el("section", { className: "panel" }, el("h2", { textContent: "Ajuster" }), el("p", { className: "sub", textContent: "Monte ce qui compte, baisse ce qui compte moins, puis refais le stuff." }), el("div", { className: "regles" }, ...Object.entries(THEMES).map(regle)),
         el("div", { className: "acts lance" }, go(), el("span", { className: "sub", id: "mgetat", role: "status" }), Object.keys(P).length ? bouton("Tout remettre à normal", () => chg(b => { b.g.p = {}; })) : "")),
       el("section", { className: "panel" }, el("h2", { textContent: "Ma demande" }), demande(b, chg, dmOuvert), el("label", { className: "chk", style: "margin-top:10px" }, pts, " Le magicien place aussi mes points de caractéristiques")),
-      pose1.length || refus.length ? el("section", { className: "panel" }, el("h2", { textContent: "Garder ou refuser des objets" }), el("p", { className: "sub", textContent: "Un objet gardé ne bouge pas. Un objet refusé n'est plus jamais proposé pour ce stuff." }), el("div", { className: "gardes" }, ...pose1.map(ligne)),
+      pose1.length || refus.length ? el("section", { className: "panel" }, el("h2", { textContent: "Garder ou refuser des objets" }), el("p", { className: "sub", textContent: "Un objet gardé est imposé : il ne bouge pas. Un objet refusé n'est plus jamais proposé pour ce stuff." }), el("div", { className: "gardes" }, ...pose1.map(ligne)),
         refus.length ? el("div", { className: "refus" }, el("span", { className: "sub", textContent: "Refusés : " }), ...refus.map(i => { const x = bouton(EQ.m.get(i).name + " ×", () => chg(b => { b.ban = b.ban.filter(y => y !== i); })); x.setAttribute("aria-label", "Ne plus refuser " + EQ.m.get(i).name); return x; })) : "", el("div", { className: "acts", style: "margin-top:12px" }, go())) : "");
     if (calcul) r.querySelectorAll("button,input,select").forEach(x => { x.disabled = true; }); return r;
   }
   /* suggestions */
   function ongIdees(b) {
     const vides = CASES.filter(c => !b.eq[c[0]]), ps = vides.length ? panos(b).slice(0, 8) : [], T = totaux(b);
-    const carte = p => el("div", { className: "pano" }, el("div", { className: "tete" }, el("span", {}, el("b", { textContent: p.s.name }), el("span", { className: "sub", textContent: ` ${p.n} objets sur ${p.s.it.length}` })), bouton(`Mettre ${plur(p.mis.length, "objet")}`, () => maj(b => { b.eq = p.eq; }, `${p.s.name} : ${plur(p.mis.length, "objet ajouté", "objets ajoutés")}.`), "main")), el("div", { className: "mini" }, ...p.mis.map(o => { const i = eqIcon(o, 34); i.title = o.name; return i; })), diffTags(T, totaux(b, p.eq), b.g, 10));
+    const carte = p => el("div", { className: "pano" }, el("div", { className: "tete" }, el("span", {}, el("b", { textContent: p.s.name }), el("span", { className: "sub", textContent: ` ${p.n} objets sur ${p.s.it.length}` })), bouton(`Mettre ${plur(p.mis.length, "objet")}`, () => maj(b => { b.eq = p.eq; }, `${p.s.name} : ${plur(p.mis.length, "objet ajouté", "objets ajoutés")}.`), "main")), el("div", { className: "mini" }, ...p.mis.map(o => { const i = eqIcon(o, 34); return i; })), diffTags(T, totaux(b, p.eq), b.g, 10));
     const mieux = CASES.map(([k, lib]) => { const x = propose(b, k)[0], a = b.eq[k]; if (!x || x.o.id === a) return null; const v = valeur(b, pose(b.eq, k, x.o.id)) - valeur(b, b.eq); return v > 1 ? { k, lib, x, v, a } : null; }).filter(Boolean).sort((x, y) => y.v - x.v);
     const vus = new Set(), m2 = mieux.filter(x => !vus.has(x.x.o.id + caseGroupe[x.k]) && vus.add(x.x.o.id + caseGroupe[x.k]));
     return el("div", {}, el("section", { className: "panel" }, buts(b), sansEl(b), el("div", { className: "acts" }, vides.length ? bouton(`Remplir ${vides.length > 1 ? `les ${vides.length} cases vides` : "la case vide"}`, () => { const n = remplir(B()); maj(b => { b.eq = n; }, "Cases remplies. Tes objets déjà choisis n'ont pas bougé."); }, "main") : "", Object.keys(b.eq).length ? bouton("Vider le stuff", () => { const av = B().eq; maj(b => { b.eq = {}; }, ""); $msg.replaceChildren("Stuff vidé. ", bouton("Annuler", () => maj(b => { b.eq = av; }))); }) : "")),
@@ -2260,7 +2326,7 @@ function stuffEdit(id) {
     const line = x => {
       const k = el("input", { type: "checkbox", checked: x.on, className: "coche" }); k.setAttribute("aria-label", "Choisir " + x.it.name); k.onchange = () => coche([x], k.checked);
       const inList = prefs.liste[x.it.id], best = !x.p || x.miss ? null : x.c < x.p ? el("span", { className: "gain plus", textContent: "Crafter : −" + kamas(x.p - x.c) }) : el("span", { className: "gain zero", textContent: x.c > x.p ? "Acheter : −" + kamas(x.c - x.p) : "Pareil" });
-      return el("tr", { className: x.on ? "" : "off" }, el("td", {}, k), el("td", {}, el("a", { className: "who", href: "#objet-" + x.it.id }, icon(x.it.id, 44), el("span", {}, el("div", { className: "name", textContent: (x.n > 1 ? x.n + " × " : "") + x.it.name }), el("div", { className: "sub", textContent: sub(x.it) + (inList ? ` · déjà ${inList} dans ta liste` : "") }), craftTag(x.it.id) || ""))),
+      return el("tr", { className: x.on ? "" : "off" }, el("td", {}, k), el("td", {}, el("a", { className: "who", href: "#objet-" + x.it.id }, avecFiche(icon(x.it.id, 44), EQ.m.get(x.it.id)), el("span", {}, el("div", { className: "name", textContent: (x.n > 1 ? x.n + " × " : "") + x.it.name }), el("div", { className: "sub", textContent: sub(x.it) + (inList ? ` · déjà ${inList} dans ta liste` : "") }), craftTag(x.it.id) || ""))),
         el("td", { className: "n", textContent: x.p ? kamas(x.p) : "pas de prix" }), el("td", { className: "n", textContent: x.miss ? plur(x.miss, "prix manquant", "prix manquants") : kamas(x.c) }), el("td", { className: "n" }, best || "—"));
     };
     if (!rows.length) return el("section", { className: "panel" }, el("p", { textContent: nb.size ? "Aucun des objets de ce stuff n'a de recette." : "Ajoute des objets au stuff pour voir ce qu'ils coûtent." }));
