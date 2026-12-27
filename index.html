@@ -126,6 +126,16 @@ label.chk{display:flex!important;flex-direction:row!important;align-items:center
 .tag{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:600;background:var(--surface2);border-radius:8px;padding:6px 12px 6px 6px}
 a.tag:hover{background:var(--line)}
 .xp{font-weight:700;color:var(--gold-text)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+.modes button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:14px 16px;text-align:left;white-space:normal;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:inherit}
+.modes button:hover,.modes button.on{border-color:var(--gold)}
+.modes b{font-size:1.1rem}.modes .res{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;font-weight:700}
+.modes .plus,.facts .plus{color:var(--plus);background:none}.modes .minus,.facts .minus{color:var(--minus);background:none}.modes .zero,.facts .zero{background:none}
+.facts.f4{grid-template-columns:repeat(4,minmax(0,1fr))}.facts.f4 b{font-size:clamp(17px,1.9vw,24px)}@media (max-width:760px){.facts.f4{grid-template-columns:1fr 1fr}.facts.f4 div:nth-child(3){border-left:0;padding-left:4px}}
+.plus1{width:40px;height:40px;padding:0;font-size:1.25rem;line-height:1}.plus1.on{color:var(--gold-text);border-color:var(--gold)}
+.acts{display:flex;gap:6px}@media (max-width:560px){.acts{flex-direction:column}}
+.ecartes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.ajout{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
 
 /* fiche */
 .fiche{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
@@ -282,7 +292,7 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.4.1</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.5</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -809,7 +819,7 @@ function metiersView() {
     })), credit());
   refresh = () => {};
 }
-const jobF = { tab: "objets", sort: "xp", mine: true, q: "", goal: {} };
+const jobF = { mode: "", cap: 20, budget: 0, tout: false, tab: "objets", sort: "xp", mine: true, q: "", goal: {} };
 function metierView(j) {
   const real = jobReal(j), list = craft.filter(it => jobOf(it.id) === j);
   let limit = 40;
@@ -829,7 +839,7 @@ function metierView(j) {
   mine.onchange = () => { jobF.mine = mine.checked; limit = 40; fill(); };
   q.oninput = () => { jobF.q = q.value; limit = 40; fill(); };
   const only = { objets: [] };
-  const tabs = el("div", { className: "seg", style: "margin-bottom:14px" }, ...[["objets", "Objets"], ["plan", "Plan le moins cher"]].map(([k, t]) => {
+  const tabs = el("div", { className: "seg", style: "margin-bottom:14px" }, ...[["objets", "Objets"], ["plan", "Plan de montée"]].map(([k, t]) => {
     const b = el("button", { type: "button", textContent: t }); b.dataset.k = k;
     b.onclick = () => { jobF.tab = k; goalIn.value = goal(); fill(); }; return b;
   }));
@@ -837,7 +847,7 @@ function metierView(j) {
     const plan = real && jobF.tab === "plan";
     for (const b of tabs.children) { const on = b.dataset.k === (plan ? "plan" : "objets"); b.className = on ? "on" : ""; b.setAttribute("aria-pressed", on); }
     for (const n of only.objets) if (n) n.hidden = plan;
-    if (plan) { more.hidden = true; body.replaceChildren(planPanel(list, jobLevel(j), goal())); return; }
+    if (plan) { more.hidden = true; body.replaceChildren(planPanel(list, jobLevel(j), goal(), fill)); return; }
     const lv = jobLevel(j), words = norm(jobF.q).split(/\s+/).filter(Boolean), by = sort.value;
     const rows = list.filter(it => words.every(w => it.key.includes(w)) && (!real || !jobF.mine || it.level <= lv)).map(it => {
       const c = calc(it.id), xp = real ? craftXp(it.id, lv) : 0, net = c.complete ? c.gain : c.missing ? null : -c.cost;
@@ -961,51 +971,106 @@ function resourceView(id) {
   refresh = () => updFields([id]);
 }
 
-/* ---------- plan de montée de métier : à chaque niveau, le craft le moins cher par XP ---------- */
-function levelPlan(list, lv, goal) {
-  const pool = list.map(it => { const c = calc(it.id); return c.missing ? null : { it, net: c.cost }; }).filter(Boolean);
-  const steps = [];
-  let xp = xpTotal(lv), total = 0, n = 0;
+/* ---------- plan de montée de métier : version économique ou rapide, revente comprise ---------- */
+const EQUIP = new Set(["Bijoutier", "Bricoleur", "Cordonnier", "Façonneur", "Forgeron", "Sculpteur", "Tailleur"]);   // objets qui se revendent à l'unité
+const MODES = { eco: ["Version économique", "Le meilleur bilan en kamas une fois les objets revendus. Plus de crafts."], vite: ["Version rapide", "Moins de crafts, donc moins de temps. À XP proche, l'objet le plus rentable."] };
+/* seuil : part minimale de la meilleure XP possible. cap : exemplaires d'un même objet qu'on espère revendre, le reste compte sans revente.
+   L'XP de chaque craft est recalculée à chaque niveau gagné. */
+const LSANS = "freekama-sans";                     // objets que le joueur ne veut pas crafter
+let sans = new Set();
+try { sans = new Set(JSON.parse(localStorage.getItem(LSANS) || "[]")); } catch {}
+const ecarter = (id, on) => { on ? sans.add(id) : sans.delete(id); try { localStorage.setItem(LSANS, JSON.stringify([...sans])); } catch {} };
+/* eco : classe par coût seul, pour aller le plus haut possible avec un budget */
+function planPass(pool, lv, goal, seuil, cap, budget = Infinity, eco = false) {
+  const steps = [], used = new Map(), left = o => Math.max(0, cap - (used.get(o) || 0));
+  let xp = xpTotal(lv), cost = 0, sale = 0, n = 0, court = false;
   while (lv < goal) {
-    let best = null, bx = 0;
-    for (const o of pool) {
-      const g = craftXp(o.it.id, lv);
-      if (g > 0 && (!best || o.net / g < best.net / bx || (o.net / g === best.net / bx && g > bx))) { best = o; bx = g; }
+    const can = pool.map(o => ({ o, g: craftXp(o.it.id, lv) })).filter(a => a.g > 0);
+    if (!can.length) break;
+    const min = seuil * can.reduce((m, a) => Math.max(m, a.g), 0);
+    let best = null;
+    for (const a of can) {
+      if (a.g < min) continue;
+      if (cost + Math.ceil((xpTotal(lv + 1) - xp) / a.g) * a.o.cost > budget) continue;   // pas de quoi finir le niveau
+      a.s = left(a.o) ? a.o.sale : 0; a.r = ((eco ? 0 : a.s) - a.o.cost) / a.g;
+      if (!best || a.r > best.r || (a.r === best.r && a.g > best.g)) best = a;
     }
-    if (!best) break;
-    const k = Math.ceil((xpTotal(lv + 1) - xp) / bx), from = lv, last = steps[steps.length - 1];
-    xp += k * bx; total += k * best.net; n += k;
+    if (!best) { court = true; break; }
+    const { o, g, s } = best, from = lv, last = steps[steps.length - 1];
+    let k = Math.ceil((xpTotal(lv + 1) - xp) / g);
+    if (s) k = Math.min(k, left(o));
+    used.set(o, (used.get(o) || 0) + k);
+    xp += k * g; n += k; cost += k * o.cost; sale += k * s;
     while (lv < goal && xp >= xpTotal(lv + 1)) lv++;
-    if (last?.it === best.it) { last.n += k; last.to = lv; last.net += k * best.net; }
-    else steps.push({ it: best.it, n: k, from, to: lv, net: k * best.net });
+    if (last?.o === o) { last.n += k; last.to = lv; last.x1 = g; last.cost += k * o.cost; last.sale += k * s; }
+    else steps.push({ o, it: o.it, n: k, from, to: lv, x0: g, x1: g, cost: k * o.cost, sale: k * s });
   }
-  return { steps, lv, total, n };
+  return { steps, lv, n, cost, sale, net: sale - cost, court };
 }
-function planPanel(list, lv, goal) {
+function levelPlan(list, lv, goal, mode, cap = Infinity, budget = Infinity) {
+  /* objets au prix douteux écartés ; un prix de vente absent compte pour 0 */
+  const pool = list.filter(it => !sans.has(it.id)).map(it => { const c = calc(it.id); return c.missing || c.douteux ? null : { it, c, cost: c.cost, sale: c.complete ? c.sale - c.tax : 0 }; }).filter(Boolean);
+  return (mode === "vite" ? [.9] : [1 / 3, .5, .7, .9]).flatMap(s => budget < Infinity ? [planPass(pool, lv, goal, s, cap, budget), planPass(pool, lv, goal, s, cap, budget, true)] : [planPass(pool, lv, goal, s, cap)]).reduce((a, b) => b.lv > a.lv || (b.lv === a.lv && b.net > a.net) ? b : a);
+}
+const bilan = net => net < 0 ? "Perte estimée" : "Gain estimé";
+function planPanel(list, lv, goal, redo) {
   if (lv >= 200) return el("p", { textContent: "Tu es déjà niveau 200 : rien à monter." });
-  const p = levelPlan(list, lv, goal), th = (t, n = true) => el("th", { className: n ? "n" : "", textContent: t });
-  const stop = p.lv < goal ? el("p", { className: "old", textContent: `Le plan s'arrête au niveau ${p.lv} : aucun craft utile n'a tous ses prix d'ingrédients.` }) : null;
-  if (!p.steps.length) return stop;
-  const add = el("button", { className: "main", type: "button", textContent: "Ajouter le plan à ma liste" });
-  add.onclick = () => {
-    if (remote && !user) { say("Connecte-toi pour garder ta liste de courses."); location.hash = "#connexion"; return; }
-    for (const s of p.steps) prefs.liste[s.it.id] = (prefs.liste[s.it.id] || 0) + s.n;
-    savePrefs(); add.disabled = true; add.textContent = "Ajouté à ta liste";
-  };
-  return el("div", {},
-    el("div", { className: "facts" },
-      el("div", {}, el("b", { textContent: kamas(p.total) }), el("span", { textContent: "d'ingrédients à prévoir" })),
-      el("div", {}, el("b", { textContent: num(p.n) }), el("span", { textContent: `crafts, du niveau ${lv} au ${p.lv}` })),
-      el("div", {}, el("b", { textContent: kamas(p.total / Math.max(1, xpTotal(p.lv) - xpTotal(lv))) }), el("span", { textContent: "par point d'XP" }))),
-    stop,
-    el("div", { className: "tblw panel", style: "padding:6px 12px;margin-bottom:14px" }, el("table", { className: "tbl" },
-      el("thead", {}, el("tr", {}, th("Niveaux", false), th("À crafter", false), th("Nombre"), th("Coût"))),
-      el("tbody", {}, ...p.steps.map(s => el("tr", {}, el("td", { className: "xp", style: "white-space:nowrap", textContent: s.to !== s.from ? `${s.from} → ${s.to}` : s.from }),
-        el("td", {}, el("a", { className: "who", href: "#objet-" + s.it.id }, icon(s.it.id, 40), el("span", { className: "name", textContent: s.it.name }))),
-        el("td", { className: "n", textContent: num(s.n) }), el("td", { className: "n", textContent: kamas(s.net) })))))),
-    add);
-}
+  const equip = EQUIP.has(MET.metiers[jobOf(list[0]?.id)]), cap = equip ? jobF.cap || Infinity : Infinity;
+  const plans = Object.fromEntries(Object.keys(MODES).map(m => [m, levelPlan(list, lv, goal, m, cap, jobF.budget || Infinity)]));
+  const stopAt = p => el("p", { className: "old", textContent: p.court ? (p.lv > lv ? `Avec ${kamas(jobF.budget)}, tu arrives au niveau ${p.lv}. Pour aller plus loin, revends tes crafts puis relance un plan.` : `${kamas(jobF.budget)} ne suffisent pas pour gagner un niveau avec cette version.`) : `Le plan s'arrête au niveau ${p.lv} : aucun autre craft utile n'a des prix complets et fiables.` });
+  const choix = el("div", { className: "modes" }, ...Object.entries(MODES).map(([m, [t, d]]) => {
+    const q = plans[m], b = el("button", { type: "button", className: jobF.mode === m ? "on" : "" }, el("b", { textContent: t }), el("span", { className: "sub", textContent: d }),
+      el("span", { className: "res" }, q.lv < goal ? el("span", { textContent: `Niveau ${q.lv}` }) : null, el("span", { textContent: `${num(q.n)} crafts` }), el("span", { className: tone(q.net), textContent: `${bilan(q.net)} : ${kamas(Math.abs(q.net))}` })));
+    b.setAttribute("aria-pressed", jobF.mode === m);
+    b.onclick = () => { jobF.mode = m; jobF.tout = false; redo(); };
+    return b;
+  }));
+  const capSel = el("select", { id: "jobcap" }, ...[[10, "10 fois"], [20, "20 fois"], [50, "50 fois"], [100, "100 fois"], [0, "Sans limite"]].map(([v, t]) => el("option", { value: v, textContent: t })));
+  capSel.value = jobF.cap; capSel.onchange = () => { jobF.cap = +capSel.value; redo(); };
+  const bud = el("input", { type: "text", inputMode: "decimal", autocomplete: "off", id: "jobbud", placeholder: "Ex. : 5m", value: jobF.budget ? num(jobF.budget) : "" }), budErr = el("p", { className: "old", hidden: true, textContent: "Écris un nombre : 500000, 500k ou 5m." });
+  bud.onchange = () => { const v = parsePrice(bud.value); if (v === null) { budErr.hidden = false; return; } jobF.budget = v; jobF.tout = false; redo(); };
+  const ecartes = list.filter(it => sans.has(it.id));
+  const haut = el("div", {}, choix, el("div", { className: "ctl" }, el("label", { title: "Kamas disponibles pour acheter les ingrédients, sans compter les reventes" }, "Budget ingrédients (facultatif)", bud), equip ? el("label", {}, "Revendre un même objet au plus", capSel) : null), budErr,
+    ecartes.length ? el("div", { className: "ecartes" }, el("span", { className: "sub", textContent: "Objets écartés :" }), ...ecartes.map(it => { const b = el("button", { type: "button", textContent: it.name + " ↺", title: "Remettre dans le plan : " + it.name, onclick: () => { ecarter(it.id, false); redo(); } }); b.setAttribute("aria-label", b.title); return b; }),
+      ecartes.length > 1 ? el("button", { type: "button", textContent: "Tout remettre", onclick: () => { for (const it of ecartes) ecarter(it.id, false); redo(); } }) : null) : null);
+  const p = plans[jobF.mode];
+  if (!p) return el("div", {}, haut, el("p", { className: "sub", textContent: "Choisis une version pour voir le plan." }));
 
+  if (!p.steps.length) return el("div", {}, haut, stopAt(p));
+
+  const need = new Map(), th = (t, n = true) => el("th", { className: n ? "n" : "", textContent: t }), syncs = [];
+  for (const s of p.steps) need.set(s.it.id, (need.get(s.it.id) || 0) + s.n);
+  const dedans = id => (prefs.liste[id] || 0) >= need.get(id), sync = () => syncs.forEach(f => f());
+  const connecte = () => { if (!remote || user) return true; say("Connecte-toi pour garder ta liste de courses."); location.hash = "#connexion"; return false; };
+  const plus = s => {
+    const id = s.it.id, b = el("button", { type: "button", className: "plus1" });
+    syncs.push(() => { const on = dedans(id); b.textContent = on ? "✓" : "+"; b.classList.toggle("on", on); b.title = (on ? "Retirer de ma liste : " : `Ajouter ${num(need.get(id))} à ma liste : `) + s.it.name; b.setAttribute("aria-label", b.title); b.setAttribute("aria-pressed", on); });
+    b.onclick = () => { if (!connecte()) return; setQty(id, dedans(id) ? 0 : need.get(id)); sync(); };
+    return b;
+  };
+  const moins = s => { const b = el("button", { type: "button", className: "plus1", textContent: "✕", title: "Ne pas crafter : " + s.it.name, onclick: () => { ecarter(s.it.id, true); redo(); say("Retiré du plan : " + s.it.name + "."); } }); b.setAttribute("aria-label", b.title); return b; };
+  const add = el("button", { className: "main", type: "button" });
+  syncs.push(() => { const r = [...need.keys()].filter(id => !dedans(id)).length; add.disabled = !r; add.textContent = !r ? "✓ Tout le plan est dans ta liste" : r === need.size ? "Ajouter tout le plan à ma liste" : `Ajouter les ${num(r)} objets restants`; });
+  add.onclick = () => { if (!connecte()) return; for (const [id, n] of need) if (!dedans(id)) prefs.liste[id] = n; savePrefs(); sync(); };
+  const zero = new Set(p.steps.filter(s => !s.o.sale).map(s => s.it.id)).size;
+  const vus = jobF.tout ? p.steps : p.steps.slice(0, 30);
+  const fact = (b, t, c = "") => el("div", {}, el("b", { className: c, textContent: b }), el("span", { textContent: t }));
+  const box = el("div", {}, haut,
+    el("div", { className: "facts f4" }, fact(kamas(p.cost), "d'ingrédients à prévoir"), fact(kamas(p.sale), "de revente, taxe déduite"),
+      fact(kamas(Math.abs(p.net)), bilan(p.net).toLowerCase(), tone(p.net)), fact(num(p.n), `crafts, du niveau ${lv} au ${p.lv}`)),
+    p.lv < goal ? stopAt(p) : null,
+    el("div", { className: "ajout" }, add, el("a", { href: "#liste", textContent: "Voir ma liste" })),
+    el("div", { className: "tblw panel", style: "padding:6px 12px;margin-bottom:14px" }, el("table", { className: "tbl" },
+      el("thead", {}, el("tr", {}, th("Liste", false), th("Niveaux", false), th("À crafter", false), th("Nombre"), th("Bilan"), th("XP par craft"), th("Ingrédients"), th("Revente"))),
+      el("tbody", {}, ...vus.map(s => el("tr", {}, el("td", {}, el("div", { className: "acts" }, plus(s), moins(s))), el("td", { className: "xp", style: "white-space:nowrap", textContent: s.to !== s.from ? `${s.from} → ${s.to}` : s.from }),
+        el("td", {}, el("a", { className: "who", href: "#objet-" + s.it.id }, icon(s.it.id, 40), el("span", { className: "name", textContent: s.it.name }))),
+        el("td", { className: "n", textContent: num(s.n) }), el("td", { className: "n" }, el("span", { className: "gain " + tone(s.sale - s.cost), textContent: signed(s.sale - s.cost) })), el("td", { className: "n", textContent: s.x0 === s.x1 ? num(s.x0) : `${num(s.x0)} → ${num(s.x1)}` }), el("td", { className: "n", textContent: kamas(s.cost) }),
+        el("td", { className: "n", textContent: s.sale ? kamas(s.sale) : "—" })))))),
+    vus.length < p.steps.length ? el("button", { className: "more", type: "button", textContent: `Voir les ${num(p.steps.length)} étapes`, onclick: () => { jobF.tout = true; redo(); } }) : null,
+    el("p", { className: "sub", textContent: "Estimation avec les prix moyens. Les objets au prix douteux ne sont pas utilisés. L'XP d'un objet baisse à chaque niveau gagné : le plan la recalcule et change d'objet quand il le faut." + (zero ? ` ${num(zero)} objet${zero > 1 ? "s" : ""} sans prix de vente : revente comptée à 0.` : "") }));
+  sync();
+  return box;
+}
 /* ---------- alerte : un favori devient rentable ---------- */
 const LA = "freekama-alertes";
 let al = { etat: {}, liste: [] };
@@ -1503,7 +1568,81 @@ const voir = (id, p) => { const v = { ...vus() }; if (p) v[id] = p; else delete 
 let admF = "suspect", admT = "score", admY = "", admAuto = false;
 try { admAuto = localStorage.getItem("freekama-copie") === "1"; } catch {}
 const COPIE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4V5a2 2 0 0 1 2-2h9v1"/></svg>', FAIT = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+/* copie le nom puis place le curseur dans le prix : il reste à coller dans l'HDV et à taper le prix lu */
+async function copyName(id) {
+  let ok = true; $("#v" + id)?.focus();
+  try { await navigator.clipboard.writeText(items.get(id).name); } catch { ok = false; }
+  const b = $("#c" + id); if (!b) return;
+  b.innerHTML = ok ? FAIT : COPIE; b.classList.toggle("fait", ok); b.title = ok ? "Copié" : "Copie impossible ici";
+  clearTimeout(b.tm); b.tm = setTimeout(() => { b.innerHTML = COPIE; b.classList.remove("fait"); b.title = "Copier le nom"; }, 2000);
+}
+let admOnglet = "verif";
+const admTabs = () => el("div", { className: "seg", style: "margin-bottom:14px" }, ...[["verif", "Prix à vérifier"], ["manque", "Prix à relever"]].map(([k, t]) => {
+  const b = el("button", { type: "button", textContent: t, className: admOnglet === k ? "on" : "", onclick: () => { admOnglet = k; adminView(); } }); b.setAttribute("aria-pressed", admOnglet === k); return b;
+}));
+/* Prix absents, du plus utile au moins utile : plans de métier faussés, puis crafts qu'un seul prix suffit à compléter.
+   Un objet marqué « pas en vente » est gardé avec la valeur -1 dans les prix validés. */
+function manquants() {
+  const m = new Map(), get = id => { if (!m.has(id)) m.set(id, { id, s: 0, plans: new Set(), perte: 0, seul: 0, autre: 0, vente: false }); return m.get(id); };
+  for (const it of craft) {
+    const trous = DATA.recettes[it.id].map(x => x[0]).filter(i => cost(i).c === null);
+    for (const i of trous) { const o = get(i); if (trous.length === 1) o.seul++; else o.autre++; }
+    if (!trous.length && !price(it.id)) get(it.id).vente = true;
+  }
+  MET.metiers.forEach((nom, j) => {
+    if (!jobReal(j)) return;
+    const list = craft.filter(it => jobOf(it.id) === j); if (!list.length) return;
+    for (const k of ["eco", "vite"]) for (const s of levelPlan(list, 1, 200, k, EQUIP.has(nom) ? 20 : Infinity).steps) if (!price(s.it.id)) { const o = get(s.it.id); o.plans.add(nom); o.perte = Math.max(o.perte, s.cost); }
+  });
+  for (const o of m.values()) o.s = (o.plans.size ? 20 + 5 * Math.log10(1 + o.perte) : 0) + 2 * o.seul + .2 * o.autre + (o.vente ? 1 : 0);
+  return [...m.values()].filter(o => items.has(o.id)).sort((a, b) => b.s - a.s || a.id - b.id);
+}
+function releverView() {
+  const box = el("div"), done = new Map();
+  let srv = "", list = [], max = 50, caches = false;
+  const auto = el("input", { type: "checkbox", checked: admAuto, id: "admc" });
+  auto.onchange = () => { admAuto = auto.checked; try { localStorage.setItem("freekama-copie", admAuto ? "1" : "0"); } catch {} };
+  const masque = id => vus()[id] === -1, s = n => n > 1 ? "s" : "";
+  const calcule = () => { srv = prefs.srv; done.clear(); max = 50; list = manquants(); };
+  const suivant = id => { const l = visibles(), n = l.slice(l.findIndex(o => o.id === id) + 1).find(o => !done.has(o.id)); fill(); if (!n) return; if (admAuto && $("#v" + n.id)) copyName(n.id); else $("#v" + n.id)?.focus(); };
+  const visibles = () => list.filter(o => done.has(o.id) || masque(o.id) === caches);
+  const line = o => {
+    const it = items.get(o.id), d = done.get(o.id), err = el("div", { className: "old" }), why = [];
+    if (o.plans.size) why.push(el("div", {}, el("b", { className: "hot", textContent: "Plan " + [...o.plans].join(", ") }), ` : ${kamas(o.perte)} d'ingrédients comptés sans revente`));
+    if (o.seul) why.push(el("div", {}, el("b", { className: "xp", textContent: `${num(o.seul)} craft${s(o.seul)}` }), ` n'attend${o.seul > 1 ? "ent" : ""} que ce prix`));
+    if (o.autre) why.push(el("div", { className: "sub", textContent: `Utilisé dans ${num(o.autre)} ${o.seul ? "autre" + s(o.autre) + " " : ""}recette${s(o.autre)} incomplète${s(o.autre)}` }));
+    if (o.vente && !o.plans.size) why.push(el("div", { className: "sub", textContent: "Coût du craft connu, prix de vente absent" }));
+    const cp = el("button", { type: "button", className: "cp", id: "c" + o.id, title: "Copier le nom", innerHTML: COPIE, onclick: () => copyName(o.id) });
+    cp.setAttribute("aria-label", "Copier le nom : " + it.name);
+    const who = el("div", { className: "qui" }, cp, el("a", { className: "who", href: "#objet-" + o.id }, icon(o.id, 44), el("span", {}, el("div", { className: "name", textContent: it.name }), el("div", { className: "sub", textContent: sub(it) }), el("div", { className: "why" }, ...(d ? [] : why)))));
+    if (d) return el("div", { className: "arow" }, who, el("div", { className: "peux", textContent: d.p ? "Enregistré : " + kamas(d.p) : "Marqué : pas en vente" }),
+      el("button", { type: "button", textContent: "Annuler", onclick: () => { if (d.p) savePrice(o.id, 0); else voir(o.id, 0); done.delete(o.id); fill(); } }));
+    const f = el("input", { type: "text", inputMode: "decimal", autocomplete: "off", placeholder: "Prix à l'unité", className: "npx", id: "v" + o.id });
+    f.setAttribute("aria-label", "Prix à l'unité de " + it.name);
+    f.onkeydown = e => { if (e.key !== "Enter" || !f.value.trim()) return; const v = parsePrice(f.value); if (!v) { err.textContent = "Écris un nombre : 12500, 12k ou 1,5m."; return; } if (masque(o.id)) voir(o.id, 0); savePrice(o.id, v); done.set(o.id, { p: v }); suivant(o.id); };
+    return el("div", { className: "arow" }, who, el("div"), el("div", {}, el("div", { className: "bar vact" }, f,
+      masque(o.id) ? el("button", { type: "button", textContent: "Remettre", onclick: () => { voir(o.id, 0); fill(); } }) : el("button", { type: "button", textContent: "Pas en vente", title: "Ne plus proposer cet objet", onclick: () => { voir(o.id, -1); done.set(o.id, { p: 0 }); suivant(o.id); } })), err));
+  };
+  function fill() {
+    if (!loaded) { box.replaceChildren(el("p", { className: "sub", textContent: "Chargement des prix…" })); return; }
+    if (srv !== prefs.srv) calcule();
+    const l = visibles(), reste = list.filter(o => !done.has(o.id) && !masque(o.id)), nm = list.filter(o => masque(o.id)).length;
+    const fact = (n, t) => el("div", {}, el("b", { textContent: num(n) }), el("span", { textContent: t }));
+    box.replaceChildren(
+      el("div", { className: "facts" }, fact(reste.filter(o => o.plans.size).length, "faussent un plan de métier"), fact(reste.filter(o => o.seul).length, "complètent un craft à eux seuls"), fact(reste.length, "prix manquants utiles")),
+      el("section", { className: "panel" }, el("div", { className: "ctl" }, el("label", { className: "chk", title: "Après chaque prix enregistré, le nom suivant est déjà copié" }, auto, "Copier le suivant tout seul"),
+        nm || caches ? el("button", { type: "button", textContent: caches ? "Revenir aux prix à relever" : `Voir les objets pas en vente (${num(nm)})`, onclick: () => { caches = !caches; done.clear(); max = 50; fill(); } }) : null,
+        done.size ? el("button", { type: "button", textContent: "Recalculer la liste", onclick: () => { calcule(); fill(); } }) : null),
+        l.length ? el("div", {}, ...l.slice(0, max).map(line)) : el("p", { className: "sub", textContent: caches ? "Aucun objet marqué." : "Rien à relever : tous les prix utiles sont là." }),
+        l.length > max ? el("button", { type: "button", className: "more", textContent: `Afficher la suite (${num(l.length - max)})`, onclick: () => { max += 50; fill(); } }) : null));
+  }
+  app.replaceChildren(el("div", { className: "head" }, el("div", {}, el("h1", { textContent: "Prix à relever" }),
+    el("p", { textContent: "Les prix qui manquent, du plus utile au moins utile. Copie le nom, colle-le dans l'HDV, tape le prix à l'unité puis Entrée." }))), admTabs(), box, credit());
+  refresh = () => { const a = document.activeElement; if (box.contains(a) && a.tagName === "INPUT" && a.value && a.type !== "checkbox") return; const id = a?.id; fill(); if (id) document.getElementById(id)?.focus({ preventScroll: true }); };
+  fill();
+}
 function adminView() {
+  if (admOnglet === "manque") return releverView();
   const box = el("div"), done = new Map();   // id -> { old, now } : lignes traitées pendant cette visite
   let srv = prefs.srv, order = [], max = 50;
   const F = {
@@ -1518,14 +1657,6 @@ function adminView() {
   sY.onchange = () => { admY = sY.value; max = 50; done.clear(); fill(); };
   const auto = el("input", { type: "checkbox", checked: admAuto, id: "admc" });
   auto.onchange = () => { admAuto = auto.checked; try { localStorage.setItem("freekama-copie", admAuto ? "1" : "0"); } catch {} };
-  /* copie le nom puis place le curseur dans le prix : il reste à coller dans l'HDV et à taper le prix lu */
-  async function copyName(id) {
-    let ok = true; $("#v" + id)?.focus();
-    try { await navigator.clipboard.writeText(items.get(id).name); } catch { ok = false; }
-    const b = $("#c" + id); if (!b) return;
-    b.innerHTML = ok ? FAIT : COPIE; b.classList.toggle("fait", ok); b.title = ok ? "Copié" : "Copie impossible ici";
-    clearTimeout(b.tm); b.tm = setTimeout(() => { b.innerHTML = COPIE; b.classList.remove("fait"); b.title = "Copier le nom"; }, 2000);
-  }
   const line = o => {
     const it = items.get(o.id), d = done.get(o.id), err = el("div", { className: "old" });
     const why = d ? "" : el("div", { className: "why" }, ...(o.why.length ? o.why.map(([x, t]) => el("div", {}, el("b", { className: o.s >= VFORT ? "hot" : "xp", textContent: x }), " " + t)) : [el("span", { className: "sub", textContent: admF === "vus" ? "Validé" : "Rien d'anormal à part le montant" })]));
@@ -1569,7 +1700,7 @@ function adminView() {
         list.length > max ? el("button", { type: "button", className: "more", textContent: `Afficher la suite (${list.length - max})`, onclick: () => { max += 50; fill(); } }) : null));
   }
   app.replaceChildren(el("div", { className: "head" }, el("div", {}, el("h1", { textContent: "Prix à vérifier" }),
-    el("p", { textContent: "Ces prix sortent du lot. Certains sont normaux, comme les butins de boss : vérifie en jeu avant de corriger. Un prix validé ne revient que s'il change." }))), box, credit());
+    el("p", { textContent: "Ces prix sortent du lot. Certains sont normaux, comme les butins de boss : vérifie en jeu avant de corriger. Un prix validé ne revient que s'il change." }))), admTabs(), box, credit());
   refresh = () => { if (!box.contains(document.activeElement) || !document.activeElement.value || document.activeElement.tagName !== "INPUT") { const id = document.activeElement?.id; fill(); if (id) document.getElementById(id)?.focus({ preventScroll: true }); } };
   fill();
 }
