@@ -330,11 +330,23 @@ button.fait{background:var(--plus-bg);border-color:var(--plus);color:var(--plus)
 .fam .elts button:not(.logo){padding-left:32px}
 @media (max-width:560px){.fam{grid-template-columns:minmax(0,1fr);gap:4px}.famn{padding-top:4px}.fam .elts{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.fam .elts{gap:5px}.fam .elts button{font-size:12px;letter-spacing:-.01em;padding:4px 2px 4px 4px;gap:3px;min-height:40px}.fam .elts .sic{width:16px;height:16px}.fam .elts button:not(.logo){padding-left:23px}.conts{padding:10px 8px}}
 @media (min-width:960px){.bsd{width:920px}.fam .elts{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.clp{position:relative}.clb{display:flex;align-items:center;gap:8px;min-width:150px;padding:6px 30px 6px 8px;position:relative;font-weight:600}.clb:after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.clb .ic,.clg .ic{background-color:transparent;border:0;flex:none}
+.clg{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(620px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)}.clg[hidden]{display:none}.clg.droite{left:auto;right:0}.clg button{display:flex;align-items:center;gap:7px;padding:6px 7px;text-align:left;font-size:14px;min-width:0}.clg button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.champ.grp{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}.champ.grp button{font-size:15px}
+.departs .mag{border-color:var(--gold)}@media (min-width:561px){.departs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1240px){.departs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.demande{display:grid;gap:16px;margin-top:12px}.demande h3{margin:0 0 8px;font-size:15px}.demande p.sub{margin:6px 0 0}.demande p.sub:empty{display:none}.demande .conts{margin:0}
+.objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}.obj{display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:10px;padding:6px 8px;min-width:0}.obj>span{display:flex;align-items:center;gap:6px;flex:1;min-width:0;font-size:14px;font-weight:600}.obj input{width:78px;padding:7px 8px}.obj .sic,.regle .sic,.verdict .sic{width:22px;height:22px}.objs select{min-height:46px;width:100%}.opts{display:flex;flex-wrap:wrap;gap:8px 20px}
+.verdict{list-style:none;margin:0;padding:0;display:grid;gap:6px}.verdict li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(120px,auto);gap:2px 14px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--surface2)}.verdict li>span:first-child{display:flex;align-items:center;gap:8px}.verdict li>.sub{text-align:right}.verdict p{grid-column:1/-1;margin:0;font-size:14px}.verdict .ok b,.verdict .ok .sub{color:var(--plus)}.verdict .non b,.verdict .non .sub{color:var(--minus)}
+.regles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 24px}.regle{display:grid;grid-template-columns:minmax(0,1fr) 40px 86px 40px;gap:6px;align-items:center}.regle>span{display:flex;align-items:center;gap:8px}.regle b{text-align:center;font-size:14px;color:var(--mute)}.regle.haut b{color:var(--plus)}.regle.bas b{color:var(--minus)}.regle .pas{width:40px;height:40px;padding:0;font-size:20px;line-height:1}
+.lance{margin-top:14px;align-items:center}.gardes{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px 24px}.garde{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:8px;align-items:center}.garde span .sub{display:block}.garde button{padding:7px 10px;font-size:13px}.garde button.on{border-color:var(--gold);color:var(--gold-text)}.garde.off>span b{text-decoration:line-through;opacity:.7}.refus{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.refus button{padding:5px 10px;font-size:13px}
+@media (max-width:560px){.clg{grid-template-columns:repeat(2,minmax(0,1fr));max-height:60vh;overflow-y:auto}.regles,.gardes{grid-template-columns:minmax(0,1fr)}.objs{grid-template-columns:minmax(0,1fr)}.verdict li{grid-template-columns:minmax(0,1fr) auto}.verdict li>.sub{grid-column:1/-1;text-align:left}}
+.mage .facts{grid-template-columns:repeat(5,minmax(0,1fr))}.mage .facts>div{padding-left:12px}
+@media (max-width:560px){.mage .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.7</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v3.8</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -1600,6 +1612,7 @@ function totaux(b, eq = b.eq) {
   if (b.par) for (const c of [10, 11, 12, 13, 14, 15]) T[c] = (T[c] || 0) + 100;
   for (const k in eq) { const o = EQ.m.get(eq[k]); if (o) ajoute(T, o.st, moy); }
   for (const [s, n] of nbSets(eq)) ajoute(T, bonusSet(s, n), moy);
+  for (const c of b.exo || []) T[c] = (T[c] || 0) + 1;   // exos de forgemagie
   const v = c => T[c] || 0, d = c => Math.trunc(v(c) / 10), plus = (c, x) => { if (x) T[c] = v(c) + x; };
   T[0] += v(11);
   plus(44, Math.max(0, v(10)) + Math.max(0, v(15)) + Math.max(0, v(13)) + Math.max(0, v(14)));
@@ -1613,7 +1626,7 @@ const atome = /([A-Za-z]{2})([<>=!~])(-?\d+)[^&|()]*/g;
 function condVal(b, T, eq, k, op, n) {
   let x;
   if (/^pk$/i.test(k)) { x = 0; for (const v of nbSets(eq).values()) x += v - 1; }
-  else if (k === "PL") x = b.lv; else if (k in COND) x = T[COND[k]] || 0; else return true;   // quêtes, alignement… : non vérifiables ici
+  else if (k === "PL") x = b.lv; else if (k === "PG") x = b.cl; else if (k in COND) x = T[COND[k]] || 0; else return true;   // quêtes, alignement… : non vérifiables ici
   return op === "<" ? x < +n : op === ">" ? x > +n : op === "=" ? x === +n : op === "!" ? x !== +n : true;
 }
 function condOk(b, o, T, eq) {
@@ -1636,7 +1649,7 @@ function soucis(b, T, eq = b.eq) {
   return r;
 }
 /* --- note d'un stuff selon ce que le joueur cherche --- */
-const BUTS = { deg: ["Dégâts", 1, .5], equi: ["Équilibré", .8, 1], tank: ["Résistant", .35, 2] };
+const BUTS = { deg: ["Dégâts", 1, .5, 1, 1], equi: ["Équilibré", .8, 1, 1, 1], tank: ["Résistant", .35, 2, 1, 1], soin: ["Soin", .4, .9, 6, 1], ent: ["Entrave", .5, .9, 1, 6] };   // nom, dégâts, défense, soins, retrait
 function note(T, g) {
   const v = c => T[c] || 0, els = g.el.length ? g.el : [1, 2, 3, 4], k = 1 / Math.sqrt(els.length), [, off, def] = BUTS[g.m];
   let o = 0, d = v(11) * .25 + v(121) * 6 + v(124) * 6 + (v(87) + v(85)) * .4 + (v(79) + v(78)) * .5 + (v(27) + v(28)) * .7;
@@ -1645,7 +1658,38 @@ function note(T, g) {
   for (const c of RES) d += Math.min(v(c), 50) * 3; for (const c of [58, 54, 55, 56, 57]) d += v(c) * .6;
   return o * off + d * def + plafond(T, 1) * 100 + plafond(T, 23) * 80 + plafond(T, 19) * 35 + v(26) * 6 + v(12) * .3 + v(48) * .1 + v(44) * .01;
 }
-const valeur = (b, eq) => { const T = totaux(b, eq); return note(T, b.g) - soucis(b, T, eq).length * 400; };
+/* dégâts réels des sorts de la classe, par PA et par élément : un point de caractéristique y vaut toujours 1 */
+const profils = new Map();
+function profil(b, e) {
+  const k = b.cl + "|" + b.lv + "|" + e; let p = profils.get(k); if (p) return p;
+  const l = []; for (const s of SORTS.get(b.cl).s.flat()) {
+    const g = gradeSort(s, b.lv); if (!g) continue; const ok = x => x[4] === 0 && x[3] !== 2 && (x[0] === e || x[0] === 5), n = g[8].filter(ok), c = g[4] ? g[9].filter(ok) : [], m = l => l.reduce((t, x) => t + (x[1] + x[2]) / 2, 0), pa = g[1] || 1;
+    if (n.length) l.push([m(n) / pa, n.length / pa, m(c.length ? c : n) / pa, (c.length || n.length) / pa, c.length ? g[4] : -1e3, g[3] > 1 ? 120 : 125]);
+  }
+  if (!l.length) l.push([10, 1 / 3, 12, 1 / 3, 10, 120]);
+  p = { l, n: l.reduce((t, x) => t + x[0], 0) / 100 }; profils.set(k, p); return p;
+}
+function frappe(T, b, e) {
+  const v = c => T[c] || 0, S = 1 + Math.max(0, v(EL_CAR[e]) + v(25)) / 100, D = v(EL_DO[e]) + v(16), p = profil(b, e); let s = 0;
+  for (const [n, ln, c, lc, cc, loin] of p.l) { const q = Math.min(1, Math.max(0, (cc + v(18)) / 100)); s += ((1 - q) * (n * S + ln * D) + q * (c * S + lc * (D + v(86)))) * (1 + v(loin) / 100); }
+  return s / p.n * (1 + v(123) / 100);
+}
+/* réglages du magicien, de -2 (pas besoin) à +2 (beaucoup) */
+const THEMES = { deg: ["Dégâts", 16], cri: ["Coups critiques", 18], vie: ["Vitalité", 11], res: ["Résistances", 87], soin: ["Soins", 49], mob: ["Tacle et fuite", 79], ret: ["Retrait PA et PM", 82], esq: ["Esquive PA et PM", 27], sag: ["Sagesse", 12], inv: ["Invocations", 26], pou: ["Dommages poussée", 84], pie: ["Pièges", 70], ini: ["Initiative", 44], pro: ["Prospection", 48] };
+const T_NIV = ["Pas besoin", "Moins", "Normal", "Plus", "Beaucoup"], T_MUL = [0, .4, 1, 2.2, 5], T_FORT = [0, .4, 1, 4, 14], T_LARGE = new Set(["deg", "vie", "res", "inv"]);   // les petites caractéristiques ont besoin d'un coup de pouce plus fort
+/* ce que le joueur a demandé : chaque manque coûte bien plus que tout le reste */
+function manques(T, v) { let s = 0; for (const c in v) { const veut = Math.min(v[c], MAXI[c] ?? Infinity), m = veut - (T[c] || 0); if (m > 0) s += c === "1" || c === "23" ? m * 1500 : c === "19" ? m * 900 : 400 + 4000 * m / veut; } return s; }
+function noteB(T, b) {
+  const g = b.g, v = c => T[c] || 0; if (g.seul !== undefined) return plafond(T, g.seul) * 1000 + v(11) * .001;
+  const [, off, def, soi, ent] = BUTS[g.m], P = g.p || {}, V = g.v || {}, m = k => (T_LARGE.has(k) ? T_MUL : T_FORT)[(P[k] || 0) + 2], els = g.el.length ? g.el : [1, 2, 3, 4], k = 1 / Math.sqrt(els.length);
+  let s = 0; for (const e of els) s += frappe(T, b, e); s *= k * off * m("deg");
+  s += Math.min(v(18), 90) * [-1.5, -.5, 0, 3, 8][(P.cri || 0) + 2] + v(49) * .4 * soi * m("soin") + (v(82) + v(83)) * .4 * ent * m("ret") + v(84) * .3 * m("pou") + (v(70) + v(69) * .5) * m("pie") + v(12) * .3 * m("sag") + v(48) * .1 * m("pro") + v(26) * 6 * m("inv") + v(44) * [0, 0, .01, .06, .2][(P.ini || 0) + 2];
+  let d = (v(121) + v(124)) * 6 + (v(87) + v(85)) * .4; for (const c of RES) d += Math.min(v(c), 50) * 3; for (const c of [58, 54, 55, 56, 57]) d += v(c) * .6;
+  s += def * (d * m("res") + v(11) * .25 * m("vie") + (v(27) + v(28)) * .7 * m("esq") + (v(79) + v(78)) * .5 * m("mob"));
+  for (const [c, w] of [[1, 100], [23, 80], [19, 35]]) { const x = plafond(T, c), veut = V[c] ?? Infinity; s += Math.min(x, veut) * w + Math.max(0, x - veut) * w * .3; }   // au-delà de ce qui est demandé, le surplus compte peu
+  return s - manques(T, V);
+}
+const valeur = (b, eq) => { const T = totaux(b, eq); return noteB(T, b) - soucis(b, T, eq).length * (b.g.seul !== undefined ? 1e8 : 5e4); };
 const deja = (eq, o, k) => Object.entries(eq).some(([x, id]) => x !== k && (id === o.id || (o.t === 217 && EQ.m.get(id)?.t === 217)));   // pas deux fois le même objet, une seule prysmaradite
 function pose(eq, k, id) { const n = { ...eq }; if (id) n[k] = id; else delete n[k]; return n; }
 /* objets possibles pour une case, du plus utile au moins utile, bonus de panoplie compris */
@@ -1681,6 +1725,105 @@ function remplir(b) {
   for (const x of p.slice(0, 3)) for (const y of panos(b, x.eq).slice(0, 2)) dep.push(y.eq);
   let best = null; for (const e of dep) { const f = finir(e), v = valeur(b, f); if (!best || v > best.v) best = { f, v }; }
   return best.f;
+}
+/* --- le magicien : cherche le meilleur stuff pour une demande --- */
+/* place les points de caractéristiques là où ils rapportent le plus */
+function repartir(b, eq) {
+  const els = b.g.el.length ? b.g.el : [1, 2, 3, 4], cars = [...new Set([...els.map(e => EL_CAR[e]), 11, ...((b.g.p?.sag || 0) > 0 || b.g.v?.[12] ? [12] : []), ...[10, 13, 14, 15].filter(c => b.g.v?.[c])])], W = { ...b, c: {} };
+  let reste = ptsTotal(b.lv);
+  while (reste > 0) {
+    const pas = Math.min(12, reste); let best = null; const v0 = valeur(W, eq);
+    for (const c of cars) { const a = W.c[c] || 0, n = maxPts(c, coutPts(c, a) + pas) - a; if (n < 1) continue; const x = { ...W, c: { ...W.c, [c]: a + n } }, prix = coutPts(c, a + n) - coutPts(c, a), g = (valeur(x, eq) - v0) / prix; if (!best || g > best.g) best = { g, x, prix }; }
+    if (!best) break; W.c = best.x.c; reste -= best.prix;
+  }
+  return W.c;
+}
+const souffle = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });   // rend la main à la page sans être ralenti en arrière-plan
+/* le plus haut total possible pour les caractéristiques voulues (w : caractéristique → poids) : on compare toutes les façons
+   d'assembler des morceaux de panoplies (cases occupées = bits), le reste étant rempli par le meilleur objet seul */
+const CASES10 = CASES.map(c => c[0]).filter(k => caseGroupe[k] !== "dof");
+function bati(b, w, dispo, garde) {
+  const moy = b.j === "moy", val = st => st.reduce((s, [c, lo, hi = lo]) => s + (w[c] || 0) * (moy ? Math.round((lo + hi) / 2) : hi), 0), bit = Object.fromEntries(CASES10.map((k, i) => [k, 1 << i])), pris = CASES10.reduce((m, k) => m | (garde[k] ? bit[k] : 0), 0);
+  const top = {}; for (const g in EQ.g) top[g] = EQ.g[g].filter(o => dispo(o) && val(o.st) > 0).sort((x, y) => val(y.st) - val(x.st) || (x.cr ? 1 : 0) - (y.cr ? 1 : 0) || y.level - x.level).slice(0, 14);
+  const F = new Float64Array(1024), seul = CASES10.map(k => { const o = top[caseGroupe[k]]?.[k === "an2" ? 1 : 0]; return o ? val(o.st) : 0; }); for (let m = 1; m < 1024; m++) for (let i = 0; i < 10; i++) if (m >> i & 1) F[m] += seul[i];
+  const sets = []; for (const s of EQ.sets.values()) {
+    if (!s.b.some(x => x && val(x) > 0)) continue; const its = s.it.filter(o => o.g !== "dof" && dispo(o)); if (its.length < 2) continue;
+    const opt = new Map(), va = (i, m, v, ids) => {
+      if (i === its.length) { if (ids.length > 1) { const t = v + val(bonusSet(s.id, ids.length)) - F[m]; if (t > .001 && t > (opt.get(m)?.t || 0)) opt.set(m, { m, t, ids }); } return; }
+      va(i + 1, m, v, ids); for (const k of its[i].g === "ann" ? ["an1", "an2"] : [its[i].g]) if (!((m | pris) & bit[k])) va(i + 1, m | bit[k], v + val(its[i].st), [...ids, its[i].id]);
+    };
+    va(0, 0, 0, []); if (opt.size) sets.push([...opt.values()].sort((x, y) => y.t - x.t).slice(0, 120));
+  }
+  sets.sort((x, y) => y[0].t - x[0].t); let dp = new Map([[0, { t: 0, ids: [] }]]);
+  for (const o of sets.slice(0, 40)) { const n = new Map(dp); for (const [m, x] of dp) for (const y of o) if (!(m & y.m) && x.t + y.t > (n.get(m | y.m)?.t || 0) + 1e-9) n.set(m | y.m, { t: x.t + y.t, ids: [...x.ids, ...y.ids] }); dp = n; }
+  let best = { t: -1 }; for (const x of dp.values()) if (x.t > best.t) best = x;
+  const eq = { ...garde }, met = o => { if (deja(eq, o)) return; const c = CASES.find(c => c[2] === o.g && !eq[c[0]]); if (c && !(c[0] === "bou" && EQ.m.get(eq.arm)?.w[4]) && !(c[0] === "arm" && o.w[4] && eq.bou)) eq[c[0]] = o.id; };
+  for (const i of best.ids) met(EQ.m.get(i)); for (const g in top) for (const o of top[g]) met(o); return eq;
+}
+async function fabrique(b, { ms = 3000, points = true, dire = () => {} } = {}) {
+  const garde = {}; for (const k of b.loc || []) if (b.eq[k]) garde[k] = b.eq[k];
+  const W = { ...b, eq: garde }, ban = new Set(b.ban || []); if (b.g.prix) for (const i of EQ.m.keys()) if (items.has(i) && price(i) > b.g.prix) ban.add(i);
+  const libres = CASES.map(c => c[0]).filter(k => !garde[k]), t0 = performance.now(), tps = () => performance.now() - t0;
+  if (!libres.length) return { eq: garde, c: points ? repartir(W, garde) : b.c };
+  let graine = 7; const alea = n => { graine = graine * 1103515245 + 12345 & 0x7fffffff; return (graine >> 8) % n; };
+  const dispo = o => o.level <= b.lv && !ban.has(o.id), cibles = b.g.seul !== undefined ? [b.g.seul] : Object.keys(b.g.v || {}).map(Number);
+  let pool = {};
+  const pools = eq => { for (const g in EQ.g) { const k = libres.find(k => caseGroupe[k] === g); if (!k) continue; const l = EQ.g[g].filter(dispo), s = new Set(propose(W, k, pose(eq, k, 0), l).slice(0, g === "dof" ? 40 : 28).map(x => x.o)); for (const c of cibles) for (const o of l.filter(o => objVal(o, c) > 0).sort((x, y) => objVal(y, c) - objVal(x, c) || y.level - x.level).slice(0, 8)) s.add(o); pool[g] = [...s]; } };
+  const cand = (k, eq) => { const g = caseGroupe[k], s = new Set(pool[g]); for (const id of nbSets(eq).keys()) for (const o of EQ.sets.get(id).it) if (o.g === g && dispo(o)) s.add(o); return s; };
+  const finir = eq => {
+    let v = valeur(W, eq);
+    for (let tour = 0; tour < 4; tour++) {
+      let bouge = false; const d = alea(libres.length);
+      for (let i = 0; i < libres.length; i++) {
+        const k = libres[(i + d) % libres.length]; let mieux = null;
+        if (eq[k]) { const e = pose(eq, k, 0), x = valeur(W, e); if (x > v + .01) { v = x; mieux = e; } }
+        for (const o of cand(k, eq)) if (o.id !== eq[k] && !deja(eq, o, k)) { const e = pose(eq, k, o.id), x = valeur(W, e); if (x > v + .01) { v = x; mieux = e; } }
+        if (mieux) { eq = mieux; bouge = true; }
+      }
+      if (!bouge) break;
+    }
+    return { eq, v };
+  };
+  pools(garde); let best = finir(garde); if (points) W.c = repartir(W, best.eq); pools(best.eq); best = finir(best.eq);
+  const voir = x => { if (x.v > best.v + .01) best = x; };
+  const act = { ...garde }; for (const k of libres) { const o = EQ.m.get(b.eq[k]); if (o && dispo(o)) act[k] = o.id; } voir(finir(act));   // le stuff actuel sert aussi de départ
+  for (const c of cibles) { voir(finir(bati(b, { [c]: 1 }, dispo, garde))); await souffle(); }
+  if (cibles.length > 1) voir(finir(bati(b, Object.fromEntries(cibles.map(c => [c, 1 / Math.max(1, b.g.v[c])])), dispo, garde)));
+  /* départs : les meilleures panoplies, seules puis deux par deux */
+  const ps = panos(W, garde).filter(p => p.mis.every(dispo)), tete = ps.slice(0, 14), suite = ps.slice(0, 45); for (const c of cibles) for (const p of ps.filter(p => bonusSet(p.s.id, p.n).some(x => x[0] === c && x[1] > 0)).slice(0, 8)) if (!suite.includes(p)) suite.push(p);
+  let pause = performance.now(); const respire = async () => { if (performance.now() - pause > 40) { dire(Math.min(99, Math.round(tps() / ms * 100))); await souffle(); pause = performance.now(); } };
+  for (const p of tete) { if (tps() > ms * .5) break; voir(finir(p.eq)); await respire(); }
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8 && ps[j]; j++) { if (tps() > ms * .5) break; const q = posePano(ps[i].eq, ps[j].s, b.lv); if (q.mis.length > 1 && q.mis.every(dispo)) voir(finir(q.eq)); await respire(); }
+  if (points) { W.c = repartir(W, best.eq); pools(best.eq); best = finir(best.eq); }
+  /* puis on secoue le meilleur : on retire des objets ou on glisse une panoplie, et on recomplète */
+  let mi = false;
+  while (tps() < ms) {
+    let e = { ...best.eq };
+    if (suite.length && alea(2)) {
+      const p = suite[alea(suite.length)], n = 2 + alea(Math.max(1, p.s.it.length - 1)), l = p.s.it.filter(dispo).sort(() => alea(3) - 1).slice(0, n);
+      for (const o of l) { if (deja(e, o)) continue; const ks = libres.filter(k => caseGroupe[k] === o.g); if (ks.length) e[ks[alea(ks.length)]] = o.id; }
+    } else for (let i = 2 + alea(4); i > 0; i--) delete e[libres[alea(libres.length)]];
+    voir(finir(e)); await respire();
+    if (!mi && points && tps() > ms * .75) { mi = true; W.c = repartir(W, best.eq); best = finir(best.eq); }
+  }
+  if (points) for (let i = 0; i < 2; i++) { W.c = repartir(W, best.eq); best = finir(best.eq); }
+  return { eq: best.eq, c: W.c };
+}
+/* élément qui frappe le plus fort pour cette classe, quand le joueur n'en choisit pas */
+async function elementAuto(b, dire) {
+  let best = null; for (const e of [1, 2, 3, 4]) {
+    const x = { ...b, g: { ...b.g, el: [e] } }; const l = SORTS.get(b.cl).s.flat().map(s => gradeSort(s, b.lv)).filter(g => g && g[8].some(l => l[4] === 0 && l[3] !== 2 && (l[0] === e || l[0] === 5))); if (!l.length) continue;
+    const r = await fabrique(x, { ms: 300 }), T = totaux({ ...x, ...r }), m = l.map(g => calcSort({ ...g, 8: g[8].filter(l => l[0] === e || l[0] === 5), 9: g[9].filter(l => l[0] === e || l[0] === 5) }, T).parPa).sort((x, y) => y - x).slice(0, 5), v = m.reduce((s, x) => s + x, 0) / 5; if (!best || v > best.v) best = { e, v };
+  }
+  return best ? best.e : 1;
+}
+/* demande complète : élément, stuff, puis le maximum possible pour ce qui n'est pas atteint */
+async function magie(b, dire = () => {}) {
+  b = { ...b, g: { ...b.g } }; let auto = 0;
+  if (!b.g.el.length) { dire("Le magicien choisit ton élément…"); auto = await elementAuto(b); b.g.el = [auto]; }
+  const r = await fabrique(b, { points: b.pts !== false, dire: p => dire(`Le magicien essaie des milliers de combinaisons… ${p} %`) }), T = totaux({ ...b, ...r }), mx = {};
+  for (const c in b.g.v || {}) if (plafond(T, c) < b.g.v[c]) { dire(`Je cherche le maximum possible : ${CAR[c]}…`); const q = await fabrique({ ...b, g: { ...b.g, seul: +c } }, { ms: 700, points: b.pts !== false }); mx[c] = Math.max(plafond(totaux({ ...b, ...q }), c), plafond(T, c)); }
+  return { eq: r.eq, c: r.c, el: b.g.el, auto, mx: { lv: b.lv, m: mx } };
 }
 /* --- dégâts --- */
 const gradeSort = (s, lv) => { let g = null; for (const x of s[3]) if (x[0] <= lv) g = x; return g; };
@@ -1773,7 +1916,7 @@ async function lireImage(blob, dire) {
   return { ids: [...ids], out: [], cl: 0 };
 }
 /* ---------- stuffs : les écrans ---------- */
-let stuffPaste = null, bsOnglet = "equip", bsTri = "moy", bsMsg = "", bsMode = "";
+let dm = null, dmOuvert = { v: false }, stuffPaste = null, bsOnglet = "equip", bsTri = "moy", bsMsg = "", bsMode = "";
 document.addEventListener("paste", e => {
   if (curRoute !== "stuff" || !stuffPaste || (e.target.matches?.("input,textarea") && e.target.id !== "colle")) return;
   const f = [...(e.clipboardData.files || [])].find(f => f.type.startsWith("image/"));
@@ -1803,11 +1946,43 @@ const eqIcon = (o, size) => (items.get(o.id)?.pos ?? -1) >= 0 || o.pos < 0 ? ico
 const CL_ORDRE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21];
 const clIcon = (id, size) => planche("img/classes.webp", CL_ORDRE.indexOf(id), 20, 20, size);
 const nomStuff = b => b.n || `${SORTS.get(b.cl).n} niveau ${b.lv}`;
-const avecLogo = (n, c) => { if ([121, 124].includes(c)) return n; n.prepend(statIcon("1 " + ([120, 123, 125].includes(c) ? "Dommages" : CAR[c]))); n.classList.add("logo"); return n; }   // pas de logo dans le jeu pour ces deux résistances;
+const avecLogo = (n, c) => { if ([121, 124].includes(c)) return n; n.prepend(statIcon("1 " + ([120, 123, 125].includes(c) ? "Dommages" : CAR[c]))); n.classList.add("logo"); return n; }   // pas de logo dans le jeu pour ces deux résistances
 const plur =(n, s, p = s + "s") => `${n} ${n > 1 ? p : s}`;
 const bouton = (textContent, onclick, className = "") => { const b = el("button", { type: "button", textContent, className }); b.onclick = onclick; return b; };
 const segs = (liste, val, choisir, nom) => { const s = el("div", { className: "seg" }, ...liste.map(([k, t]) => { const b = bouton(t, () => choisir(k), k === val ? "on" : ""); b.setAttribute("aria-pressed", k === val); return b; })); s.setAttribute("role", "group"); s.setAttribute("aria-label", nom); return s; };
-const clSelect = (val, choisir) => { const s = el("select", {}, ...[...SORTS.values()].map(c => el("option", { value: c.id, textContent: c.n }))); s.value = val; s.onchange = () => choisir(+s.value); return s; };
+/* choix de la classe, avec le logo devant chaque nom */
+function clSelect(val, choisir, id = "") {
+  const b = bouton("", () => ouvrir(g.hidden), "clb"), g = el("div", { className: "clg", hidden: true }), z = el("div", { className: "clp" }, b, g);
+  b.id = id; b.append(clIcon(val, 28), el("span", { textContent: SORTS.get(val).n })); b.setAttribute("aria-expanded", false); b.setAttribute("aria-label", "Classe : " + SORTS.get(val).n);
+  const dehors = e => { if (!z.isConnected || !z.contains(e.target)) ouvrir(false); };
+  function ouvrir(o) { g.hidden = !o; b.setAttribute("aria-expanded", o); document[o ? "addEventListener" : "removeEventListener"]("pointerdown", dehors, true); if (o) { g.style.left = 0; g.style.left = -Math.max(0, g.getBoundingClientRect().right - document.documentElement.clientWidth + 10) + "px"; (g.querySelector(".on") || g.firstChild).focus(); } }
+  g.append(...[...SORTS.values()].sort((x, y) => x.n.localeCompare(y.n, "fr")).map(c => { const x = bouton("", () => { ouvrir(false); if (c.id !== val) choisir(c.id); else b.focus(); }, c.id === val ? "on" : ""); x.append(clIcon(c.id, 28), el("span", { textContent: c.n })); x.setAttribute("aria-pressed", c.id === val); return x; }));
+  z.onkeydown = e => { if (e.key === "Escape" && !g.hidden) { ouvrir(false); b.focus(); } };
+  return z;
+}
+const clChamp = z => el("div", { className: "champ grp" }, el("span", { textContent: "Classe" }), z);
+/* redessine sans perdre la place au clavier */
+function garderFocus(box, f) { const q = "button,input,select,summary", i = [...box.querySelectorAll(q)].indexOf(document.activeElement); f(); if (i >= 0) box.querySelectorAll(q)[i]?.focus({ preventScroll: true }); }
+/* --- la demande faite au magicien : même formulaire à la création et dans l'onglet Magicien --- */
+const OBJ_BASE = [1, 23, 19, 18, 11];
+const choixEls = (g, chg) => el("div", { className: "elts" }, ...[1, 2, 3, 4].map(e => { const on = g.el.includes(e), x = bouton(ELS[e], () => chg(b => { b.g.el = on ? b.g.el.filter(y => y !== e) : [...b.g.el, e]; }), "e" + e + (on ? " on" : "")); x.setAttribute("aria-pressed", on); return avecLogo(x, EL_CAR[e]); }));
+function demande(b, chg, ouvert) {   // chg(f, sansRedessiner)
+  const V = b.g.v || {}, pose = (c, n) => b => { b.g.v = { ...b.g.v }; if (n > 0) b.g.v[c] = n; else delete b.g.v[c]; };
+  const champ = c => { const i = el("input", { type: "number", min: 0, value: V[c] || "", placeholder: "Libre", inputMode: "numeric" }); i.setAttribute("aria-label", "Minimum voulu : " + CAR[c]); i.onchange = () => { const n = Math.max(0, Math.floor(+i.value) || 0); i.value = n || ""; chg(pose(c, n), true); };
+    return el("div", { className: "obj" }, el("span", {}, statIcon("1 " + CAR[c]), CAR[c] + (CAR_PCT.has(c) ? " %" : "")), i, OBJ_BASE.includes(c) ? "" : (() => { const x = bouton("×", () => chg(pose(c, 0)), "croix"); x.setAttribute("aria-label", "Retirer l'objectif " + CAR[c]); return x; })()); };
+  const plus = el("select", {}, el("option", { value: "", textContent: "Ajouter un objectif…" }), ...C_FAMILLES.map(([n, l]) => el("optgroup", { label: n }, ...l.filter(([c]) => !OBJ_BASE.includes(c) && !V[c]).map(([c]) => el("option", { value: c, textContent: CAR[c] })))));
+  plus.setAttribute("aria-label", "Ajouter un objectif"); plus.onchange = () => { const c = +plus.value; if (c) chg(pose(c, CAR_PCT.has(c) || [26, 82, 83, 27, 28].includes(c) ? 1 : c === 12 || c === 25 || (c >= 10 && c <= 15) ? 100 : 10)); };
+  const coche = (t, on, f) => { const i = el("input", { type: "checkbox", checked: on }); i.onchange = () => chg(b => f(b, i.checked), true); return el("label", { className: "chk" }, i, " " + t); };
+  const prix = el("input", { type: "number", min: 0, value: b.g.prix || "", placeholder: "Libre" }); prix.onchange = () => chg(b => { b.g.prix = Math.max(0, +prix.value || 0); }, true);
+  const dt = el("details", { className: "conts", open: ouvert.v }, el("summary", { textContent: "Options : parchemins, forgemagie, prix" }), el("div", { className: "opts" }, coche("Parchemins : +100 partout", b.par, (b, v) => { b.par = v; }),
+      ...[[1, "PA"], [23, "PM"], [19, "PO"]].map(([c, n]) => coche(`Forgemagie : +1 ${n}`, (b.exo || []).includes(c), (b, v) => { b.exo = (b.exo || []).filter(x => x !== c); if (v) b.exo.push(c); }))),
+    el("div", { className: "ctl", style: "margin:10px 0 0" }, el("label", {}, "Prix maximum par objet", prix), el("div", { className: "champ grp" }, el("span", { textContent: "Jets des objets" }), segs([["max", "Parfaits"], ["moy", "Moyens"]], b.j, k => chg(b => { b.j = k; }), "Jets des objets"))), el("p", { className: "sub", style: "margin:8px 0 0", textContent: "Les objets sans prix connu ne sont pas écartés par le prix maximum." }));
+  dt.ontoggle = () => { ouvert.v = dt.open; };
+  return el("div", { className: "demande" },
+    el("div", { className: "bloc" }, el("h3", { textContent: "Éléments" }), choixEls(b.g, chg), el("p", { className: "sub", textContent: b.g.el.length ? "" : "Aucun choisi : le magicien prend celui qui frappe le plus fort avec ta classe." })),
+    el("div", { className: "bloc" }, el("h3", { textContent: "Style" }), segs(Object.entries(BUTS).map(([k, v]) => [k, v[0]]), b.g.m, k => chg(b => { b.g.m = k; }), "Style du stuff")),
+    el("div", { className: "bloc" }, el("h3", { textContent: "Je veux au moins" }), el("div", { className: "objs" }, ...[...OBJ_BASE, ...CAR_ORDRE.filter(c => !OBJ_BASE.includes(c) && V[c])].map(champ), plus), el("p", { className: "sub", textContent: "Rien n'est obligatoire. Ce que tu laisses libre passe après le reste. PA et PM : total du personnage." })), dt);
+}
 const nivInput = (val, choisir) => { const i = el("input", { type: "number", min: 1, max: 200, value: val }); i.onchange = () => choisir(clampLv(+i.value, val)); return i; };
 /* différence de caractéristiques entre deux totaux, les plus parlantes d'abord */
 function diffTags(A, B, g, max = 9) {
@@ -1837,7 +2012,8 @@ function ancienStuff() {
 /* --- liste et création --- */
 function stuffListe(perdu) {
   const box = el("div");
-  let lus = null, cl = 8, lv = 200, etat = perdu ? "Ce stuff n'existe plus." : "", clOk = false;
+  const der = [...prefs.stuffs].sort((a, b) => b.t - a.t)[0]; dm ||= { cl: der?.cl || 8, lv: der?.lv || 200, eq: {}, c: {}, par: false, exo: [], j: "max", g: { el: [], m: "deg", v: {}, p: {} } };
+  let lus = null, cl = der?.cl || 8, lv = 200, calcul = false, etat = perdu ? "Ce stuff n'existe plus." : "", clOk = false;
   const dire = t => { etat = t; const n = $("#bsetat"); if (n) n.textContent = t; };
   const mode = m => { bsMode = m; lus = null; etat = ""; draw(); (m === "colle" ? $("#colle") : m === "image" ? $("#bsimg") : $("#bscl"))?.focus({ preventScroll: true }); };
   const recu = r => {
@@ -1861,12 +2037,26 @@ function stuffListe(perdu) {
     if (prefs.stuffs.length >= STU_MAX) { dire(`Tu as déjà ${STU_MAX} stuffs : supprime-en un avant d'en créer un autre.`); return; }
     const b = neufStuff({ cl, lv, ...(lus ? ranger(lus.ids) : {}) }); bsMode = ""; bsOnglet = "equip"; location.hash = "#stuff-" + b.id;
   };
+  const fabriquer = async () => {
+    if (calcul) return; if (prefs.stuffs.length >= STU_MAX) { dire(`Tu as déjà ${STU_MAX} stuffs : supprime-en un avant d'en créer un autre.`); return; }
+    calcul = true; draw(); const d = JSON.parse(JSON.stringify(dm));
+    try {
+      const r = await magie(d, dire); if (!box.isConnected || !calcul) return;
+      const b = neufStuff({ ...d, eq: r.eq, c: r.c, g: { ...d.g, el: r.el }, mg: { auto: r.auto, ...r.mx } }); bsMode = ""; bsOnglet = "mage"; dm = null; location.hash = "#stuff-" + b.id;
+    } catch (e) { calcul = false; if (box.isConnected) { draw(); dire("Le magicien n'a pas réussi : " + (e.message || e)); } }
+  };
   const objet = ([i, n]) => {
     const o = EQ.m.get(i) || items.get(i), x = bouton("×", () => { lus.ids = lus.ids.filter(z => z[0] !== i); draw(); }, "croix"); x.setAttribute("aria-label", "Retirer " + o.name);
     return el("li", {}, EQ.m.has(i) ? eqIcon(o, 36) : icon(i, 36), el("span", {}, (n > 1 ? n + " × " : "") + o.name, el("span", { className: "sub", textContent: " niv. " + o.level })), x);
   };
   function panneau() {
     if (!bsMode) return "";
+    if (bsMode === "magie") {
+      const chg = (f, garde) => { f(dm); if (!garde) garderFocus(box, draw); }, go = bouton(calcul ? "Le magicien travaille…" : "Fabriquer mon stuff", fabriquer, "main"); go.disabled = calcul;
+      const s = el("section", { className: "panel colle", style: "margin-top:14px" }, el("div", { className: "ctl", style: "margin:0 0 4px" }, clChamp(clSelect(dm.cl, v => chg(b => { b.cl = v; }), "bscl")), el("label", {}, "Niveau", nivInput(dm.lv, v => chg(b => { b.lv = v; })))), demande(dm, chg, dmOuvert),
+        el("div", { className: "acts", style: "margin-top:14px" }, go), el("p", { className: "sub", id: "bsetat", role: "status", style: "margin:10px 0 0;min-height:20px", textContent: etat }));
+      if (calcul) s.querySelectorAll("input,select,button").forEach(x => { x.disabled = true; }); return s;
+    }
     const zone = [];
     if (bsMode === "colle") {
       const z = el("textarea", { id: "colle", rows: 2, placeholder: "Colle ici (Ctrl V)", autocomplete: "off", spellcheck: false }); z.setAttribute("aria-label", "Zone où coller la page DofusBook"); z.oninput = () => { if (z.value.trim()) stuffPaste("", z.value); };
@@ -1876,15 +2066,15 @@ function stuffListe(perdu) {
       const f = el("input", { type: "file", accept: "image/*", id: "bsimg" }); f.onchange = () => { if (f.files[0]) image(f.files[0]); };
       zone.push(el("p", { style: "margin:0 0 10px", textContent: "Colle ta capture ici avec Ctrl V, ou choisis le fichier. Les noms des objets doivent être écrits dans l'image. Tu peux en ajouter plusieurs à la suite." }), el("label", { className: "champ" }, "Image", f));
     }
-    const c = clSelect(cl, v => { cl = v; clOk = true; draw(); }); c.id = "bscl"; const pret = bsMode === "zero" || lus;
+    const c = clSelect(cl, v => { cl = v; clOk = true; draw(); }, "bscl"), pret = bsMode === "zero" || lus;
     return el("section", { className: "panel colle", style: "margin-top:14px" }, ...zone, el("p", { className: "sub", id: "bsetat", role: "status", style: "margin:10px 0 0", textContent: etat }),
       lus ? el("div", {}, el("h2", { textContent: plur(lus.ids.length, "objet reconnu", "objets reconnus") }), el("p", { className: "sub", textContent: "Retire ceux qui n'ont rien à faire là." }), el("ul", { className: "reconnus" }, ...lus.ids.map(objet)), lus.out.length ? el("p", { className: "old", textContent: "Pas trouvé : " + lus.out.join(", ") }) : "") : "",
-      pret ? el("div", { className: "ctl", style: "margin:12px 0 0" }, el("label", {}, "Classe", c), el("label", {}, "Niveau", nivInput(lv, v => { lv = v; draw(); })), bouton("Créer le stuff", creer, "main")) : "");
+      pret ? el("div", { className: "ctl", style: "margin:12px 0 0" }, clChamp(c), el("label", {}, "Niveau", nivInput(lv, v => { lv = v; draw(); })), bouton("Créer le stuff", creer, "main")) : "");
   }
   function draw() {
     const l = [...prefs.stuffs].sort((a, b) => b.t - a.t);
-    box.replaceChildren(el("div", { className: "departs" }, ...[["zero", "Partir de zéro", "Tu choisis chaque objet"], ["colle", "Copier depuis DofusBook", "Ctrl A, Ctrl C, Ctrl V"], ["image", "Capture d'écran", "Les noms des objets sont lus"]].map(([k, t, s]) => {
-        const x = bouton("", () => mode(bsMode === k ? "" : k), bsMode === k ? "on" : ""); x.setAttribute("aria-expanded", bsMode === k); x.append(el("b", { textContent: t }), el("span", { textContent: s })); return x; })),
+    box.replaceChildren(el("div", { className: "departs" }, ...[["zero", "Partir de zéro", "Tu choisis chaque objet"], ["colle", "Copier depuis DofusBook", "Ctrl A, Ctrl C, Ctrl V"], ["image", "Capture d'écran", "Les noms des objets sont lus"], ["magie", "Baguette magique", "Dis ce que tu veux, le site fabrique le stuff"]].map(([k, t, s]) => {
+        const x = bouton("", () => mode(bsMode === k ? "" : k), (bsMode === k ? "on" : "") + (k === "magie" ? " mag" : "")); x.disabled = calcul; x.setAttribute("aria-expanded", bsMode === k); x.append(el("b", { textContent: t }), el("span", { textContent: s })); return x; })),
       panneau(), !bsMode && etat ? el("p", { className: "old", textContent: etat }) : "",
       el("h2", { style: "margin:26px 0 10px", textContent: "Mes stuffs" }),
       l.length ? el("div", { className: "stuffs" }, ...l.map(b => {
@@ -1899,7 +2089,7 @@ function stuffListe(perdu) {
 /* --- éditeur --- */
 function stuffEdit(id) {
   const box = el("div"), B = () => prefs.stuffs.find(x => x.id === id), $msg = el("p", { className: "sub", role: "status", id: "bsmsg", style: "min-height:20px;margin:8px 0" });
-  let sup = false;
+  let sup = false, calcul = false, avant = null;
   const maj = (f, msg = "") => { const b = B(); if (!b) return; f(b); saveStuffs(b); bsMsg = msg; const y = scrollY; draw(); scrollTo(0, y); };
   const mettre = (k, i, msg) => maj(b => { b.eq = pose(b.eq, k, i); }, msg);
   function draw() {
@@ -1907,10 +2097,10 @@ function stuffEdit(id) {
     const T = totaux(b), nom = el("input", { value: b.n, maxLength: 40, placeholder: nomStuff(b) }); nom.onchange = () => maj(b => { b.n = nom.value.trim(); });
     const del = bouton(sup ? "Vraiment supprimer ?" : "Supprimer", () => { if (!sup) { sup = true; draw(); return; } prefs.stuffs = prefs.stuffs.filter(x => x.id !== id); saveStuffs(); location.hash = "#stuff"; });
     $msg.textContent = bsMsg;
-    box.replaceChildren(el("div", { className: "ctl bstete" }, clIcon(b.cl, 48), el("label", { className: "large" }, "Nom", nom), el("label", {}, "Classe", clSelect(b.cl, v => maj(b => { b.cl = v; }))), el("label", {}, "Niveau", nivInput(b.lv, v => maj(b => { b.lv = v; }))),
+    box.replaceChildren(el("div", { className: "ctl bstete" }, clIcon(b.cl, 48), el("label", { className: "large" }, "Nom", nom), clChamp(clSelect(b.cl, v => maj(b => { b.cl = v; }))), el("label", {}, "Niveau", nivInput(b.lv, v => maj(b => { b.lv = v; }))),
         bouton("Dupliquer", () => { if (prefs.stuffs.length >= STU_MAX) { $msg.textContent = `Maximum ${STU_MAX} stuffs.`; return; } const { id: _, ...x } = JSON.parse(JSON.stringify(B())), n = neufStuff({ ...x, n: (nomStuff(b) + " (copie)").slice(0, 40) }); location.hash = "#stuff-" + n.id; }), del),
-      segs([["equip", "Équipement"], ["sorts", "Sorts"], ["idees", "Suggestions"], ["craft", "Craft"]], bsOnglet, k => { bsOnglet = k; bsMsg = ""; draw(); }, "Partie du stuff"), $msg,
-      ({ equip: ongEquip, sorts: ongSorts, idees: ongIdees, craft: ongCraft })[bsOnglet](b, T));
+      segs([["equip", "Équipement"], ["sorts", "Sorts"], ["mage", "Magicien"], ["idees", "Suggestions"], ["craft", "Craft"]], bsOnglet, k => { bsOnglet = k; bsMsg = ""; draw(); }, "Partie du stuff"), $msg,
+      ({ equip: ongEquip, sorts: ongSorts, mage: ongMage, idees: ongIdees, craft: ongCraft })[bsOnglet](b, T));
   }
   /* équipement, points, totaux */
   function ongEquip(b, T) {
@@ -1936,7 +2126,7 @@ function stuffEdit(id) {
         el("section", { className: "panel" }, el("h2", { textContent: "Points de caractéristiques" }), el("p", { className: reste < 0 ? "old" : "sub", textContent: reste < 0 ? `${plur(-reste, "point")} de trop pour le niveau ${b.lv}` : `${plur(reste, "point")} à placer sur ${tot}` }), ...[11, 12, 10, 15, 13, 14].map(pts),
           el("div", { className: "acts", style: "margin-top:10px" }, el("label", { className: "chk" }, par, " Parchemins : +100 partout"), pris ? bouton("Remettre à zéro", () => maj(b => { b.c = {}; })) : ""))),
       el("div", {}, el("section", { className: "panel" }, el("div", { className: "facts", style: "margin-bottom:12px" }, ...[["PV", T[0]], ["PA", plafond(T, 1)], ["PM", plafond(T, 23)]].map(([t, v]) => el("div", {}, el("b", { textContent: num(v) }), el("span", { textContent: t })))),
-          segs([["max", "Jets parfaits"], ["moy", "Jets moyens"]], b.j, k => maj(b => { b.j = k; }), "Jets des objets"),
+          b.exo?.length ? el("p", { className: "sub", textContent: "Forgemagie comprise : " + b.exo.map(c => "+1 " + CAR[c]).join(", ") }) : "", segs([["max", "Jets parfaits"], ["moy", "Jets moyens"]], b.j, k => maj(b => { b.j = k; }), "Jets des objets"),
           groupe("Principales", [19, 18, 26, 11, 12, 10, 15, 13, 14, 25], true), groupe("Dommages", [16, 88, 89, 90, 91, 92, 86, 84, 70, 69, 123, 122, 125, 120, 49]), groupe("Résistances", [33, 34, 35, 36, 37, 54, 55, 56, 57, 58, 87, 85, 124, 121]), groupe("Autres", [79, 78, 82, 83, 27, 28, 44, 48, 50, 40])),
         p.length ? el("section", { className: "panel" }, el("h2", { textContent: "Bonus de panoplie" }), ...p.map(([s, n]) => el("div", { className: "bonus" }, el("b", { textContent: EQ.sets.get(s).name }), el("span", { className: "sub", textContent: ` ${n} objets sur ${EQ.sets.get(s).it.length}` }), tagsSt(bonusSet(s, n), b.j)))) : ""));
   }
@@ -2000,6 +2190,50 @@ function stuffEdit(id) {
         el("tbody", {}, ...l.map(x => el("tr", {}, el("td", {}, el("span", { className: "who" }, x.ico, el("span", {}, el("b", { textContent: x.n }), el("div", { className: "sub", textContent: `${x.pa} PA · ${x.po === "arme" ? "arme" : "portée " + x.po}${x.par ? ` · ${x.par} par tour` : ""}` })))), el("td", {}, degs(x.nn)), el("td", {}, x.cc ? el("div", { className: "sub", textContent: x.cc + " %" }) : "", degs(x.c)), el("td", { className: "n", textContent: x.moy ? num(x.moy) : "—" }), el("td", { className: "n", textContent: x.moy ? num(x.parPa) : "—" })))))),
       sans.length ? el("p", { className: "sub" }, el("b", { textContent: "Sans dégâts : " }), noms(sans)) : "", tard.length ? el("p", { className: "sub" }, el("b", { textContent: "Pas encore appris : " }), noms(tard)) : "");
   }
+  /* le magicien : ce qui était demandé, ce qu'on obtient, et de quoi ajuster */
+  function ongMage(b, T) {
+    const chg = (f, garde) => { const b = B(); f(b); saveStuffs(b); if (!garde) { const y = scrollY; garderFocus(box, draw); scrollTo(0, y); } }, V = b.g.v || {}, mg = b.mg || {}, exo = b.exo || [];
+    const verdict = c => {
+      const veut = V[c], a = plafond(T, c), u = CAR_PCT.has(+c) ? " %" : "", mx = mg.lv === b.lv ? mg.m?.[c] : undefined, ok = a >= veut; let t = "";
+      if (!ok) {
+        if (MAXI[c] && veut > MAXI[c] && a >= MAXI[c]) t = `Pas possible : le jeu bloque à ${MAXI[c]}. Tu es au maximum.`;
+        else if (mx !== undefined && mx < veut) t = `Pas possible au niveau ${b.lv} : le plus haut que j'ai trouvé est ${num(mx)}${u}, en sacrifiant tout le reste.`;
+        else if (mx !== undefined) t = "Possible seul, mais pas avec tout le reste de ta demande.";
+        else t = "Relance le magicien pour chercher.";
+      }
+      return el("li", { className: ok ? "ok" : "non" }, el("span", {}, statIcon("1 " + CAR[c]), CAR[c]), el("b", { textContent: num(a) + u }), el("span", { className: "sub", textContent: `${ok ? "✓ demandé" : "✗ demandé"} : ${num(veut)}${u}` }), t ? el("p", { textContent: t }) : "");
+    };
+    const lancer = async () => {
+      if (calcul) return; calcul = true; const av = JSON.parse(JSON.stringify(B())); draw(); const etat = t => { const n = box.querySelector("#mgetat"); if (n) n.textContent = t; };
+      try {
+        const r = await magie(av, etat); calcul = false; const b = B(); if (!b) return;
+        avant = av; b.eq = r.eq; b.c = r.c; b.g = { ...b.g, el: r.el }; b.mg = { auto: r.auto, ...r.mx }; saveStuffs(b); if (!box.isConnected) return;
+        const n = CASES.filter(c => !Object.values(av.eq).includes(r.eq[c[0]]) && r.eq[c[0]]).length; bsMsg = n ? `Stuff refait : ${plur(n, "objet changé", "objets changés")}.` : "Rien à changer : ce stuff reste le meilleur que j'ai trouvé pour cette demande."; draw();
+      } catch (e) { calcul = false; if (box.isConnected) { bsMsg = "Le magicien n'a pas réussi : " + (e.message || e); draw(); } }
+    };
+    const P = b.g.p || {}, regle = ([k, [nom, c]]) => {
+      const n = P[k] || 0, pas = (d, t) => { const x = bouton(d < 0 ? "−" : "+", () => chg(b => { b.g.p = { ...b.g.p, [k]: n + d }; if (!b.g.p[k]) delete b.g.p[k]; }), "pas"); x.disabled = d < 0 ? n <= -2 : n >= 2; x.setAttribute("aria-label", `${t} : ${nom}`); return x; };
+      return el("div", { className: "regle" + (n > 0 ? " haut" : n < 0 ? " bas" : "") }, el("span", {}, statIcon("1 " + CAR[c]), nom), pas(-1, "Moins"), el("b", { textContent: T_NIV[n + 2] }), pas(1, "Plus"));
+    };
+    const loc = new Set(b.loc || []), ban = new Set(b.ban || []), pose1 = CASES.filter(c => EQ.m.has(b.eq[c[0]])), ligne = ([k, lib]) => {
+      const o = EQ.m.get(b.eq[k]), g = loc.has(k), r = ban.has(o.id), bt = (t, on, f) => { const x = bouton(t, f, on ? "on" : ""); x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", `${t} ${o.name}`); return x; };
+      return el("div", { className: "garde" + (r ? " off" : "") }, eqIcon(o, 36), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: r ? "sera remplacé" : lib })),
+        bt("Garder", g, () => chg(b => { b.loc = g ? b.loc.filter(x => x !== k) : [...(b.loc || []), k]; b.ban = (b.ban || []).filter(x => x !== o.id); })), bt("Refuser", r, () => chg(b => { b.ban = r ? b.ban.filter(x => x !== o.id) : [...(b.ban || []), o.id]; b.loc = (b.loc || []).filter(x => x !== k); })));
+    };
+    const refus = [...ban].filter(i => EQ.m.has(i) && !Object.values(b.eq).includes(i)), pts = el("input", { type: "checkbox", checked: b.pts !== false }); pts.onchange = () => chg(b => { b.pts = pts.checked; }, true);
+    const go = () => { const x = bouton(calcul ? "Le magicien travaille…" : pose1.length ? "Refaire le stuff" : "Fabriquer le stuff", lancer, "main"); return x; }, vis = Object.keys(V).sort((x, y) => CAR_ORDRE.indexOf(+x) - CAR_ORDRE.indexOf(+y));
+    const r = el("div", { className: "mage" },
+      el("section", { className: "panel" }, el("div", { className: "facts", style: "margin-bottom:12px" }, ...[["PV", T[0]], ["PA", plafond(T, 1)], ["PM", plafond(T, 23)], ["PO", plafond(T, 19)], ["Critique", num(plafond(T, 18)) + " %"]].map(([t, v]) => el("div", {}, el("b", { textContent: typeof v === "number" ? num(v) : v }), el("span", { textContent: t })))),
+        vis.length ? el("ul", { className: "verdict" }, ...vis.map(verdict)) : "", mg.auto && b.g.el.length === 1 && b.g.el[0] === mg.auto ? el("p", { className: "sub", textContent: `Élément choisi par le magicien : ${ELS[mg.auto]}. Tu peux en prendre un autre plus bas.` }) : "",
+        exo.length ? el("p", { className: "sub", textContent: "Forgemagie comprise : " + exo.map(c => "+1 " + CAR[c]).join(", ") + "." }) : "",
+        avant && !calcul ? el("div", {}, el("p", { style: "margin:8px 0 4px", textContent: "Par rapport au stuff d'avant :" }), diffTags(totaux(avant), T, b.g, 14), el("div", { className: "acts", style: "margin-top:10px" }, bouton("Revenir au stuff d'avant", () => { const a = avant; avant = null; maj(b => { for (const k of ["eq", "c", "g", "mg"]) b[k] = a[k]; }, "Stuff d'avant remis."); }))) : ""),
+      el("section", { className: "panel" }, el("h2", { textContent: "Ajuster" }), el("p", { className: "sub", textContent: "Monte ce qui compte, baisse ce qui compte moins, puis refais le stuff." }), el("div", { className: "regles" }, ...Object.entries(THEMES).map(regle)),
+        el("div", { className: "acts lance" }, go(), el("span", { className: "sub", id: "mgetat", role: "status" }), Object.keys(P).length ? bouton("Tout remettre à normal", () => chg(b => { b.g.p = {}; })) : "")),
+      el("section", { className: "panel" }, el("h2", { textContent: "Ma demande" }), demande(b, chg, dmOuvert), el("label", { className: "chk", style: "margin-top:10px" }, pts, " Le magicien place aussi mes points de caractéristiques")),
+      pose1.length || refus.length ? el("section", { className: "panel" }, el("h2", { textContent: "Garder ou refuser des objets" }), el("p", { className: "sub", textContent: "Un objet gardé ne bouge pas. Un objet refusé n'est plus jamais proposé pour ce stuff." }), el("div", { className: "gardes" }, ...pose1.map(ligne)),
+        refus.length ? el("div", { className: "refus" }, el("span", { className: "sub", textContent: "Refusés : " }), ...refus.map(i => { const x = bouton(EQ.m.get(i).name + " ×", () => chg(b => { b.ban = b.ban.filter(y => y !== i); })); x.setAttribute("aria-label", "Ne plus refuser " + EQ.m.get(i).name); return x; })) : "", el("div", { className: "acts", style: "margin-top:12px" }, go())) : "");
+    if (calcul) r.querySelectorAll("button,input,select").forEach(x => { x.disabled = true; }); return r;
+  }
   /* suggestions */
   function ongIdees(b) {
     const vides = CASES.filter(c => !b.eq[c[0]]), ps = vides.length ? panos(b).slice(0, 8) : [], T = totaux(b);
@@ -2036,7 +2270,7 @@ function stuffEdit(id) {
       sans.length ? el("p", { className: "sub", textContent: "Sans recette : " + sans.join(", ") }) : "");
   }
   bsMsg = ""; app.replaceChildren(el("p", { style: "margin:0 0 6px" }, el("a", { href: "#stuff", textContent: "‹ Mes stuffs" })), el("h1", { textContent: "Mon stuff" }), box, credit());
-  refresh = () => { if (!box.contains(document.activeElement) && !document.querySelector("dialog.bsd")) draw(); }; draw();
+  refresh = () => { if (!calcul && !box.contains(document.activeElement) && !document.querySelector("dialog.bsd")) draw(); }; draw();
 }
 addEventListener("hashchange", () => document.querySelector("dialog.bsd")?.remove());
 /* ---------- admin : prix qui paraissent trop élevés ---------- */
