@@ -464,7 +464,7 @@ body{font-size:16px}.shell{grid-template-columns:256px minmax(0,1fr)}
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v4.3</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v4.3.1</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -599,10 +599,10 @@ const retour = { recup: false, erreur: "" };
 let sansPseudo = false;
 function lireRetour() {
   const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
-  retour.recup = h.get("type") === "recovery" && h.has("access_token");
+  retour.recup = h.get("type") === "recovery" && h.has("access_token"); retour.google = h.has("provider_token");
   const code = h.get("error_code") || q.get("error_code") || "", err = h.get("error") || q.get("error");
   if (!err) return;
-  retour.erreur = /expired/.test(code) ? "Ce lien a expiré ou a déjà servi. Demandes-en un nouveau." : /identity_already/.test(code) ? "Ce compte Google est déjà utilisé par un autre compte FreeKama." : err === "access_denied" ? "Connexion annulée." : "La connexion n'a pas abouti. Recommence.";
+  retour.erreur = /expired/.test(code) ? "Ce lien a expiré ou a déjà servi. Demandes-en un nouveau." : /identity_already/.test(code) ? "Ce compte Google est déjà utilisé par un autre compte FreeKama." : err === "access_denied" ? "Connexion annulée." : "La connexion n'a pas abouti. Recommence." + (code || err ? ` (code : ${String(code || err).slice(0, 60)})` : "");
   history.replaceState(null, "", location.pathname + "#connexion");
 }
 async function initRemote() {
@@ -720,7 +720,7 @@ const dbColl = () => prefs.srv === LEGACY_SRV ? "prix" : "prix_" + prefs.srv;
 async function connectRemote() {
   await loadServers();
   await checkAdmin(); ready = true; updateAcct();
-  if (user && (sansPseudo || retour.recup)) history.replaceState(null, "", location.pathname + "#connexion");
+  if (user && (sansPseudo || retour.recup || retour.google)) history.replaceState(null, "", location.pathname + "#connexion");
   route();
   sb.auth.onAuthStateChange((_e, sess) => { if ((sess?.user?.id || null) !== (user?.id || null)) checkAdmin().then(() => { if (sansPseudo) location.hash = "#connexion"; route(); }); });
   await loadPrices(); updateNav();
@@ -730,7 +730,7 @@ async function connectRemote() {
     if (document.hidden || !user || acctT) return;
     const uid = user.id, { data } = await sb.from("user_data").select("data").eq("user_id", uid).maybeSingle();
     if (!data || acctT || user?.id !== uid) return;
-    for (const k of ["fav", "liste", "metiers", "alm", "offr", "vu", "stuffs", "plans"]) if (data.data?.[k] !== undefined) prefs[k] = data.data[k];
+    for (const k of ["fav", "liste", "metiers", "alm", "offr", "vu", "stuffs", "plans", "dispo", "mont"]) if (data.data?.[k] !== undefined) prefs[k] = data.data[k];
     bump(); updateNav(); if (curRoute === "connexion") calRedraw(); else refresh();
   });
 }
@@ -4067,8 +4067,9 @@ function googleBtn(label, fn, msg) {
   const b = el("button", { type: "button", className: "goog", innerHTML: G_LOGO });
   b.append(el("span", { textContent: label }));
   b.onclick = async () => {
-    msg.textContent = ""; b.disabled = true;
-    const { error } = await fn({ provider: "google", options: { redirectTo: siteUrl() } }).catch(error => ({ error }));
+    if (/; wv\)|FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|Discord\//i.test(navigator.userAgent)) { msg.textContent = "Google refuse la connexion depuis cette application. Ouvre FreeKama dans Chrome, Safari ou Firefox et recommence."; return; }
+    msg.textContent = ""; b.disabled = true; setTimeout(() => { b.disabled = false; }, 6000);
+    const { error } = await fn({ provider: "google", options: { redirectTo: siteUrl(), queryParams: { prompt: "select_account" } } }).catch(error => ({ error }));
     if (error) { msg.textContent = errText(error); b.disabled = false; }   // sinon le navigateur part chez Google
   };
   return b;
