@@ -19,8 +19,8 @@
 /* DA 3.0 : l'encre et l'or du logo. Coin coupé en haut à droite, comme la flèche du K. Or réservé aux kamas et aux actions. */
 :root{--bg:#0a0f17;--surface:#111a27;--surface2:#1c2737;--line:#27364c;--ink:#eef2f8;--mute:#96a4ba;--gold:#ffc53d;--gold-2:#eeae1c;--gold-ink:#2a1d00;--gold-text:#ffc53d;--link:#ffd676;--plus:#4fe0a2;--plus-bg:#10362b;--minus:#ff8f8a;--minus-bg:#3d1c21;--glow:rgba(255,197,61,.13);--cut:22px;color-scheme:dark;
 --f-t:"Sora",system-ui,sans-serif;--f-b:"Inter",system-ui,sans-serif}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f6;--surface:#fff;--surface2:#e6ebf3;--line:#d3dbe7;--ink:#111a27;--mute:#55637a;--gold-text:#7d5200;--link:#7d5200;--plus:#0b6f49;--plus-bg:#d6f3e6;--minus:#b3302a;--minus-bg:#fde3e0;--glow:rgba(255,197,61,.32);color-scheme:light}}
-:root[data-theme="light"]{--bg:#eef1f6;--surface:#fff;--surface2:#e6ebf3;--line:#d3dbe7;--ink:#111a27;--mute:#55637a;--gold-text:#7d5200;--link:#7d5200;--plus:#0b6f49;--plus-bg:#d6f3e6;--minus:#b3302a;--minus-bg:#fde3e0;--glow:rgba(255,197,61,.32);color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f6;--surface:#fff;--surface2:#e6ebf3;--line:#d3dbe7;--ink:#111a27;--mute:#55637a;--gold-text:#7d5200;--ef:brightness(.58) saturate(1.5);--link:#7d5200;--plus:#0b6f49;--plus-bg:#d6f3e6;--minus:#b3302a;--minus-bg:#fde3e0;--glow:rgba(255,197,61,.32);color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef1f6;--surface:#fff;--surface2:#e6ebf3;--line:#d3dbe7;--ink:#111a27;--mute:#55637a;--gold-text:#7d5200;--ef:brightness(.58) saturate(1.5);--link:#7d5200;--plus:#0b6f49;--plus-bg:#d6f3e6;--minus:#b3302a;--minus-bg:#fde3e0;--glow:rgba(255,197,61,.32);color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-b)}
 h1,h2,h3{font-family:var(--f-t);text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.02em}
@@ -403,7 +403,7 @@ body{font-size:16px}.shell{grid-template-columns:256px minmax(0,1fr)}
 .bsd.oud{width:min(1180px,calc(100vw - 32px));height:min(820px,calc(100dvh - 32px));overflow:hidden}.bsd.oud[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}.oud>div:last-child{min-height:0}.oud .dtete>div{flex:1;min-width:0}.oud .dtete h2{margin:0;overflow-wrap:anywhere}
 .ougrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:100%;min-height:0}.ougrid.seul{grid-template-columns:minmax(0,1fr)}.outexte{order:-1;overflow-y:auto;min-height:0;padding-right:8px}.oudroite{display:flex;flex-direction:column;gap:10px;min-height:0}
 .outexte section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.outexte h3{margin:0 0 6px;font-size:17px}.outexte p{margin:0 0 8px}
-.ouc{position:relative;overflow:hidden;flex:1;min-height:0;border-radius:10px;border:1px solid var(--line);background:#0b1a24;touch-action:none;cursor:grab;user-select:none}.ouc:active{cursor:grabbing}.oufond{position:absolute;left:0;top:0;width:2000px;height:1933px;transform-origin:0 0}.oufond img,.oufond svg{position:absolute;inset:0;width:2000px;height:1933px;max-width:none;display:block}
+.ouc{position:relative;overflow:hidden;flex:1;min-height:0;border-radius:10px;border:1px solid var(--line);background:#0b1a24;touch-action:none;cursor:grab;user-select:none}.ouc:active{cursor:grabbing}.oufond{position:absolute;left:0;top:0;width:2000px;height:1933px;transform-origin:0 0}.oufond .base,.oufond svg{position:absolute;inset:0;width:2000px;height:1933px;max-width:none;display:block}
 .oufond path{fill:#ffc53d;fill-opacity:.3;cursor:pointer}.oufond path.on{fill:#ff5a3c;fill-opacity:.45}.oufond path.tour{fill:none;stroke:#ffc53d;stroke-width:var(--t,1px);pointer-events:none}.oufond path.tour.on{stroke:#fff}
 .oupt{position:absolute;width:34px;height:34px;margin:-33px 0 0 -17px;color:#fff;pointer-events:none;filter:drop-shadow(0 2px 3px #000)}.oupt .i{width:34px;height:34px;fill:#d8391f}.oupt circle{fill:#fff}
 .ouzoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}.ouzoom button{width:38px;height:38px;padding:0;font-size:19px;line-height:1}
@@ -411,11 +411,60 @@ body{font-size:16px}.shell{grid-template-columns:256px minmax(0,1fr)}
 .oupuces{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ouz,.ouplus{font-size:13px;padding:5px 10px;font-weight:600}.ouz[aria-pressed=true]{border-color:var(--gold);color:var(--gold-text)}.ouplus{background:none}
 .oumobs,.ounoms{list-style:none;margin:0 0 10px;padding:0}.oumobs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.oumobs li:first-child{border-top:0}.outx{color:var(--gold-text);white-space:nowrap;font-variant-numeric:tabular-nums}.ounoms li{padding:3px 0}.oufin{margin-top:18px!important;font-size:12.5px}
 @media (max-width:860px){.bsd.oud{overflow-y:auto}.bsd.oud[open]{display:block}.ougrid{grid-template-columns:minmax(0,1fr);height:auto}.outexte{order:0;overflow:visible;padding:0}.ouc{flex:none;height:min(44dvh,340px)}}
+/* 4.2 : coordonnées, courses, carte des ressources */
+.coord{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;color:var(--gold-text);white-space:nowrap}.coord .i{width:14px;height:14px}.coord:hover{border-color:var(--gold)}.coord.fait{border-color:var(--gold)}
+.oulieu .coord{margin:0 0 0 8px}.oucr{display:inline-flex;margin-top:10px}
+.dispo tr.fini .who,.dispo tr.fini .n{opacity:.55}.dispo2{display:flex;gap:8px;align-items:center}.dispo2 .qty{width:92px}.dispo2 button{white-space:nowrap}.dtitre{align-items:flex-start;flex-wrap:wrap}.dtitre>div{flex:1 1 280px}.dtitre h2{margin:0}
+.outoile{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ouc.cible{cursor:pointer}
+.crt{display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;height:max(620px,calc(100dvh - 130px));margin-top:12px}
+.crtf{display:grid;gap:12px;margin:0;align-content:start}.crtx{margin:0;min-height:0;display:flex;padding:8px}.crtm{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}.crtm .ouc{flex:1}.crtz{margin-top:16px}.crtz h2{margin-top:0}
+.crtj,.crtg{display:flex;flex-wrap:wrap;gap:6px}.crtg:empty{display:none}.crtj .ouz,.crtg .ouz{display:inline-flex;align-items:center;gap:7px}.past{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}.past.vide{border:1.5px solid var(--line)}
+.crtf .lab{display:grid;gap:5px;font-size:13px;color:var(--mute)}.crtf input[type=search]{width:100%}.crtn{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.crtr{overflow-y:auto;flex:1;min-height:0;display:grid;align-content:start;gap:2px}.crtl{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:6px 8px;background:none;border-color:transparent;width:100%}.rep{width:22px;height:22px;background:url(img/carte-zaap.png) center/contain no-repeat;flex:none}.rep.dj{background-image:url(img/carte-donjon.png)}.crtl .rcn{display:block;font-weight:600}.crtl .sub{display:block}.crtl:hover{background:var(--line)}.crtl[aria-pressed=true]{border-color:var(--gold)}
+.crtd{display:flex;gap:12px;align-items:flex-start;min-height:44px}.crtd>div{min-width:0}.crtq{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}.crtq a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none}.crtq a:hover{color:var(--gold-text)}.crto{margin-top:16px}.crto summary{cursor:pointer;font-weight:600}.crto li{padding:5px 0}
+.crtb{position:absolute;z-index:2;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;max-width:260px}
+@media (max-width:860px){.crt{display:flex;flex-direction:column;height:auto}.crtm .ouc{flex:none;height:min(60dvh,92vw)}.dispo2{gap:6px}.dispo2 .qty{width:58px;padding-left:8px;padding-right:8px}.dispo2 button{padding-left:8px;padding-right:8px;font-size:13px}.crtr{max-height:60dvh}}
+/* 4.3 : outils, bestiaires, chasse au trésor */
+.ouhd{position:absolute;inset:0}.ouhd img{position:absolute;width:250.2px;height:auto;max-width:none;opacity:0;transition:opacity .15s}.ouhd img.ok{opacity:1}
+.crtc{border-color:var(--gold);color:var(--gold-text);font-weight:700;z-index:3}
+.crtm:fullscreen,.crtm.plein{background:var(--bg);padding:10px;gap:8px}.crtm.plein{position:fixed;inset:0;z-index:50}.crtm:fullscreen .ouc,.crtm.plein .ouc{flex:1;height:auto}
+.outi{margin:0 0 14px}.oumb{font-weight:700;color:inherit}.oumb:hover{color:var(--gold-text)}
+.befl{align-items:flex-end}.begr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}.bec,.bel1{display:flex;gap:12px;align-items:center;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;min-width:0}.bec:hover,.bel1:hover{border-color:var(--gold)}.bec>span:last-child,.bel1>span:last-child{min-width:0}.bec b,.bec .sub,.bel1 b,.bel1 .sub{display:block;overflow-wrap:anywhere}.bec .ic,.bel1 .ic,.bet .ic{background-color:transparent;border:0;flex:none}
+.bet{display:flex;gap:20px;align-items:center;margin-bottom:16px}.bet h1{margin:0}.bet p{margin:4px 0 0}
+.beg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}.beg h2{margin:0 0 10px}.beg .arb{margin-top:12px}.beg h3{margin:14px 0 6px}.beg .bes h3{margin:0}.bel [class^=e],.ber li>span:first-child,.ber b{filter:var(--ef,none)}
+.besl,.bdf,.ber,.bel,.beb{list-style:none;margin:0;padding:0}.bes{padding:16px 0;border-top:1px solid var(--line)}.bes:first-child{border-top:0;padding-top:0}.bes h3{margin:0;font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bes .bel{margin-top:8px}.bel li{padding:2px 0;line-height:1.45}.bes details{margin-top:8px}.bes summary{cursor:pointer;color:var(--mute);font-weight:600}.bed{margin-top:8px;max-width:75ch}.bed p{margin:0 0 6px}.bed .pt{padding-left:16px;position:relative}.bed .pt::before{content:"•";position:absolute;left:3px;color:var(--gold-text)}
+.bfa{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))!important;border:0!important;gap:12px 10px;margin:0 0 6px}.bfa div{padding:0!important;border:0!important}.bfa b{font-size:19px}
+.ber li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 0}.ber .bar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}.ber .bar i{display:block;height:100%;background:currentColor;border-radius:4px}.ber .neg .bar i{opacity:.45}.ber b{font-variant-numeric:tabular-nums}
+.bdf>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}.bdf .sub{display:block}.bdf p{grid-column:1/-1;margin:0}.bdf ul{margin:4px 0 0;padding-left:18px}
+.bel2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}.bel1{padding:6px 8px;background:none}
+.beb li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.beb a,.beb .l{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;min-width:0}.beb a:hover{color:var(--gold-text)}.beb b{white-space:nowrap;color:var(--gold-text);font-variant-numeric:tabular-nums}
+.crt.ch{grid-template-columns:400px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.ch .crtm{grid-row:1}.chg{display:flex;flex-direction:column;gap:14px;overflow-y:auto;min-height:0}.chg .panel{margin:0;padding:16px}.chg h2{margin:0 0 8px}.chg p{margin:0 0 10px}.chg input[type=search]{width:100%;margin:12px 0 8px}
+.chh{display:flex;gap:18px;justify-content:space-between;align-items:center}.chpos{display:flex;gap:8px;margin-top:6px}.chpos .qty{width:78px;font-weight:700;font-size:18px;text-align:center}
+.chpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:44px 44px;gap:5px}.chpad button{padding:0;font-size:20px;line-height:1}.chpad .ph{grid-area:1/2}.chpad .pg{grid-area:2/1}.chpad .pb{grid-area:2/2}.chpad .pd{grid-area:2/3}.chpad [aria-pressed=true]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}.chpad button:disabled{opacity:.4}
+.chli{display:grid;gap:2px;max-height:300px;overflow-y:auto;margin-bottom:12px}.chli button{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:8px 10px;background:none;border-color:transparent;font-weight:600}.chli button:hover{background:var(--line)}.chli p{margin:6px 0}
+.chbut{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--gold);border-radius:12px;margin:12px 0}.chbut>div{display:grid;gap:4px;justify-items:start}.chbut .coord{font-size:20px;padding:6px 12px}.chbut .fl{font-size:32px;line-height:1;color:var(--gold-text)}.chres:empty{display:none}.chres>p{margin-top:12px}
+.chg .tete{flex-wrap:wrap}.chg .tete .btns{flex-wrap:nowrap}.chhi{margin:8px 0;padding-left:22px}.chhi li{padding:3px 0}.chlec .oupuces{margin-top:10px}
+@media (max-width:1180px){.crt.ch{grid-template-columns:340px minmax(0,1fr)}}
+@media (max-width:860px){.beg{grid-template-columns:minmax(0,1fr)}.chg{overflow:visible}.chli{max-height:240px}.bet{gap:14px}.outi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.outi a{text-align:center}}
+/* outils : page de choix et croisements */
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px}.hubc{display:flex;gap:16px;align-items:center;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}.hubc:hover{border-color:var(--gold)}.hubc b{display:block;font-size:18px;margin-bottom:4px}.hubc .sub{display:block}.hubi{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:var(--surface2);color:var(--gold-text)}.hubi .i{width:30px;height:30px}
+.moh{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.moh p{margin:0}.moc{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}.mof{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow-y:auto;margin:0;scroll-margin-top:70px}.mof h2{margin:0 0 6px}.mof h3{margin:16px 0 8px}.mof .sub{margin:2px 0 8px}
+.mo0{padding:0!important;overflow:hidden}.mot{overflow:auto;max-height:78dvh}.mot table{border-collapse:separate;border-spacing:0;width:100%}.mot th,.mot td{padding:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}.mot thead th{position:sticky;top:0;z-index:2;background:var(--surface2)}.mot tbody th{position:sticky;left:0;z-index:1;background:var(--surface2)}.mot .coin{left:0;z-index:3!important}.mot a{display:grid;justify-items:center;gap:1px;padding:5px 1px;color:inherit;text-decoration:none;font-size:12px;line-height:1.2;min-width:52px}.mot td a span:last-child{color:var(--mute)}.mot th a{font-weight:700}.mot th.vu{box-shadow:inset 0 0 0 2px var(--gold)}.mot .ic,.mol .ic,.mos .ic{background-color:transparent;border:0;flex:none}.mot td a:hover{background:var(--surface2)}.mot .diag{background:var(--surface2)}.mot .eu{background:var(--plus-bg)}.mot .eu a span:last-child{color:var(--plus);font-weight:700}.mot td.on{box-shadow:inset 0 0 0 3px var(--gold)}
+.mos{display:flex;gap:16px;align-items:center}.mob{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.mol{display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none;min-width:0}.mol>span:last-child{min-width:0}.mol b,.mol .sub{display:block;margin:0!important;overflow-wrap:anywhere;line-height:1.25}.mol:hover b{color:var(--gold-text)}.mol.eu b{color:var(--plus)}
+.mol1,.mop{list-style:none;margin:0;padding:0}.mor{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.mor:first-child{border-top:0}.mor .fl,.mop .fl{color:var(--gold-text);font-weight:800}.mop li{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);line-height:1.3}
+.mof details,.mogs details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.mof summary,.mogs summary{cursor:pointer;font-weight:600}.mogs h2{margin:0}.mog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px 14px;margin-top:10px}
+.moc .panel{margin:0}.moc .ctl select{max-width:240px}
+@media (max-width:1240px){.moc{grid-template-columns:minmax(0,1fr) 340px}}@media (max-width:1099px){.moc{grid-template-columns:minmax(0,1fr)}.mof{position:static;max-height:none;order:-1}}
+/* carte : métiers en onglets, ressources dessous */
+.crt:not(.ch){grid-template-columns:372px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.crt:not(.ch) .crtm{grid-row:1}.crtf{display:flex;flex-direction:column;min-height:0;padding:14px}.crtj{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.crto1{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 2px;font-size:12px;font-weight:600;border-radius:10px;min-width:0}.crto1[aria-pressed=true]{border-color:var(--gold);color:var(--gold-text);background:var(--surface2)}.crto1 .nb{position:absolute;top:-5px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--gold-ink);font-size:12px;line-height:20px;text-align:center}
+.crte{display:flex;justify-content:space-between;align-items:center;gap:10px}.crte:empty{display:none}.crtf .crtr{min-height:120px}.crtf .nivl{display:flex;align-items:center;gap:8px}.crtf .nivl .qty{width:72px}.crtf .crtn{align-items:center}
+.crtg{max-height:76px;overflow-y:auto}@media (max-width:860px){.crtf .crtr{max-height:38dvh}}@media (max-width:480px){.crtf{padding:12px 10px}.crtj{gap:4px}.crto1{font-size:11px;letter-spacing:-.02em}}
+.raye{cursor:pointer}.raye input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--gold);cursor:pointer}.fini .raye .name{text-decoration:line-through;text-decoration-thickness:2px}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v4.1</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v4.3</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -425,6 +474,7 @@ body{font-size:16px}.shell{grid-template-columns:256px minmax(0,1fr)}
       <div class="suite" id="suite">
         <a href="#recherche" data-r="recherche"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6zM12.5 8.5L4 17l3 3 8.5-8.5"/></svg>Crafts</a>
         <a href="#almanax" data-r="almanax"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Almanax</a>
+        <a href="#outils" data-r="outils"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z"/></svg>Outils</a>
         <a href="#favoris" data-r="favoris"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoris<span class="cnt" id="nf"></span></a>
         <a href="#liste" data-r="liste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Courses<span class="cnt" id="nl"></span></a>
         <a href="#chat" data-r="chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Chat</a>
@@ -480,7 +530,7 @@ function icon(id, size) {
 const DEFAULT_SERVERS = [["salar", "Salar"], ["brial", "Brial"], ["rafal", "Rafal"], ["dakal", "Dakal"], ["kourial", "Kourial"], ["mikhal", "Mikhal"], ["hell-mina", "Hell Mina"], ["tylezia", "Tylezia"], ["imagiro", "Imagiro"], ["draconiros", "Draconiros"]].map(([id, nom], i) => ({ id, nom, ordre: (i + 1) * 10 }));
 const LEGACY_SRV = "dakal";   // les prix saisis avant l'arrivée des serveurs appartiennent à Dakal
 let servers = DEFAULT_SERVERS.slice();
-const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], metiers: {}, alm: [], offr: [], vu: {}, stuffs: [], plans: {}, srv: LEGACY_SRV };
+const prefs = { taxe: 2, cascade: false, perime: 7, fav: [], liste: {}, lock: [], metiers: {}, alm: [], offr: [], vu: {}, stuffs: [], plans: {}, dispo: {}, mont: [], srv: LEGACY_SRV };
 const prices = {};               // id -> {p, t, k} pour le serveur choisi
 let sb = null, remote = false, ready = false, admin = false, user = null, profile = null, lastU = "", pend = new Map(), flushT = 0, acctT = 0;
 let db = null, shards = new Set(), queue = Promise.resolve(), loaded = false, memo = new Map(), unsub = [], dbTimer = 0;
@@ -512,8 +562,8 @@ const needAdmin = () => { if (admin) return false; say("Seuls les administrateur
 function savePrefs() {
   bump(); updateNav();
   const local = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, metiers: prefs.metiers, plans: prefs.plans, srv: prefs.srv };
-  if (!remote && !db) Object.assign(local, { fav: prefs.fav, liste: prefs.liste, lock: prefs.lock, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu });
-  else if (remote && !user) local.fav = prefs.fav;
+  if (!remote && !db) Object.assign(local, { fav: prefs.fav, liste: prefs.liste, lock: prefs.lock, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu, dispo: prefs.dispo, mont: prefs.mont });
+  else if (remote && !user) { local.fav = prefs.fav; local.mont = prefs.mont; }
   try { localStorage.setItem(LP, JSON.stringify(local)); } catch {}
   if (remote && user) pushAccount();
   if (db) { const { srv, ...rest } = prefs; enqueue(() => db.doc("prefs/main").set(rest)); }
@@ -598,20 +648,20 @@ async function checkAdmin() {
       sb.from("profiles").select("pseudo,avatar").eq("id", user.id).maybeSingle(),
       sb.from("user_data").select("data").eq("user_id", user.id).maybeSingle()]);
     admin = !a.error && a.data.length > 0; profile = p.data || null; sansPseudo = !p.error && !p.data;
-    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste", "metiers", "alm", "offr", "vu", "plans"]) if (x[k] !== undefined) prefs[k] = x[k]; if (stuCompte(x.stuffs)) pushAccount(); }
+    if (d.data) { const x = d.data.data || {}; for (const k of ["taxe", "cascade", "perime", "fav", "liste", "metiers", "alm", "offr", "vu", "plans", "dispo", "mont"]) if (x[k] !== undefined) prefs[k] = x[k]; if (stuCompte(x.stuffs)) pushAccount(); }
     else if (!d.error) pushAccount();
     if (!admin && !a.error) { prefs.taxe = 2; prefs.perime = 7; }   // réglages réservés aux admins
   } else {
     prefs.taxe = 2; prefs.perime = 7;
-    prefs.liste = {}; prefs.alm = []; prefs.offr = []; prefs.stuffs = stuLocal();
-    try { prefs.fav = JSON.parse(localStorage.getItem(LP) || "{}").fav || []; } catch { prefs.fav = []; }
+    prefs.liste = {}; prefs.dispo = {}; prefs.alm = []; prefs.offr = []; prefs.stuffs = stuLocal();
+    try { const l = JSON.parse(localStorage.getItem(LP) || "{}"); prefs.fav = l.fav || []; prefs.mont = l.mont || []; } catch { prefs.fav = []; prefs.mont = []; }
   }
   if (user && $("#etat").textContent.startsWith("Connecte-toi")) say("");
   bump(); updateNav(); updateAcct();
 }
 function pushAccount() {
   clearTimeout(acctT);
-  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste, metiers: prefs.metiers, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu, stuffs: prefs.stuffs, plans: prefs.plans };
+  const uid = user?.id, data = { taxe: prefs.taxe, cascade: prefs.cascade, perime: prefs.perime, fav: prefs.fav, liste: prefs.liste, metiers: prefs.metiers, alm: prefs.alm, offr: prefs.offr, vu: prefs.vu, stuffs: prefs.stuffs, plans: prefs.plans, dispo: prefs.dispo, mont: prefs.mont };
   if (!uid) return;
   acctT = setTimeout(async () => {
     const { error } = await sb.from("user_data").upsert({ user_id: uid, data, updated_at: new Date().toISOString() });
@@ -1418,7 +1468,7 @@ function chatView() {
         el("div", { className: "mh" }, el("b", { textContent: r.pseudo }), el("span", { className: "sub", textContent: when(r.created_at) }),
           r.pseudo === me || admin ? act("Supprimer", "Confirmer ?", () => sb.from("messages").delete().eq("id", r.id)) : null,
           admin && r.pseudo !== me ? act("Bloquer", "Bloquer ce compte ?", () => sb.from("chat_muets").insert({ pseudo: r.pseudo.toLowerCase() }).then(x => { drawMuted(); return x; })) : null),
-        r.txt ? el("p", { textContent: r.txt }) : null,
+        r.txt ? el("p", {}, ...avecCoords(r.txt)) : null,
         r.objets?.some(id => items.has(id)) ? el("div", { className: "chips" }, ...r.objets.filter(id => items.has(id)).map(chatItem)) : null))));
     log.classList.toggle("vide", !chat.rows.length);
     if (low) log.scrollTop = log.scrollHeight;
@@ -2907,7 +2957,9 @@ function ouMini(id, nom = ouNom(id)) {
   b.onclick = e => { e.preventDefault(); e.stopPropagation(); ouOuvrir(id); }; return b;
 }
 const avecOu = (x, id) => el("div", { className: "avou" }, x, ouMini(id));   // à côté d'une tuile qui est déjà un bouton
-function ouBtn(id) { const b = el("button", { type: "button", className: "histo", innerHTML: EPINGLE }); b.append("Où le trouver"); b.onclick = () => ouOuvrir(id); return b; }
+function ouBtn(id) { const b = el("button", { type: "button", className: "histo", innerHTML: EPINGLE }); const t = el("span", { textContent: "Où le trouver" }); b.append(t); b.onclick = () => ouOuvrir(id);
+  /* une ressource à récolter mène droit à la carte, avec elle seule affichée */
+  loadRc().then(() => { if (RC.r[id]) { t.textContent = "Voir sur la carte"; b.onclick = () => { location.hash = "#carte-" + id; }; } }).catch(() => {}); return b; }
 
 const ouPct = v => v.toLocaleString("fr-FR", { maximumFractionDigits: v < 1 ? 3 : 1 });
 const ouTaux = (a, z) => !z ? "taux inconnu" : a === z || !a ? (a ? "" : "jusqu'à ") + ouPct(z) + " %" : `${ouPct(a)} à ${ouPct(z)} %`;
@@ -2916,8 +2968,9 @@ const OU_COND = { 1: "pendant une anomalie", 2: "métier Chasseur", 3: "pendant 
 const ouNiv = (a, b) => b && b < 200 ? (a > 1 ? `niveau ${a} à ${b}` : `niveau ${b} maximum`) : a > 1 ? `niveau ${a} minimum` : "";
 
 /* carte du monde : on glisse, on zoome, les zones de l'objet sont dessinées dessus */
-const CARTE = { w: 2000, h: 1933, x0: 1296, y0: 988.8, cw: 13.9, ch: 9.94 };   // image au 1/5 de la carte du jeu
-function ouCarte(zones, choisie) {
+const CARTE = { w: 2000, h: 1932.8, x0: 1296, y0: 988.8, cw: 13.9, ch: 9.94 };   // image au 1/5 de la carte du jeu
+/* opt (onglet Carte) : dessine(g, rect, W, H), clic(x, y), survol([x, y], X, Y), tout */
+function ouCarte(zones, choisie, opt = {}) {
   const NS = "http://www.w3.org/2000/svg", boite = el("div", { className: "ouc" }), fond = el("div", { className: "oufond" }), svg = document.createElementNS(NS, "svg"), g = new Map(); let k = 1, tx = 0, ty = 0, act = null;
   svg.setAttribute("viewBox", `0 0 ${CARTE.w} ${CARTE.h}`); svg.setAttribute("aria-hidden", "true");
   const px = x => CARTE.x0 + x * CARTE.cw, py = y => CARTE.y0 + y * CARTE.ch;
@@ -2928,19 +2981,25 @@ function ouCarte(zones, choisie) {
     const l = document.createElementNS(NS, "path"); l.setAttribute("d", s); l.setAttribute("class", "tour"); p.tour = l;
   };
   for (const z of zones) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", z.cases.map(([x, y, n]) => `M${px(x).toFixed(1)} ${py(y).toFixed(1)}h${(n * CARTE.cw).toFixed(1)}v${CARTE.ch}h${(-n * CARTE.cw).toFixed(1)}z`).join("")); const t = document.createElementNS(NS, "title"); t.textContent = z.nom; p.append(t); contour(z, p); p.onclick = () => { if (!bouge) choisie(z); }; svg.append(p, p.tour); g.set(z.id, p); }
-  const point = el("div", { className: "oupt", innerHTML: EPINGLE, hidden: true }); fond.append(el("img", { src: "img/carte.webp", alt: "", draggable: false }), svg); boite.append(fond, point);
+  const point = el("div", { className: "oupt", innerHTML: EPINGLE, hidden: true }); const hd = el("div", { className: "ouhd" }), dalles = new Map(); fond.append(el("img", { className: "base", src: "img/carte.webp", alt: "", draggable: false }), hd, svg); boite.append(fond, point);
+  const toile = opt.dessine ? el("canvas", { className: "outoile" }) : null; let prevu = 0; if (toile) fond.after(toile);
+  const peindre = () => { prevu = 0; const w = boite.clientWidth, h = boite.clientHeight, r = devicePixelRatio || 1; if (!w) return; if (toile.width !== Math.round(w * r) || toile.height !== Math.round(h * r)) { toile.width = Math.round(w * r); toile.height = Math.round(h * r); } const c = toile.getContext("2d"); c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, w, h); opt.dessine(c, (x, y) => [tx + px(x) * k, ty + py(y) * k, CARTE.cw * k, CARTE.ch * k], w, h); };
+  const dessine = () => { if (toile && !prevu) prevu = requestAnimationFrame(peindre); };
+  const caseDe = e => { const r = boite.getBoundingClientRect(); return [Math.floor(((e.clientX - r.left - tx) / k - CARTE.x0) / CARTE.cw), Math.floor(((e.clientY - r.top - ty) / k - CARTE.y0) / CARTE.ch)]; };
   const W = () => boite.clientWidth, H = () => boite.clientHeight, kmin = () => Math.min(W() / CARTE.w, H() / CARTE.h);
+  /* pleine résolution : 64 dalles, chargées seulement là où on regarde de près */
+  let hdt = 0; const nette = () => { hdt = 0; if (k * (devicePixelRatio || 1) < 1.15 || !W()) return; const a = i => Math.max(0, Math.min(7, Math.floor(i / 250))); for (let y = a(-ty / k); y <= a((H() - ty) / k); y++) for (let x = a(-tx / k); x <= a((W() - tx) / k); x++) { const c = x + "-" + y; if (dalles.has(c)) continue; const i = el("img", { alt: "", draggable: false, src: `img/carte/${c}.webp` }); i.style.cssText = `left:${x * 250}px;top:${y * 250}px`; i.onload = () => i.classList.add("ok"); i.onerror = () => { i.remove(); dalles.delete(c); }; dalles.set(c, i); hd.append(i); } };
   const pose2 = () => {
-    k = Math.max(kmin(), Math.min(4, k)); const lw = CARTE.w * k, lh = CARTE.h * k;
+    if (!hdt) hdt = setTimeout(nette, 140); k = Math.max(kmin(), Math.min(6, k)); const lw = CARTE.w * k, lh = CARTE.h * k;
     tx = lw <= W() ? (W() - lw) / 2 : Math.min(0, Math.max(W() - lw, tx)); ty = lh <= H() ? (H() - lh) / 2 : Math.min(0, Math.max(H() - lh, ty));
     fond.style.transform = `translate(${tx}px,${ty}px) scale(${k})`; svg.style.setProperty("--t", 1.5 / k + "px");
-    point.hidden = !act; if (act) { point.style.left = tx + (px(act.x) + CARTE.cw / 2) * k + "px"; point.style.top = ty + (py(act.y) + CARTE.ch / 2) * k + "px"; }
+    point.hidden = !act; if (act) { point.style.left = tx + (px(act.x) + CARTE.cw / 2) * k + "px"; point.style.top = ty + (py(act.y) + CARTE.ch / 2) * k + "px"; } dessine();
   };
   const cadre = (l, max) => {
     let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const z of l) for (const [x, y, n] of z.cases) { a = Math.min(a, px(x)); c = Math.max(c, px(x + n)); b = Math.min(b, py(y)); d = Math.max(d, py(y + 1)); }
     if (a > c) { a = b = 0; c = CARTE.w; d = CARTE.h; } const m = 60; k = Math.max(kmin(), Math.min(max, W() / (c - a + 2 * m), H() / (d - b + 2 * m))); tx = W() / 2 - (a + c) / 2 * k; ty = H() / 2 - (b + d) / 2 * k; pose2();
   };
-  const zoom = (f, x = W() / 2, y = H() / 2) => { const n = Math.max(kmin(), Math.min(4, k * f)); tx = x - (x - tx) * n / k; ty = y - (y - ty) * n / k; k = n; pose2(); };
+  const zoom = (f, x = W() / 2, y = H() / 2) => { const n = Math.max(kmin(), Math.min(6, k * f)); tx = x - (x - tx) * n / k; ty = y - (y - ty) * n / k; k = n; pose2(); };
   /* souris et doigts */
   const doigts = new Map(); let bouge = false, dep = 0;
   boite.onpointerdown = e => { if (e.target.closest("button")) return; if (!doigts.size) { bouge = false; dep = 0; } doigts.set(e.pointerId, [e.clientX, e.clientY]); };
@@ -2952,10 +3011,13 @@ function ouCarte(zones, choisie) {
   };
   boite.onpointerup = boite.onpointercancel = boite.onpointerleave = e => { doigts.delete(e.pointerId); };
   boite.addEventListener("wheel", e => { e.preventDefault(); const r = boite.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.25 : .8, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  if (opt.clic) boite.addEventListener("click", e => { if (!bouge && !e.target.closest("button")) { const r = boite.getBoundingClientRect(); opt.clic(...caseDe(e), e.clientX - r.left, e.clientY - r.top); } });
+  if (opt.survol) { boite.addEventListener("pointermove", e => { const r = boite.getBoundingClientRect(); e.pointerType !== "mouse" || doigts.size || e.target.closest("button") ? opt.survol(null) : opt.survol(caseDe(e), e.clientX - r.left, e.clientY - r.top); }); boite.addEventListener("pointerleave", () => opt.survol(null)); }
   const zb = (t, nom, f) => { const b = bouton(t, f); b.setAttribute("aria-label", nom); b.title = nom; return b; };
-  boite.append(el("div", { className: "ouzoom" }, zb("+", "Zoomer", () => zoom(1.5)), zb("−", "Dézoomer", () => zoom(1 / 1.5)), zb("⤢", "Voir toutes les zones", () => cadre(zones, 2.2))));
-  let vu = 0; new ResizeObserver(() => { if (W() && W() !== vu) { vu = W(); cadre(act ? [act] : zones, 2.2); } }).observe(boite);
-  return { boite, montre(z) { act = z && g.has(z.id) ? z : null; for (const [i, p] of g) { p.classList.toggle("on", i === act?.id); p.tour.classList.toggle("on", i === act?.id); } if (act) { const p = g.get(act.id); svg.append(p, p.tour); if (W()) cadre([act], 2.2); } else if (W()) pose2(); } };
+  boite.append(el("div", { className: "ouzoom" }, zb("+", "Zoomer", () => zoom(1.5)), zb("−", "Dézoomer", () => zoom(1 / 1.5)), zb("⤢", opt.tout || "Voir toutes les zones", () => cadre(zones, 2.2))));
+  if (opt.plein) { const b = zb("⛶", "Plein écran", () => { const n = opt.plein(), fs = document.fullscreenElement === n; if (fs) document.exitFullscreen(); else if (n.classList.contains("plein")) sortie(); else if (n.requestFullscreen) n.requestFullscreen().catch(() => n.classList.add("plein")); else n.classList.add("plein"); }), sortie = () => opt.plein().classList.remove("plein"); boite.lastChild.append(b); boite.tabIndex = -1; boite.addEventListener("keydown", e => { if (e.key === "Escape") sortie(); }); }
+  let vu = 0; new ResizeObserver(() => { if (toile && vu) { if (W()) pose2(); } else if (W() && W() !== vu) { vu = W(); cadre(act ? [act] : zones, 2.2); opt.debut?.(); } }).observe(boite);
+  return { boite, dessine, cadre, ecran: (x, y) => [tx + (px(x) + CARTE.cw / 2) * k, ty + (py(y) + CARTE.ch / 2) * k, CARTE.cw * k], montre(z) { act = z && g.has(z.id) ? z : null; for (const [i, p] of g) { p.classList.toggle("on", i === act?.id); p.tour.classList.toggle("on", i === act?.id); } if (act) { const p = g.get(act.id); svg.append(p, p.tour); if (W()) cadre([act], 2.2); } else if (W()) pose2(); } };
 }
 
 async function ouOuvrir(id) {
@@ -2966,6 +3028,7 @@ async function ouOuvrir(id) {
   try { await loadOu(); } catch { corps.replaceChildren(el("p", { className: "old", textContent: "Les lieux n'ont pas pu être chargés. Vérifie ta connexion et recommence." })); return; }
   corps.replaceChildren(ouContenu(id));
 }
+function lienCarte(id) { const a = el("a", { href: "#carte-" + id, className: "btn arb oucr", textContent: "Voir chaque point sur la carte" }); a.onclick = () => { for (const x of document.querySelectorAll("dialog[open]")) x.close(); }; return a; }
 function ouContenu(id) {
   const o = { ...OU.o[id] }; if (o.r && o.d?.every(x => x[5] === 5)) delete o.d;   // une ressource à récolter : inutile de citer les serveurs spéciaux
   const tout = new Map(), puces = new Map(), note = (z, t) => { const x = ouZone(z); if (x && !tout.has(x.id)) tout.set(x.id, x); return x; };
@@ -2973,19 +3036,18 @@ function ouContenu(id) {
   const surCarte = [...tout.values()].filter(z => z.monde === 1 && z.cases.length), lieu = el("div", { className: "oulieu", role: "status" }); let carte = null;
   const choisir = z => {
     for (const [i, l] of puces) for (const b of l) b.setAttribute("aria-pressed", i === z.id); carte?.montre(z);
-    const v = `/travel ${z.x},${z.y}`, cp = bouton("Copier " + v, async () => { let ok = true; try { await navigator.clipboard.writeText(v); } catch { ok = false; } cp.textContent = ok ? "Copié : colle-le dans le chat du jeu" : "Copie impossible ici"; setTimeout(() => { cp.textContent = "Copier " + v; }, 2500); });
-    lieu.replaceChildren(el("div", {}, el("b", { textContent: z.nom + (z.cases.length ? ` [${z.x}, ${z.y}]` : "") }), el("span", { className: "sub", textContent: [z.reg !== z.nom ? z.reg : "", !z.cases.length ? "position inconnue" : z.dj ? "Donjon, position de l'entrée" : "", z.cases.length && z.monde !== 1 ? (OU.w[z.monde] && OU.w[z.monde] !== z.reg && OU.w[z.monde] !== z.nom ? `carte à part : ${OU.w[z.monde]}` : "pas sur la carte du monde") : ""].filter(Boolean).join(" · ") })), z.monde === 1 ? cp : "");
+    lieu.replaceChildren(el("div", {}, el("b", { textContent: z.nom }), z.cases.length ? coord(z.x, z.y) : "", el("span", { className: "sub", textContent: [z.reg !== z.nom ? z.reg : "", !z.cases.length ? "position inconnue" : z.dj ? "Donjon, position de l'entrée" : "", z.cases.length && z.monde !== 1 ? (OU.w[z.monde] && OU.w[z.monde] !== z.reg && OU.w[z.monde] !== z.nom ? `carte à part : ${OU.w[z.monde]}` : "pas sur la carte du monde") : ""].filter(Boolean).join(" · ") })), z.cases.length ? el("span", { className: "sub", textContent: "Clique sur la position pour copier le /travel." }) : "");
   };
   const puce = (zid, plus) => { const z = tout.get(zid); if (!z) return ""; const b = bouton(z.nom + (plus || ""), () => { choisir(z); if (matchMedia("(max-width:860px)").matches) (carte?.boite || lieu).scrollIntoView({ block: "nearest", behavior: "smooth" }); }, "ouz"); b.setAttribute("aria-pressed", false); if (!puces.has(zid)) puces.set(zid, []); puces.get(zid).push(b); return b; };
   /* une liste longue se déplie */
   const limite = (l, n, faire, mot) => { const z = el("div", { className: "oupuces" }, ...l.slice(0, n).map(faire)); if (l.length > n) { const b = bouton(`+ ${l.length - n} ${mot}`, () => { b.replaceWith(...l.slice(n).map(faire)); }, "ouplus"); z.append(b); } return z; };
   const blocs = [], bloc = (t, ...k) => blocs.push(el("section", {}, el("h3", { textContent: t }), ...k));
-  if (o.g || o.r) bloc(o.g ? `Se récolte : ${o.g[0]} niveau ${o.g[1]}` : "Se récolte", o.r ? el("p", { className: "sub", textContent: "Les zones où il y en a le plus d'abord, avec le nombre de points de récolte." }) : el("p", { className: "sub", textContent: "Les zones de récolte ne sont pas connues." }), o.r ? limite(o.r.filter(([z]) => tout.has(z)), 8, ([z, n]) => puce(z, ` (${n})`), "zones") : "");
+  if (o.g || o.r) bloc(o.g ? `Se récolte : ${o.g[0]} niveau ${o.g[1]}` : "Se récolte", o.r ? el("p", { className: "sub", textContent: "Les zones où il y en a le plus d'abord, avec le nombre de points de récolte." }) : el("p", { className: "sub", textContent: "Les zones de récolte ne sont pas connues." }), o.r ? limite(o.r.filter(([z]) => tout.has(z)), 8, ([z, n]) => puce(z, ` (${n})`), "zones") : "", o.r && o.g ? lienCarte(id) : "");
   if (o.d) {
     const c = x => x[5] || 0, n0 = o.d.map(x => ouNiv(x[3] || 0, x[4] || 0)), pareil = n0.every(t => t === n0[0]) && !o.d.some(x => c(x) === 2) ? n0[0] : "";
     const ligne = (x, i) => {
       const [m, a, z = a, na = 0, nb = 0, k = 0] = x, [n, l0, l1, f, pos, zs] = OU.m[m], cond = [k === 2 ? `Chasseur niveau ${na} minimum` : k ? OU_COND[k] : "", !pareil && k !== 2 && n0[i] ? "personnage " + n0[i] : ""].filter(Boolean).join(", "), planches = Math.floor(pos / 400);
-      return el("li", {}, planche(`img/mob${planches}.webp`, pos % 400, 20, [400, 400, 287][planches], 40), el("div", {}, el("b", { textContent: n }), el("span", { className: "sub", textContent: ` niv. ${l0 === l1 ? l0 : l0 + " à " + l1}` + (f & 1 ? " · Gardien de donjon" : f & 2 ? " · Archimonstre" : "") }), cond ? el("div", { className: "sub", textContent: cond[0].toUpperCase() + cond.slice(1) }) : "", zs.length ? limite(zs.filter(z => tout.has(z)), 3, z => puce(z), "zones") : el("div", { className: "sub", textContent: "Zone inconnue" })), el("b", { className: "outx", textContent: ouTaux(a, z) }));
+      return el("li", {}, planche(`img/mob${planches}.webp`, pos % 400, 20, 400, 40), el("div", {}, Object.assign(el("a", { href: `#${f & 1 ? "boss" : "monstre"}-${m}`, className: "oumb", textContent: n }), { onclick: fermerFenetres }), el("span", { className: "sub", textContent: ` niv. ${l0 === l1 ? l0 : l0 + " à " + l1}` + (f & 1 ? " · Gardien de donjon" : f & 2 ? " · Archimonstre" : "") }), cond ? el("div", { className: "sub", textContent: cond[0].toUpperCase() + cond.slice(1) }) : "", zs.length ? limite(zs.filter(z => tout.has(z)), 3, z => puce(z), "zones") : el("div", { className: "sub", textContent: "Zone inconnue" })), el("b", { className: "outx", textContent: ouTaux(a, z) }));
     };
     const ul = el("ul", { className: "oumobs" }), n = 8, tous = o.d.map((x, i) => [x, i]); ul.append(...tous.slice(0, n).map(([x, i]) => ligne(x, i)));
     const plus = tous.length > n ? bouton(`Voir les ${tous.length - n} autres monstres`, () => { ul.append(...tous.slice(n).map(([x, i]) => ligne(x, i))); plus.remove(); }) : "";
@@ -2995,12 +3057,540 @@ function ouContenu(id) {
   const noms = (l, src) => { const n = 6, ul = el("ul", { className: "ounoms" }, ...l.slice(0, n).map(i => el("li", { textContent: src[i] }))); if (l.length > n) { const b = bouton(`Voir les ${l.length - n} autres`, () => { b.closest("li").replaceWith(...l.slice(n).map(i => el("li", { textContent: src[i] }))); }, "ouplus"); ul.append(el("li", {}, b)); } return ul; };
   if (o.q) bloc(o.q.length > 1 ? "Récompense de quêtes" : "Récompense de quête", noms(o.q, OU.q));
   if (o.s) bloc("Récompense de succès", noms(o.s, OU.s));
-  if (o.n) bloc("À savoir", el("p", { textContent: o.n }));
+  if (o.n) bloc("À savoir", el("p", {}, ...avecCoords(o.n)));
   if (!blocs.length) { const t = DATA.types[items.get(id)?.type] || ""; blocs.push(el("p", { textContent: /^(Dragodinde|Muldo|Volkorne)/.test(ouNom(id)) ? "Cette monture s'obtient par l'élevage ou la capture." : "On ne sait pas encore d'où vient cet objet. Il peut venir d'un marchand, d'un événement ou de la boutique." }), el("p", { className: "sub", textContent: "Tu peux souvent l'acheter à l'hôtel de vente." })); }
   if (surCarte.length) carte = ouCarte(surCarte, choisir);
   const premier = (o.r || []).map(([z]) => z).concat((o.d || []).flatMap(([m]) => OU.m[m][5])).map(z => tout.get(z)).filter(Boolean), debut = premier.find(z => z.monde === 1) || premier[0]; if (debut) choisir(debut);
   return el("div", { className: "ougrid" + (tout.size ? "" : " seul") }, tout.size ? el("div", { className: "oudroite" }, carte?.boite || "", lieu) : "", el("div", { className: "outexte" }, ...blocs, el("p", { className: "sub oufin", textContent: "Données DofusDB. Les lieux et les taux peuvent changer avec une mise à jour du jeu." })));
 }
+/* ---------- coordonnées : un clic copie /travel ---------- */
+function coord(x, y) {
+  const v = `/travel ${x},${y}`, t = `[${x}, ${y}]`, s = el("span", { textContent: t }), b = el("button", { type: "button", className: "coord", title: "Copier " + v }, s); b.insertAdjacentHTML("beforeend", COPIE);
+  b.setAttribute("aria-label", `Copier ${v}`); let h = 0;
+  b.onclick = async e => { e.preventDefault(); e.stopPropagation(); let ok = true; try { await navigator.clipboard.writeText(v); } catch { ok = false; } s.textContent = ok ? "Copié !" : "Copie impossible"; b.classList.toggle("fait", ok); clearTimeout(h); h = setTimeout(() => { s.textContent = t; b.classList.remove("fait"); }, 1800); };
+  return b;
+}
+/* dans un texte libre (chat, notes du jeu), chaque [x, y] devient cliquable */
+const avecCoords = txt => { const l = []; let i = 0; for (const m of txt.matchAll(/\[\s*(-?\d{1,3})\s*[,;]\s*(-?\d{1,3})\s*\]/g)) { l.push(txt.slice(i, m.index), coord(+m[1], +m[2])); i = m.index + m[0].length; } l.push(txt.slice(i)); return l; };
+
+/* ---------- liste de courses : ce qu'on a déjà est retiré ---------- */
+/* le stock sert d'abord là où il évite le plus de travail : un objet déjà fabriqué dispense de ses ingrédients */
+function besoins(stock = prefs.dispo || {}) {
+  const acc = new Map(), reste = { ...stock };
+  const prendre = (id, n) => {
+    const e = acc.get(id) || { n: 0, pris: 0, fab: false }, t = Math.min(reste[id] || 0, n); acc.set(id, e); if (t) reste[id] -= t; e.n += n; e.pris += t; n -= t;
+    if (cost(id).how === "craft" && DATA.recettes[id]) { e.fab = true; if (n > 0) for (const [ing, q] of DATA.recettes[id]) prendre(ing, n * q); }
+  };
+  for (const [id, n] of Object.entries(prefs.liste)) for (const [ing, q] of DATA.recettes[id] || []) prendre(ing, n * q);
+  for (const [, e] of offrDays()) prendre(e[1], e[2]);
+  return acc;
+}
+const aAcheter = b => [...b].filter(([, e]) => !e.fab && e.n > e.pris).map(([id, e]) => [id, e.n - e.pris]);
+function setDispo(id, n) { const d = { ...prefs.dispo }; if (n > 0) d[id] = Math.min(9999999, Math.floor(n)); else delete d[id]; prefs.dispo = d; savePrefs(); }
+/* table des ressources : besoin, « j'en ai », reste. Rayer une ligne = tout avoir ; décocher remet la quantité d'avant */
+const avantRaye = new Map();
+function tableBesoins(l, fill, fab) {
+  const nom = id => items.get(id).name, fini = e => e.pris >= e.n, tri = [...l].sort((a, b) => fini(a[1]) - fini(b[1]) || nom(a[0]).localeCompare(nom(b[0]), "fr"));
+  const refaire = () => { setTimeout(() => { const f = document.activeElement?.id; fill(); if (f) document.getElementById(f)?.focus(); }); };
+  return el("div", { className: "tblw" }, el("table", { className: "tbl dispo" },
+    el("thead", {}, el("tr", {}, el("th", { textContent: fab ? "Objet" : "Ressource" }), el("th", { className: "n", textContent: "Besoin" }), el("th", { textContent: "J'en ai déjà" }), el("th", { className: "n", textContent: fab ? "À fabriquer" : "À acheter" }), fab ? null : el("th", { className: "n", textContent: "Prix" }))),
+    el("tbody", {}, ...tri.map(([id, e]) => {
+      const p = cost(id).c, r = e.n - e.pris, ok = fini(e), i = el("input", { type: "number", min: 0, className: "qty", id: "dispo-" + id, value: prefs.dispo?.[id] || "", placeholder: "0" }); i.setAttribute("aria-label", "J'en ai déjà : " + nom(id));
+      i.onchange = () => { setDispo(id, Math.max(0, +i.value || 0)); refaire(); };
+      const b = el("input", { type: "checkbox", checked: ok, id: "tout-" + id }); b.setAttribute("aria-label", `Rayer ${nom(id)}`);
+      b.onchange = () => { if (b.checked) { avantRaye.set(id, prefs.dispo?.[id] || 0); setDispo(id, e.n); } else { const a = avantRaye.get(id) || 0; setDispo(id, a < e.n ? a : 0); } refaire(); };
+      return el("tr", { className: ok ? "fini" : "" }, el("td", {}, el("label", { className: "who raye", title: ok ? "Remettre dans la liste" : "Rayer de la liste" }, b, icon(id, 36), el("span", { className: "name", textContent: nom(id) }))),
+        el("td", { className: "n", textContent: num(e.n) }), el("td", {}, el("div", { className: "dispo2" }, i)), el("td", { className: "n" }, ok ? el("span", { className: "sub", textContent: "Rien" }) : el("b", { textContent: num(r) })),
+        fab ? null : el("td", { className: "n" }, ok ? "—" : p === null ? "prix manquant" : kamas(p * r), ok || p === null || r === 1 ? null : el("div", { className: "sub", textContent: kamas(p) + " l'unité" })));
+    }))));
+}
+
+/* ---------- carte des ressources ---------- */
+let RC = null, rcLoad = null;
+const loadRc = () => rcLoad ||= fetch("recoltes.json").then(r => { if (!r.ok) throw new Error("recoltes.json"); return r.json(); }).then(d => { RC = d; RC.pos = new Map(); for (const c of d.c) { const k = c[0] + "," + c[1]; RC.pos.has(k) ? RC.pos.get(k).push(c) : RC.pos.set(k, [c]); }
+  RC.zt = new Map(); const note = c => { for (let i = 3; i < c.length; i += 2) { const k = c[i] + "/" + c[2]; RC.zt.set(k, (RC.zt.get(k) || 0) + c[i + 1]); } }; d.c.forEach(note); d.o.forEach(c => note(c.slice(1))); }).catch(e => { rcLoad = null; throw e; });
+const CTEINTES = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];   // une couleur par ressource choisie, sinon une par métier
+const carteS = { job: -1, sel: new Map(), txt: "", max: 200, moi: false, zaap: false, dj: false };
+const RCJ = ["Paysan", "Bûcheron", "Mineur", "Alchimiste", "Pêcheur"], rcJob = id => { const n = RC.j[RC.r[id][0]]; return n === "Base" ? 3 : RCJ.indexOf(n); };   // l'eau, sans métier, est rangée avec l'alchimie
+function rcChoisir(id, oui) { const s = carteS.sel; if (!oui) s.delete(id); else if (!s.has(id)) { const pris = new Set(s.values()); s.set(id, CTEINTES.findIndex((_, i) => !pris.has(i))); } if (s.size <= 8) for (const [k, v] of s) if (v < 0) { const pris = new Set(s.values()); s.set(k, CTEINTES.findIndex((_, i) => !pris.has(i))); } }
+
+async function carteView(suite) {
+  const titre = el("h1", { textContent: "Carte des ressources" }), etat = el("p", { className: "sub", role: "status", textContent: "Chargement de la carte…" });
+  app.replaceChildren(outilTabs("carte"), titre, etat, credit());
+  try { await Promise.all([loadRc(), loadOu().catch(() => null)]); } catch { etat.className = "old"; etat.textContent = "La carte n'a pas pu être chargée. Vérifie ta connexion et recommence."; return; }
+  if (!titre.isConnected) return;
+  const S = carteS; let mot = "", viser = null; const md = suite.match(/^d(\d+)$/);
+  if (/^\d+$/.test(suite) && RC.r[suite]) { S.sel.clear(); S.txt = ""; S.job = rcJob(+suite); rcChoisir(+suite, true); }
+  const deListe = () => aAcheter(besoins()).map(([id]) => id).filter(id => RC.r[id]);
+  const prendreListe = () => { const l = deListe(); S.sel.clear(); S.txt = ""; for (const id of l) rcChoisir(id, true); if (l.length) S.job = rcJob(l[0]); mot = l.length ? "" : "Aucune ressource à récolter dans ta liste de courses."; };
+  if (suite === "liste") prendreListe();
+  if (suite) history.replaceState(null, "", "#carte");
+
+  const nomR = id => items.get(id)?.name || "Ressource " + id, tous = Object.keys(RC.r).map(Number).sort((a, b) => RC.r[a][0] - RC.r[b][0] || RC.r[a][1] - RC.r[b][1] || nomR(a).localeCompare(nomR(b), "fr"));
+  const nivMoi = j => prefs.metiers?.[RC.j[j]] || 1, passe = id => { const [j, n] = RC.r[id]; return (S.txt || rcJob(id) === S.job) && (RC.j[j] === "Base" || n <= (S.moi ? nivMoi(j) : S.max)) && (!S.txt || norm(nomR(id)).includes(norm(S.txt))); };
+  let carte = null, connues = 0, vus = new Set(), choix = null, zonesVues = new Map(), flou = new Map();   // flou : zones où la ressource existe sans que toutes ses cases soient connues
+  const teinte = id => CTEINTES[S.sel.size && S.sel.size <= 8 ? S.sel.get(id) : RC.r[id][0]];
+  const lire = (c, tout) => { const l = []; for (let i = 3; i < c.length; i += 2) if (tout || vus.has(c[i])) l.push([c[i], c[i + 1]]); return l; };
+  const ici = (x, y, tout) => (RC.pos.get(x + "," + y) || []).map(c => [c, lire(c, tout)]).filter(x => x[1].length);
+  if (md) { S.dj = true; viser = +md[1]; }
+  const donjons = OU ? Object.keys(OU.z).map(ouZone).filter(z => z.dj && z.monde === 1 && z.cases.length) : [];
+
+  /* dessin : une case de couleur par carte du jeu, puis les images des ressources quand on est assez près */
+  const planches = new Map(), feuille = n => { if (!planches.has(n)) { const i = new Image(); i.onload = () => carte.dessine(); i.src = `img/s${n}.webp`; planches.set(n, i); } const i = planches.get(n); return i.complete && i.naturalWidth ? i : null; };
+  const image = s => { const i = new Image(); i.onload = () => carte?.dessine(); i.src = s; return i; }, iZaap = image("img/carte-zaap.png"), iDj = image("img/carte-donjon.png");
+  const dessine = (g, rect, W, H) => {
+    if (S.sel.size && S.sel.size <= 8) for (const f of flou.values()) { const l = [...f.ids.keys()]; g.globalAlpha = .26; l.forEach((id, i) => { g.fillStyle = teinte(id); for (const [x0, y0, n] of f.z.cases) { const [x, y, w, h] = rect(x0, y0); g.fillRect(x, y + h / l.length * i, w * n, h / l.length); } }); g.globalAlpha = 1; }
+    for (const l of RC.pos.values()) {
+      let [x, y, w, h] = rect(l[0][0], l[0][1]); if (x + w < 0 || y + h < 0 || x > W || y > H) continue;
+      const m = new Map(); for (const c of l) for (const [id, q] of lire(c)) m.set(id, (m.get(id) || 0) + q); if (!m.size) continue;
+      const t = new Map(); for (const [id, q] of m) { const c = teinte(id), v = t.get(c) || [0, id, 0]; v[0] += q; if (q > v[2]) { v[2] = q; v[1] = id; } t.set(c, v); } if (S.sel.size && w < 9) { x += w / 2 - 4.5; y += h / 2 - 4.5; w = h = 9; } let i = 0; const pas = w / t.size;
+      for (const [c, [q, id]] of t) {
+        const a = x + pas * i++; g.globalAlpha = w > 60 ? .8 : .92; g.fillStyle = c; g.fillRect(a, y, pas + .3, h); g.globalAlpha = 1; if (h < 11 || pas < 12) continue;
+        /* le nombre à récolter d'abord, l'image de la ressource à côté quand il y a la place */
+        const f = Math.min(h * .82, pas / (q > 9 ? 1.35 : 1), 22), im = pas >= f * 2.6 && pas >= 30 && (pos => pos >= 0 && [feuille(Math.floor(pos / 400)), pos % 400])(items.get(id)?.pos ?? -1), av = im && im[0], s = Math.min(h - 3, f * 1.3); g.font = `800 ${f}px sans-serif`; g.textBaseline = "middle"; g.textAlign = "center"; const lt = g.measureText(q).width, x0 = a + pas / 2 - (av ? (s + 2) / 2 : 0); g.lineWidth = Math.max(2, f * .22); g.lineJoin = "round"; g.strokeStyle = "rgba(5,10,16,.9)"; g.strokeText(q, x0, y + h / 2 + f * .06); g.fillStyle = "#fff"; g.fillText(q, x0, y + h / 2 + f * .06);
+        if (av) { const c2 = av.naturalWidth / 20, n = im[1]; g.drawImage(av, n % 20 * c2, Math.floor(n / 20) * c2, c2, c2, x0 + lt / 2 + 3, y + (h - s) / 2, s, s); }
+      }
+      if (w >= 9) { g.strokeStyle = "rgba(5,10,16,.85)"; g.lineWidth = 1; g.strokeRect(x + .5, y + .5, w - 1, h - 1); }
+    }
+    const logo = (im, x0, y0) => { const [x, y, w, h] = rect(x0, y0), s = Math.max(17, Math.min(40, w * 1.15)); if (x + w < -s || y + h < -s || x > W + s || y > H + s || !im.complete || !im.naturalWidth) return; g.drawImage(im, x + w / 2 - s / 2, y + h / 2 - s * .55, s, s); };
+    if (S.zaap) for (const [x, y] of RC.p) logo(iZaap, x, y); if (S.dj) for (const z of donjons) logo(iDj, z.x, z.y);    if (choix) { const [x, y, w, h] = rect(...choix); g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.strokeRect(x - 1, y - 1, w + 2, h + 2); }
+  };
+  const reperes = (x, y) => [...(S.zaap ? RC.p.filter(p => p[0] === x && p[1] === y).map(p => "Zaap : " + p[2]) : []), ...(S.dj ? donjons.filter(z => z.x === x && z.y === y).map(z => "Donjon : " + z.dj) : [])];
+  /* donjon sous le pointeur : son logo est plus grand que la case */
+  const djIci = (X, Y) => S.dj ? donjons.filter(z => { const [a, b, w] = carte.ecran(z.x, z.y), s = Math.max(17, Math.min(40, w * 1.15)) / 2 + 2; return Math.abs(X - a) <= s && Math.abs(Y - b) <= s; }) : [];
+  const ouvrirDj = async z => { try { await loadBe(); } catch { return false; } const d = BE.dj.find(d => d.zone === z.id && d.boss.length); if (!d) return false; if (document.fullscreenElement) await document.exitFullscreen().catch(() => {}); location.hash = "#boss-" + d.boss[0]; return true; };
+  const bulle = el("div", { className: "crtb", hidden: true }), copie = el("div", { className: "crtb crtc", hidden: true, role: "status" }), boxm = el("div", { className: "crtm" }); let hc = 0;
+  const copier = async (x, y, X, Y) => { const ok = await copierTravel(x, y); copie.textContent = ok ? `/travel ${x},${y} copié` : `Copie impossible : /travel ${x},${y}`; copie.hidden = false; copie.style.left = Math.max(4, Math.min(carte.boite.clientWidth - copie.offsetWidth - 4, X - copie.offsetWidth / 2)) + "px"; copie.style.top = Math.max(4, Y - 48) + "px"; clearTimeout(hc); hc = setTimeout(() => { copie.hidden = true; }, 1600); };
+  carte = ouCarte([], () => {}, { dessine, tout: "Voir toute la carte", plein: () => boxm, debut: () => { const z = viser && donjons.find(z => z.id === viser); if (z) carte.cadre([{ cases: [[z.x, z.y, 1]] }], 2.6); }, clic: async (x, y, X, Y) => { const d = djIci(X, Y); if (d.length === 1 && await ouvrirDj(d[0])) return; if (d.length) { choix = [d[0].x, d[0].y]; info(); carte.dessine(); return; } choix = [x, y]; info(); bulle.hidden = true; carte.dessine(); copier(x, y, X, Y); },
+    survol: (p, X, Y) => { const dj = p ? djIci(X, Y) : [], l = p && !dj.length ? ici(...p) : [], r = dj.length ? dj.map(z => `${z.dj} [${z.x}, ${z.y}] : clique pour voir le boss`) : p ? reperes(...p) : []; if (!p || !l.length && !r.length) { bulle.hidden = true; return; } const q = new Map(); for (const [, a] of l) for (const [id, n] of a) q.set(id, (q.get(id) || 0) + n);
+      bulle.replaceChildren(dj.length ? "" : el("b", { textContent: `[${p[0]}, ${p[1]}] ` + [...new Set(l.map(([c]) => RC.z[c[2]][0]))].join(", ") }), ...r.map(t => el("div", { textContent: t })), ...[...q].slice(0, 6).map(([id, n]) => el("div", { textContent: `${n} × ${nomR(id)}` })), q.size > 6 ? el("div", { textContent: `et ${q.size - 6} autres` }) : ""); bulle.hidden = false;
+      const W = carte.boite.clientWidth, H = carte.boite.clientHeight; bulle.style.left = Math.max(4, Math.min(W - bulle.offsetWidth - 4, X + 14)) + "px"; bulle.style.top = (Y + 18 + bulle.offsetHeight > H ? Y - bulle.offsetHeight - 10 : Y + 18) + "px"; } });
+  carte.boite.classList.add("cible"); carte.boite.append(bulle, copie);
+
+  /* sous la carte : la case choisie et les meilleures zones */
+  const detail = el("div", { className: "crtd", role: "status" }), best = el("div"), ailleurs = el("div");
+  const lesDj = c => S.dj ? donjons.filter(z => z.x === c[0] && z.y === c[1]).map(z => bouton("Boss : " + z.dj, () => ouvrirDj(z), "ouz")) : [];
+  const info = () => {
+    if (!choix) { detail.replaceChildren(el("span", { className: "sub", textContent: "Clique sur une case : son /travel est copié et tu vois ici ce qu'on y récolte. Clique sur un donjon pour ouvrir la fiche de son boss." })); return; }
+    const l = ici(...choix, !S.sel.size), r = reperes(...choix), fz = [...flou.values()].filter(f => f.z.cases.some(([x, y, n]) => y === choix[1] && choix[0] >= x && choix[0] < x + n)), nom = [...new Set(l.map(([c]) => { const [n, reg] = RC.z[c[2]]; return n === reg ? n : `${n}, ${reg}`; }))].join(" · "), q = new Map(); for (const [, a] of l) for (const [id, n] of a) q.set(id, (q.get(id) || 0) + n);
+    detail.replaceChildren(coord(...choix), el("div", {}, el("b", { textContent: nom || r.join(" · ") || (fz.length ? fz.map(f => f.z.nom).join(" · ") : (S.sel.size ? "Aucune des ressources choisies ici" : "Rien à récolter ici")) }), nom && r.length ? el("div", { className: "sub", textContent: r.join(" · ") }) : "", el("div", { className: "crtq" }, ...[...q].sort((a, b) => b[1] - a[1]).map(([id, n]) => el("a", { href: "#objet-" + id }, icon(id, 26), `${n} × ${nomR(id)}`)), ...lesDj(choix)), S.sel.size ? fz.map(f => el("div", { className: "sub", textContent: `Dans cette zone, case inconnue : ${[...f.ids].map(([id, n]) => `${n} × ${nomR(id)}`).join(", ")}` }))[0] || "" : ""));
+  };
+  const zones = () => {
+    zonesVues = new Map(); for (const c of RC.c) { const l = lire(c); if (!l.length) continue; const n = l.reduce((s, x) => s + x[1], 0), z = zonesVues.get(c[2]) || { n: 0, top: null, max: 0, cases: [] }; z.n += n; z.cases.push([c[0], c[1], 1]); if (n > z.max) { z.max = n; z.top = c; } zonesVues.set(c[2], z); }
+    connues = [...zonesVues.values()].reduce((s, z) => s + z.cases.length, 0); flou = new Map();
+    if (OU) for (const id of vus) for (const [z, nb] of OU.o[id]?.r || []) {
+      const m = nb - (RC.zt.get(id + "/" + z) || 0); if (m <= 0) continue; const f = flou.get(z) || { z: ouZone(z), ids: new Map() }; if (!f.z || f.z.monde !== 1 || !f.z.cases.length) continue;
+      f.ids.set(id, m); flou.set(z, f); const v = zonesVues.get(z) || { n: 0, top: [f.z.x, f.z.y], max: 0, cases: f.z.cases }; v.n += m; zonesVues.set(z, v);
+    }
+    const nomZ = z => RC.z[z]?.[0] || flou.get(z)?.z.nom, tri = [...zonesVues].sort((a, b) => b[1].n - a[1].n), puce = ([z, v]) => bouton(`${nomZ(z)} (${num(v.n)})`, () => { choix = [v.top[0], v.top[1]]; info(); carte.cadre([{ cases: v.cases }], 2.6); if (matchMedia("(max-width:860px)").matches) carte.boite.scrollIntoView({ block: "center", behavior: "smooth" }); }, "ouz"), p = el("div", { className: "oupuces" }, ...tri.slice(0, 8).map(puce));
+    if (tri.length > 8) { const b = bouton(`+ ${tri.length - 8} zones`, () => b.replaceWith(...tri.slice(8).map(puce)), "ouplus"); p.append(b); }
+    best.hidden = !S.sel.size; best.replaceChildren(el("h2", { textContent: "Meilleures zones" }), tri.length ? el("p", { className: "sub", textContent: "Avec le nombre de points de récolte. Clique pour y aller sur la carte." }) : el("p", { className: "sub", textContent: "Aucun point de récolte sur la carte du monde avec ces filtres." }), p);
+    const h = new Map(); for (const [m, ...c] of RC.o) { const l = lire(c); if (!l.length) continue; const n = l.reduce((s, x) => s + x[1], 0), k = m + "/" + c[2], v = h.get(k) || { m, z: c[2], n: 0, max: 0, top: null }; v.n += n; if (n > v.max) { v.max = n; v.top = c; } h.set(k, v); }
+    const hl = [...h.values()].sort((a, b) => b.n - a.n); ailleurs.hidden = !hl.length;
+    ailleurs.replaceChildren(el("details", { className: "crto" }, el("summary", { textContent: `Hors de la carte du monde : ${plur(hl.length, "zone")}` }), el("ul", { className: "ounoms" }, ...hl.map(v => el("li", {}, el("b", { textContent: RC.z[v.z][0] }), ` · ${RC.w[v.m] && RC.w[v.m] !== RC.z[v.z][0] ? RC.w[v.m] + ", " : ""}${plur(v.n, "point")}, la meilleure case : `, coord(v.top[0], v.top[1]))))));
+  };
+
+  /* filtres */
+  const chips = el("div", { className: "crtj", role: "group" }), entete = el("div", { className: "crte" }), liste = el("div", { className: "crtr" }), legende = el("div", { className: "crtg" }), compte = el("p", { className: "sub", role: "status" });
+  chips.setAttribute("aria-label", "Métiers"); const pastille = c => { const s = el("span", { className: "past" }); s.style.background = c; return s; };
+  const champ = el("input", { type: "search", placeholder: "Chercher : frêne, fer, ortie…", value: S.txt }); champ.setAttribute("aria-label", "Chercher une ressource"); champ.oninput = () => { S.txt = champ.value.trim(); liste.scrollTop = 0; maj(); };
+  const niv = el("input", { type: "number", min: 1, max: 200, className: "qty", value: S.max, disabled: S.moi }); niv.onchange = () => { S.max = Math.max(1, Math.min(200, Math.floor(+niv.value) || 200)); niv.value = S.max; maj(); };
+  const coche = (t, k, apres) => { const i = el("input", { type: "checkbox", checked: S[k] }); i.onchange = () => { S[k] = i.checked; apres?.(); maj(); }; return el("label", { className: "chk" }, i, k === "zaap" || k === "dj" ? el("span", { className: "rep " + k }) : "", t); };
+  const moi = coche("Selon mes niveaux de métier", "moi", () => { niv.disabled = S.moi; });
+  const maj = () => {
+    const ok = tous.filter(passe); vus = new Set(S.sel.keys());
+    chips.replaceChildren(...RCJ.map((n, j) => {
+      const nb = [...S.sel.keys()].filter(id => rcJob(id) === j).length, on = !S.txt && S.job === j, b = bouton("", () => { S.job = on ? -1 : j; S.txt = champ.value = ""; liste.scrollTop = 0; maj(); }, "crto1"); b.id = "rc-job" + j;
+      b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", n + (nb ? `, ${plur(nb, "ressource affichée", "ressources affichées")}` : "")); b.append(jobIcon(MET.metiers.indexOf(n), 40), el("span", { textContent: n }), nb ? el("span", { className: "nb", textContent: nb }) : ""); return b; }));
+    const reste = ok.filter(id => !S.sel.has(id));
+    entete.replaceChildren(...(ok.length && (S.txt || S.job >= 0) ? [el("span", { className: "sub", textContent: plur(ok.length, "ressource") }), reste.length ? bouton("Tout afficher", () => { mot = ""; for (const id of reste) rcChoisir(id, true); maj(); }, "ouz") : bouton("Tout enlever", () => { mot = ""; for (const id of ok) rcChoisir(id, false); maj(); }, "ouz")] : []));
+    const haut = liste.scrollTop, foc = document.activeElement?.id;
+    liste.replaceChildren(...ok.map(id => { const [j, n, t] = RC.r[id], on = S.sel.has(id), b = el("button", { type: "button", className: "crtl", id: "rc-" + id }, on ? pastille(teinte(id)) : el("span", { className: "past vide" }), icon(id, 30), el("span", {}, el("span", { className: "rcn", textContent: nomR(id) }), el("span", { className: "sub", textContent: RC.j[j] === "Base" ? "sans métier" : `${RC.j[j]} ${n}` })), el("span", { className: "sub", textContent: num(t) })); b.setAttribute("aria-pressed", on); b.onclick = () => { mot = ""; rcChoisir(id, !on); maj(); }; return b; }), ok.length ? "" : el("p", { className: "sub", textContent: S.txt || S.job >= 0 ? "Aucune ressource avec ce nom ou ce niveau." : "Clique sur un métier pour voir ses ressources, ou cherche par nom." }));
+    liste.scrollTop = haut; if (foc?.startsWith("rc-")) document.getElementById(foc)?.focus();
+    legende.replaceChildren(...(S.sel.size ? [...[...S.sel.keys()].map(id => { const b = bouton("", () => { rcChoisir(id, false); maj(); }, "ouz"); b.append(pastille(teinte(id)), nomR(id) + " ×"); b.setAttribute("aria-label", "Ne plus afficher " + nomR(id)); return b; }), ...(S.sel.size === 1 ? [bouton("Autres façons de l'obtenir", () => ouOuvrir([...S.sel.keys()][0]), "ouplus")] : []), bouton("Tout effacer", () => { S.sel.clear(); maj(); }, "ouplus")] : []));
+    zones(); info(); bulle.hidden = true; const cases = connues;
+    compte.textContent = mot || (S.sel.size ? `${plur(S.sel.size, "ressource choisie", "ressources choisies")}, sur ${plur(cases, "carte")} du jeu.${flou.size && S.sel.size <= 8 ? " En clair : les zones où il y en a aussi, sans qu'on connaisse toutes les cases." : ""}` : "Rien n'est affiché pour l'instant. Choisis un métier, puis les ressources à voir sur la carte."); carte.dessine();
+  };
+  const bl = Object.keys(prefs.liste).length || offrDays().length ? bouton("Celles de ma liste de courses", () => { prendreListe(); champ.value = ""; maj(); }, "arb") : "";
+  boxm.append(legende, carte.boite, detail);
+  etat.remove(); app.lastElementChild.before(compte, el("div", { className: "crt" },
+    el("section", { className: "panel crtf" }, chips, champ, entete, liste, el("div", { className: "crtn" }, el("label", { className: "lab nivl" }, "Niveau maximum", niv), hasLevels() ? moi : ""), el("div", { className: "crtn" }, coche("Zaaps", "zaap"), donjons.length ? coche("Donjons", "dj") : ""), bl),
+    boxm), el("section", { className: "panel crtz" }, best, ailleurs, el("p", { className: "sub oufin", textContent: "Positions DofusDB, relevées en grande partie en 2023 : certaines ont pu bouger depuis et il en manque, surtout pour la pêche. Un point de récolte peut être vide si quelqu'un vient de passer." })));
+  maj(); if (viser) { const z = donjons.find(z => z.id === viser); if (z) { choix = [z.x, z.y]; info(); } else mot = "Ce donjon est hors de la carte du monde.", compte.textContent = mot; }
+}
+/* ---------- onglet Outils : carte, chasse au trésor, bestiaires ---------- */
+const OUTILS = [["outils", "Tous les outils"], ["carte", "Carte"], ["chasse", "Chasse au trésor"], ["elevage", "Croisements"], ["boss", "Boss"], ["monstres", "Monstres"]];
+const outilTabs = cur => (el("div", { className: "seg tabs outi" }, ...OUTILS.map(([k, t]) => { const a = el("a", { href: "#" + k, textContent: t }); a.setAttribute("aria-current", k === cur ? "page" : "false"); return a; })));
+const fermerFenetres = () => { for (const x of document.querySelectorAll("dialog[open]")) x.close(); };
+async function copierTravel(x, y) { try { await navigator.clipboard.writeText(`/travel ${x},${y}`); return true; } catch { return false; } }
+
+/* ---------- bestiaires ---------- */
+let BE = null, beLoad = null;
+const loadBe = () => beLoad ||= fetch("bestiaire.json").then(r => { if (!r.ok) throw new Error("bestiaire.json"); return r.json(); }).then(d => {
+  d.l = Object.entries(d.m).map(([id, m]) => ({ id: +id, nom: m[0], race: m[1], boss: !!(m[2] & 1), archi: !!(m[2] & 2), quete: !!(m[2] & 4), fl: m[2], img: m[3], imb: m[4], gr: m[5], so: m[6], zo: m[7], dj: [], cle: norm(m[0]) })); d.i = new Map(d.l.map(m => [m.id, m]));
+  d.dj = d.d.map((x, i) => ({ i, nom: x[0], niv: x[1], min: x[2], boss: x[3], mobs: x[4], zone: x[5], clef: x[6], defis: x[7], pos: x[8] || null })); for (const j of d.dj) for (const b of j.boss) d.i.get(b)?.dj.push(j);
+  return BE = d;
+}).catch(e => { beLoad = null; throw e; });
+const beImg = (m, s) => m.imb >= 0 ? planche("img/mobboss.webp", m.imb, 16, 151, s) : planche(`img/mob${Math.floor(m.img / 400)}.webp`, m.img % 400, 20, 400, s);
+const beNiv = m => { const a = m.gr[0][0], z = m.gr[m.gr.length - 1][0]; return a === z ? `niveau ${z}` : `niveau ${a} à ${z}`; };
+const beZone = z => { const x = BE.z[z]; return x ? x[0] : ""; };
+const beHref = m => `#${m.boss ? "boss" : "monstre"}-${m.id}`;
+const beF = { boss: { q: "", min: 1, max: 200, reg: "", tri: "niv" }, mob: { q: "", min: 1, max: 200, reg: "", tri: "niv", type: "" } };
+const attendre = (titre, tab) => { const e = el("p", { className: "sub", role: "status", textContent: "Chargement…" }); app.replaceChildren(outilTabs(tab), el("h1", { textContent: titre }), e, credit()); return e; };
+
+async function bestiaireView(boss, id) {
+  const tab = boss ? "boss" : "monstres", etat = attendre(boss ? "Bestiaire des boss" : "Bestiaire des monstres", tab);
+  try { await loadBe(); } catch { etat.className = "old"; etat.textContent = "Le bestiaire n'a pas pu être chargé. Vérifie ta connexion et recommence."; return; }
+  if (!etat.isConnected) return;
+  const m = id && BE.i.get(+id); if (m) return monstreView(m);
+  const F = beF[boss ? "boss" : "mob"], tous = BE.l.filter(x => x.boss === boss), g = el("div", { className: "begr" }), n = el("p", { className: "sub", role: "status" }), plus = bouton("Voir plus", () => { lim += 60; fill(); }, "more"); let lim = 60;
+  const regs = [...new Set(tous.flatMap(x => x.zo.map(z => BE.z[z]?.[1])))].filter(x => x !== undefined).sort((a, b) => BE.a[a].localeCompare(BE.a[b], "fr"));
+  const q = el("input", { type: "search", placeholder: boss ? "Nom du boss ou du donjon…" : "Nom du monstre, famille ou zone…", value: F.q }); q.oninput = () => { F.q = q.value; lim = 60; fill(); };
+  const nb = k => { const i = el("input", { type: "number", min: 1, max: 250, className: "qty", value: F[k] }); i.onchange = () => { F[k] = +i.value || (k === "min" ? 1 : 250); lim = 60; fill(); }; return i; };
+  const sel = (k, l) => { const s = el("select", {}, ...l.map(([v, t]) => el("option", { value: v, textContent: t, selected: String(F[k]) === String(v) }))); s.onchange = () => { F[k] = s.value; lim = 60; fill(); }; return s; };
+  const fill = () => {
+    const w = norm(F.q.trim()), hi = m => m.gr[m.gr.length - 1][0], l = tous.filter(m => (!w || m.cle.includes(w) || m.dj.some(d => norm(d.nom).includes(w)) || (!boss && (norm(BE.r[m.race]).includes(w) || m.zo.some(z => norm(beZone(z)).includes(w))))) && hi(m) >= F.min && m.gr[0][0] <= (F.max >= 200 ? 9999 : F.max) && (F.reg === "" || m.zo.some(z => String(BE.z[z]?.[1]) === F.reg)) && (boss || !F.type || (F.type === "archi" ? m.archi : F.type === "quete" ? m.quete : !m.archi && !m.quete)));
+    l.sort((a, b) => F.tri === "nom" ? a.nom.localeCompare(b.nom, "fr") : hi(a) - hi(b) || a.nom.localeCompare(b.nom, "fr"));
+    n.textContent = l.length ? plur(l.length, boss ? "boss" : "monstre", boss ? "boss" : "monstres") : "Rien ne correspond. Élargis les niveaux ou efface la recherche.";
+    g.replaceChildren(...l.slice(0, lim).map(m => el("a", { href: beHref(m), className: "bec" }, beImg(m, 64), el("span", {}, el("b", { textContent: m.nom }), el("span", { className: "sub", textContent: beNiv(m) }), el("span", { className: "sub", textContent: m.dj[0]?.nom || (m.archi ? "Archimonstre" : "") || (m.zo.length ? beZone(m.zo[0]) + (m.zo.length > 1 ? ` et ${m.zo.length - 1} autre${m.zo.length > 2 ? "s" : ""}` : "") : BE.r[m.race]) })))));
+    plus.hidden = l.length <= lim;
+  };
+  const lab = (t, x, c = "") => el("label", { className: c }, t, x);
+  etat.replaceWith(el("section", { className: "panel ctl befl" }, lab("Chercher", q, "large"), lab("Niveau mini", nb("min")), lab("Niveau maxi", nb("max")), lab("Région", sel("reg", [["", "Toutes"], ...regs.map(r => [r, BE.a[r]])])), boss ? "" : lab("Type", sel("type", [["", "Tous"], ["normal", "Normaux"], ["archi", "Archimonstres"], ["quete", "De quête"]])), lab("Trier par", sel("tri", [["niv", "Niveau"], ["nom", "Nom"]]))), n, g, plus);
+  fill();
+}
+
+/* une capacité : sa description officielle d'abord, puis ce que fait chaque ligne */
+const E_MOT = [[/ Neutre/, "e0"], [/ Terre| Force/, "e1"], [/ Feu| Intelligence/, "e2"], [/ Eau| Chance/, "e3"], [/ Air| Agilité/, "e4"]];
+function beSort(i) {
+  const [nom, pa, p0, p1, fl, cc, rel, ini, tour, cible, desc, l] = BE.s[i], passif = fl & 16, meta = passif ? ["Actif dès le début du combat"] : [`${pa} PA`, p1 ? (p0 === p1 ? `portée ${p1}` : `portée ${p0} à ${p1}`) + (fl & 8 ? " modifiable" : "") : "sur lui-même", fl & 1 ? "en ligne" : "", fl & 2 ? "en diagonale" : "", p1 && !(fl & 4) ? "sans ligne de vue" : "", cc ? `critique ${cc} %` : "", rel ? `relance ${plur(rel, "tour")}` : "", ini ? `pas avant ${plur(ini, "tour")}` : "", tour ? `${tour} par tour` : "", cible ? `${cible} par cible` : ""];
+  const ul = el("ul", { className: "bel" }, ...l.map(t => { const p = t.match(/^>*/)[0].length, s = t.slice(p), m = s.match(/^(.*?)( \(.*\))?$/), c = E_MOT.find(([r]) => r.test(m[1])), li = el("li", {}, el("span", { className: c ? c[1] : "", textContent: m[1] }), m[2] ? el("span", { className: "sub", textContent: m[2] }) : ""); if (p) li.style.marginLeft = p * 18 + "px"; return li; }));
+  const long = desc.length > 60, txt = long ? el("div", { className: "bed" }, ...desc.split(/\s*•\s*/).map((t, k) => el("p", { className: k ? "pt" : "", textContent: t }))) : "";
+  return el("li", { className: "bes" + (passif ? " passif" : "") }, el("h3", {}, nom || "Capacité", passif ? el("span", { className: "tag", textContent: "Passif" }) : ""), el("div", { className: "sub", textContent: meta.filter(Boolean).join(" · ") }), txt, l.length ? (long || l.length > 10 ? el("details", {}, el("summary", { textContent: "Détail des effets" }), ul) : ul) : "");
+}
+const beLien = m => el("a", { href: beHref(m), className: "bel1" }, beImg(m, 44), el("span", {}, el("b", { textContent: m.nom }), el("span", { className: "sub", textContent: beNiv(m) })));
+function monstreView(m) {
+  const g0 = m.gr[0], g = m.gr[m.gr.length - 1], ecart = i => g0[i] === g[i] ? num(g[i]) : `${num(Math.min(g0[i], g[i]))} à ${num(Math.max(g0[i], g[i]))}`, fait = (t, v) => el("div", {}, el("b", { textContent: v }), el("span", { textContent: t }));
+  const res = el("ul", { className: "ber" }, ...["Neutre", "Terre", "Feu", "Eau", "Air"].map((t, i) => { const a = g0[9 + i], v = g[9 + i], b = el("span", { className: "bar" }), f = el("i"); f.style.cssText = `width:${Math.min(100, Math.abs(v))}%`; b.append(f); return el("li", { className: "e" + i + (v < 0 ? " neg" : "") }, el("span", { textContent: t }), b, el("b", { textContent: (a === v ? "" : Math.min(a, v) + " à ") + Math.max(a, v) + " %" })); }));
+  const faible = Math.min(...g.slice(9, 14)), el5 = ["Neutre", "Terre", "Feu", "Eau", "Air"].filter((_, i) => g[9 + i] === faible), non = [m.fl & 8 ? "poussé" : "", m.fl & 16 ? "échangé de place" : "", m.fl & 32 ? "porté" : ""].filter(Boolean);
+  const butin = el("section", { className: "panel", hidden: true }), blocs = [];
+  for (const d of m.dj) {
+    const c = d.pos && el("p", {}, "Entrée du donjon : ", coord(d.pos[0], d.pos[1])), voir = OU || true ? bouton("Voir le donjon sur la carte", () => { location.hash = `#carte-d${d.zone}`; }, "arb") : "";
+    blocs.push(el("section", { className: "panel" }, el("h2", { textContent: d.nom }), el("p", { className: "sub", textContent: `Niveau conseillé ${d.niv}` + (d.min > 1 ? `, accessible dès le niveau ${d.min}` : "") }), c || "", items.has(d.clef) ? el("a", { className: "who", href: "#objet-" + d.clef }, icon(d.clef, 32), el("span", { textContent: items.get(d.clef).name })) : "", d.zone ? voir : ""));
+    if (d.defis.length) blocs.push(el("section", { className: "panel" }, el("h2", { textContent: "Défis à réaliser" }), el("p", { className: "sub", textContent: `${plur(d.defis.length, "succès", "succès")} dans ce donjon, ${num(d.defis.reduce((s, x) => s + x[1], 0))} points en tout.` }), el("ul", { className: "bdf" }, ...d.defis.map(([n, p, c, t]) => { const [a, ...r] = t.split(/\s*•\s*/); return el("li", {}, el("div", {}, el("b", { textContent: c || n }), c ? el("span", { className: "sub", textContent: n }) : ""), el("span", { className: "tag", textContent: plur(p, "point") }), el("p", {}, a, r.length ? el("ul", {}, ...r.map(x => el("li", { textContent: x }))) : "")); }))));
+    const am = d.mobs.filter(x => x !== m.id && BE.i.has(x)).map(x => BE.i.get(x)); if (am.length) blocs.push(el("section", { className: "panel" }, el("h2", { textContent: "Dans ce donjon" }), el("div", { className: "bel2" }, ...am.map(beLien))));
+  }
+  if (!m.dj.length && m.zo.length) blocs.push(el("section", { className: "panel" }, el("h2", { textContent: "Où le trouver" }), el("ul", { className: "ounoms" }, ...m.zo.slice(0, 20).map(z => el("li", { textContent: [...new Set([beZone(z), BE.a[BE.z[z]?.[1]]])].filter(Boolean).join(", ") })), m.zo.length > 20 ? el("li", { className: "sub", textContent: `et ${m.zo.length - 20} autres zones` }) : "")));
+  app.replaceChildren(outilTabs(m.boss ? "boss" : "monstres"), el("p", {}, el("a", { href: m.boss ? "#boss" : "#monstres", textContent: m.boss ? "← Tous les boss" : "← Tous les monstres" })),
+    el("div", { className: "bet" }, beImg(m, 112), el("div", {}, el("h1", { textContent: m.nom }), el("p", { className: "sub", textContent: [beNiv(m), BE.r[m.race], m.boss ? "Boss" : m.archi ? "Archimonstre" : m.quete ? "Monstre de quête" : ""].filter(Boolean).join(" · ") }), non.length ? el("p", { textContent: `Ne peut pas être ${non.join(", ")}.` }) : "")),
+    el("div", { className: "beg" }, el("div", { className: "stack" }, el("section", { className: "panel" }, el("h2", { textContent: "Capacités" }), m.so.length ? el("ul", { className: "besl" }, ...m.so.map(beSort)) : el("p", { className: "sub", textContent: "Ses capacités ne sont pas connues." }))),
+      el("div", { className: "stack" }, el("section", { className: "panel" }, el("h2", { textContent: "Caractéristiques" }), el("div", { className: "facts bfa" }, fait("points de vie", ecart(1)), fait("PA", ecart(2)), fait("PM", ecart(3)), fait("esquive PA", ecart(4)), fait("esquive PM", ecart(5)), fait("tacle", ecart(7)), fait("initiative", ecart(6))), el("h3", { textContent: "Résistances" }), res, el("p", { className: "sub", textContent: el5.length === 5 ? "Aucun élément n'est meilleur qu'un autre." : `Élément le plus efficace : ${el5.join(", ")}.` })), ...blocs, butin)),
+    el("p", { className: "sub oufin", textContent: "Données DofusDB. Les valeurs peuvent changer avec une mise à jour du jeu." }), credit());
+  loadOu().then(() => { const l = []; for (const [id, o] of Object.entries(OU.o)) for (const x of o.d || []) if (x[0] === m.id) { l.push([+id, x]); break; } if (!l.length || !butin.isConnected) return;
+    l.sort((a, b) => (b[1][2] ?? b[1][1]) - (a[1][2] ?? a[1][1])); butin.hidden = false; butin.replaceChildren(el("h2", { textContent: "Butin" }), el("p", { className: "sub", textContent: "Taux de base, sans prospection." }), el("ul", { className: "beb" }, ...l.map(([id, x]) => { const c = [items.has(id) ? icon(id, 30) : EQ?.m.has(id) ? eqIcon(EQ.m.get(id), 30) : "", el("span", { textContent: ouNom(id) })]; return ouNom(id) ? el("li", {}, items.has(id) ? el("a", { href: "#objet-" + id }, ...c) : el("span", { className: "l" }, ...c), el("b", { textContent: ouTaux(x[1], x[2] ?? x[1]) })) : ""; }))); }).catch(() => {});
+}
+
+/* ---------- chasse au trésor ---------- */
+let CH = null, chLoad = null;
+const loadCh = () => chLoad ||= fetch("chasse.json").then(r => { if (!r.ok) throw new Error("chasse.json"); return r.json(); }).then(d => { d.p = new Map(d.c.map(([x, y, h, b, g, dr, ...i]) => [x + "," + y, { x, y, i, h, b, g, d: dr }])); return CH = d; }).catch(e => { chLoad = null; throw e; });
+const DIRS = { h: ["↑", "vers le haut", 0, -1], g: ["←", "vers la gauche", -1, 0], d: ["→", "vers la droite", 1, 0], b: ["↓", "vers le bas", 0, 1] };
+const PHO = -1;   // le Phorreur se cherche de carte en carte : sa position n'est écrite nulle part
+const LCH = "freekama-chasse"; let chS = { x: null, y: null, dir: "", pas: [], auto: true };
+try { const s = JSON.parse(localStorage.getItem(LCH) || "{}"); chS = { ...chS, ...s, dir: "" }; } catch {}
+const chSave = () => { try { localStorage.setItem(LCH, JSON.stringify(chS)); } catch {} };
+/* les cartes traversées dans une direction, dix au plus. On suit les passages du jeu : certains sont bloqués, d'autres décalent d'une ligne.
+   Depuis une carte dont on ne connaît pas les passages, on part tout droit. */
+function chRoute(x, y, dir) {
+  const [, , dx, dy] = DIRS[dir], l = [], pas = c => dx ? (c.x - x) * dx : (c.y - y) * dy; let c = CH.p.get(x + "," + y), droit = !c;
+  if (droit) { for (let k = 1; k <= 10 && !c; k++) c = CH.p.get(x + dx * k + "," + (y + dy * k)); if (!c) return l; l.push({ c, k: pas(c) }); }
+  for (;;) { const n = c[dir]; c = n < 0 ? null : n ? CH.p.get(CH.c[n - 1][0] + "," + CH.c[n - 1][1]) : CH.p.get(c.x + dx + "," + (c.y + dy)); if (!c || pas(c) < 1 || pas(c) > 10 || l.length > 10) return l; l.push({ c, k: pas(c) }); }
+}
+/* chaque indice visible dans une direction, à sa première apparition */
+function chVus(x, y, dir) { const m = new Map(); for (const { c, k } of chRoute(x, y, dir)) for (const i of c.i) if (!m.has(i)) m.set(i, { i, k, x: c.x, y: c.y }); return m; }
+const chNom = i => i === PHO ? "Phorreur" : CH.n[i];
+function lirePos(t) { const m = String(t).match(/(-?\d{1,3})\s*[,;\s]\s*(-?\d{1,3})/); return m ? [+m[1], +m[2]] : null; }
+
+/* ---- lecture de la fenêtre « Chasse au trésor » ---- */
+let ocrCh = null;
+async function chOcr() {
+  if (ocrCh) return ocrCh; if (!window.Tesseract) await loadScript("ocr/tesseract.min.js"); if (!window.FKReader) await loadScript("reader.js");
+  const w = await Tesseract.createWorker("fra", 1, { workerPath: "ocr/worker.min.js", corePath: "ocr/", langPath: "ocr/", gzip: true, cacheMethod: "none", logger: () => {} }); await w.setParameters({ tessedit_pageseg_mode: "11" }); return ocrCh = w;
+}
+/* mots lus dans un morceau d'image, avec leur place dans l'image de départ */
+async function chMots(img, z, f, lo, hi) {
+  const c = FKReader.crop(img, z.x0, z.y0, z.x1, z.y1, f, lo, hi), d = (await (await chOcr()).recognize(toCanvas(c), {}, { blocks: true, text: true })).data;
+  const mots = d.words || (d.blocks || []).flatMap(b => b.paragraphs.flatMap(p => p.lines.flatMap(l => l.words)));
+  return mots.filter(m => m.text.trim()).map(m => ({ t: m.text.trim(), x0: z.x0 + m.bbox.x0 / f, x1: z.x0 + m.bbox.x1 / f, y0: z.y0 + m.bbox.y0 / f, y1: z.y0 + m.bbox.y1 / f }));
+}
+const chLignes = mots => { const l = []; for (const m of [...mots].sort((a, b) => a.y0 + a.y1 - b.y0 - b.y1)) { const c = (m.y0 + m.y1) / 2, g = l.find(g => Math.abs(g.c - c) < Math.max(5, (g.h + m.y1 - m.y0) * .3)); if (g) { g.m.push(m); g.h = Math.max(g.h, m.y1 - m.y0); } else l.push({ c, h: m.y1 - m.y0, m: [m] }); } for (const g of l) { g.m.sort((a, b) => a.x0 - b.x0); g.t = g.m.map(m => m.t).join(" "); } return l.sort((a, b) => a.c - b.c); };
+const chDep = t => { const m = t.replace(/[–—−~]/g, "-").replace(/[Oo](?=[,\]])/g, "0").match(/d.{0,2}part\D*?(-?)\s*(\d{1,3})\s*[,.;]\s*(-?)\s*(\d{1,3})/i); return m && [+(m[1] + m[2]), +(m[3] + m[4])]; };
+/* cherche la fenêtre par bandes verticales : elle est presque toujours collée à un bord */
+async function chChercher(img) {
+  const W = img.width, H = img.height, n = Math.max(1, Math.round(W / 480 * 1080 / Math.max(H, 700))), l = W / n, ordre = [...Array(n).keys()].sort((a, b) => Math.min(a, n - 1 - a) - Math.min(b, n - 1 - b) || b - a), f = Math.max(1, Math.min(3, 2160 / H));
+  for (const i of ordre) {
+    const z = { x0: Math.max(0, Math.round(i * l - l * .3)), x1: Math.min(W, Math.round((i + 1) * l + l * .3)), y0: 0, y1: H };
+    for (const g of chLignes(await chMots(img, z, f, 110, 215))) { const k = g.m.findIndex(m => /^\W*d.{0,2}part/i.test(m.t)); if (k < 0) continue; const m = g.m[k], h = Math.max(9, m.y1 - m.y0); return { x0: Math.max(0, m.x0 - h * 3.4), x1: Math.min(W, m.x0 + h * 24), y0: Math.max(0, m.y0 - h * 5), y1: Math.min(H, m.y1 + h * 22), h }; }
+  }
+  return null;
+}
+/* sens d'une flèche : la tache claire juste avant le texte. La pointe est du côté où elle est la plus large. */
+function chFleche(img, m) {
+  const h = m.y1 - m.y0, c = (m.y0 + m.y1) / 2, x0 = Math.max(0, Math.round(m.x0 - h * 2.6)), x1 = Math.round(m.x0 - h * .15), y0 = Math.max(0, Math.round(c - h * .95)), y1 = Math.min(img.height, Math.round(c + h * .95)), w = x1 - x0, H = y1 - y0; if (w < 5 || H < 5) return "";
+  const v = new Float32Array(w * H); let mx = 0, moy = 0; for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) { const i = ((y + y0) * img.width + x + x0) * 4, q = Math.min(img.data[i], img.data[i + 1], img.data[i + 2]); v[y * w + x] = q; mx = Math.max(mx, q); moy += q; }
+  moy /= w * H; if (mx - moy < 45) return ""; const s = moy + (mx - moy) * .55, vu = new Uint8Array(w * H); let best = null;
+  for (let i = 0; i < w * H; i++) { if (vu[i] || v[i] < s) continue; const p = [i], q = []; vu[i] = 1; while (p.length) { const a = p.pop(); q.push(a); const x = a % w, y = (a - x) / w; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy, b = Y * w + X; if (X >= 0 && Y >= 0 && X < w && Y < H && !vu[b] && v[b] >= s) { vu[b] = 1; p.push(b); } } } if (!best || q.length > best.length) best = q; }
+  if (!best || best.length < h * h * .08) return ""; const X = best.map(a => a % w), Y = best.map(a => Math.floor(a / w)), a = Math.min(...X), b = Math.max(...X), d = Math.min(...Y), e = Math.max(...Y), lw = b - a + 1, lh = e - d + 1;
+  if (Math.max(lw, lh) / Math.min(lw, lh) < 1.12) return "";
+  const horiz = lw > lh, P = horiz ? X : Y, O = horiz ? Y : X, p0 = horiz ? a : d, L = horiz ? lw : lh, etendue = (u, z) => { let i = 1e9, k = -1; P.forEach((p, j) => { const t = (p - p0 + .5) / L; if (t >= u && t < z) { i = Math.min(i, O[j]); k = Math.max(k, O[j]); } }); return k < 0 ? 0 : k - i + 1; }, A = etendue(0, .45), Z = etendue(.55, 1); if (A === Z) return "";
+  return horiz ? (Z > A ? "d" : "g") : (Z > A ? "b" : "h");
+}
+/* nom d'indice le plus proche ; le drapeau à droite laisse parfois un caractère parasite */
+function chIndice(t) {
+  const mots = norm(t).replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim().split(" "); let best = null;
+  const lev = (a, b) => { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c.push(Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))); p = c; } return p[b.length]; };
+  if (/ph?or?r?eur/.test(mots.join(" "))) return { i: PHO, s: 1 };
+  for (let a = 0; a <= Math.min(2, mots.length - 1); a++) for (let z = mots.length; z > a && z >= mots.length - 3; z--) { const q = mots.slice(a, z).join(" "); if (q.length < 3) continue; CH.cles.forEach((k, i) => { if (Math.abs(k.length - q.length) > Math.max(1, k.length * .3)) return; const s = 1 - lev(q, k) / Math.max(q.length, k.length) - (a + mots.length - z) * .004; if (!best || s > best.s) best = { i, s }; }); }
+  return best && best.s >= .74 ? best : null;
+}
+async function chLire(img, z) {
+  CH.cles ||= CH.n.map(n => norm(n).replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim()); const f = Math.max(1, Math.min(5, 34 / z.h)); let dernier = null;
+  for (const [lo, hi] of [[120, 215], [95, 180], [150, 240]]) {
+    const L = chLignes(await chMots(img, z, f, lo, hi)), k = L.findIndex(g => chDep(g.t)); if (k < 0) continue; const dep = chDep(L[k].t), gauche = L[k].m.find(m => /d.{0,2}part/i.test(m.t)).x0, et = L.slice(0, k).map(g => g.t.match(/(\d)\s*\/\s*(\d)/)).find(Boolean), r = { dep, etape: et ? et[1] + "/" + et[2] : "", l: [], combat: false, flou: 0 };
+    for (const g of L.slice(k + 1)) {
+      const t = g.t; if (/essai|restant/i.test(t)) break; if (/comba/i.test(t)) { r.combat = true; continue; }
+      const m = g.m.filter(m => m.x0 > gauche - z.h * .8), txt = m.map(m => m.t).join(" "); if (norm(txt).replace(/[^a-z]/g, "").length < 3) continue; const i = chIndice(txt), xt = (m.find(m => norm(m.t).replace(/[^a-z]/g, "").length > 1) || m[0]).x0, b = { y0: g.c - z.h / 2, y1: g.c + z.h / 2 };
+      /* la flèche est juste avant le nom ; si la lecture a collé la flèche au nom, on part du bord de « Départ » */
+      const dir = chFleche(img, { ...b, x0: xt }) || chFleche(img, { ...b, x0: gauche }); if (!i) { r.flou++; r.l.push({ i: null, t: txt, dir }); continue; }
+      r.l.push({ i: i.i, t: txt, dir });
+    }
+    while (r.l.length && r.l[r.l.length - 1].i === null && r.l.length > 1 && !r.l[r.l.length - 1].dir) r.l.pop();
+    if (!dernier || r.flou < dernier.flou || r.l.length > dernier.l.length) dernier = r; if (r.l.length && !r.l.some(x => x.i === null)) break;
+  }
+  return dernier;
+}
+/* position écrite en haut à gauche du jeu : sert seulement à savoir où le Phorreur a été trouvé.
+   Plusieurs lectures avec des contrastes différents : il en faut deux d'accord, et sur une carte possible */
+async function chIci(img, cartes) {
+  const z = { x0: 0, y0: 0, x1: Math.round(img.width * .3), y1: Math.round(img.height * .16) }, f = Math.max(1, Math.min(4, 2700 / img.height)), v = new Map(), W = z.x1, H = z.y1, b = { width: W, height: H, data: new Uint8ClampedArray(W * H * 4) };
+  /* la plus faible des trois couleurs : le blanc du texte y reste clair, l'herbe et le sable deviennent sombres */
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * img.width + x) * 4, o = (y * W + x) * 4; b.data[o] = b.data[o + 1] = b.data[o + 2] = Math.min(img.data[i], img.data[i + 1], img.data[i + 2]); b.data[o + 3] = 255; }
+  for (const [u, lo, hi] of [[1, 150, 245], [.72, 130, 240], [1, 190, 252], [.85, 100, 220], [.6, 170, 250]]) for (const g of chLignes(await chMots(b, z, f * u, lo, hi))) {
+    /* dix cartes possibles au plus : on cherche leurs nombres. Le signe ne compte que si deux cartes ne diffèrent que par lui */
+    const s = g.t.replace(/[–—−~=]/g, "-"); for (const [x, y] of cartes) {
+      const flou = cartes.filter(c => Math.abs(c[0]) === Math.abs(x) && Math.abs(c[1]) === Math.abs(y)).length < 2, n = (a, z) => (flou ? "" : a < 0 ? "-\\s*" : z ? "" : "(?<!-\\s*)") + Math.abs(a);
+      if (new RegExp(`(?<!\\d)${n(x)}${flou ? "\\D{1,4}" : y < 0 ? "[^\\d-]{1,3}" : "[^\\d-]{1,3}"}${n(y, 1)}(?!\\d)`).test(s)) v.set(x + "," + y, (v.get(x + "," + y) || 0) + 1);
+    }
+  }
+  const l = [...v].sort((a, b) => b[1] - a[1]); return l.length && l[0][1] > 1 && l[0][1] > (l[1]?.[1] || 0) ? l[0][0].split(",").map(Number) : null;
+}
+/* suit toute la liste depuis le départ ; une flèche mal lue est corrigée quand une seule direction contient l'indice */
+function chSuivre(r, pho) {
+  let [x, y] = r.dep; const pts = [{ x, y }];
+  for (let n = 0; n < r.l.length; n++) {
+    const g = r.l[n], fin = n === r.l.length - 1, cle = `${r.dep}|${r.etape}|${n}`; let dir = pho.dir?.[cle] || g.dir;
+    if (g.i === null) return { pts, bloque: n, motif: "texte", t: g.t, dir, x, y, cle };
+    if (g.i === PHO) { const q = pho.pos?.[cle]; if (fin || !q) return { pts, bloque: n, motif: "pho", dir, x, y, fin, cle }; [x, y] = q; pts.push({ x, y, i: PHO, dir }); continue; }
+    let c = dir && chVus(x, y, dir).get(g.i); if (!c) { const l = Object.keys(DIRS).map(d => [d, chVus(x, y, d).get(g.i)]).filter(e => e[1]); if (l.length === 1) { [dir, c] = l[0]; } else return { pts, bloque: n, motif: l.length ? "fleche" : "absent", i: g.i, dir, x, y, cle, choix: l.map(e => e[0]) }; }
+    x = c.x; y = c.y; pts.push({ x, y, i: g.i, dir, k: c.k });
+  }
+  return { pts };
+}
+const chL = { actif: false, zone: null, sig: null, lu: null, sol: null, pho: { pos: {}, dir: {} }, dit: "", occ: false, rate: 0, minu: null, mini: null, copie: "", derniere: "" };
+let chDraw = () => {};
+/* un minuteur dans un fil à part : le navigateur ralentit ceux d'une page cachée derrière le jeu */
+function chTic(ms, f) { try { const w = new Worker(URL.createObjectURL(new Blob([`setInterval(()=>postMessage(0),${ms})`], { type: "text/javascript" }))); w.onmessage = f; return () => w.terminate(); } catch { const i = setInterval(f, ms); return () => clearInterval(i); } }
+async function chImage() {
+  const t = stream?.getVideoTracks()[0]; if (document.hidden && window.ImageCapture && t) try { const b = await new ImageCapture(t).grabFrame(), c = el("canvas", { width: b.width, height: b.height }), x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(b, 0, 0); return x.getImageData(0, 0, c.width, c.height); } catch {}
+  return grab();
+}
+/* empreinte de la fenêtre : seulement ses pixels clairs (texte), le décor bouge derrière */
+function chSig(img, z) { const n = 40, m = 60, s = new Uint8Array(n * m), w = (z.x1 - z.x0) / n, h = (z.y1 - z.y0) / m; for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) { let c = 0, t = 0; for (let j = 0; j < h; j += Math.max(1, h / 5)) for (let i = 0; i < w; i += Math.max(1, w / 6)) { const p = (Math.floor(z.y0 + y * h + j) * img.width + Math.floor(z.x0 + x * w + i)) * 4; t++; if (Math.min(img.data[p], img.data[p + 1], img.data[p + 2]) > 185) c++; } s[y * n + x] = c / t * 100; } return s; }
+const chEcart = (a, b) => { if (!a || a.length !== b.length) return 1e9; let s = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 14) s++; return s; };
+async function chTour(force) {
+  if (!chL.actif || chL.occ || !stream) return; chL.occ = true;
+  try {
+    const img = await chImage(); if (!chL.zone) { if (!force && chL.rate && chL.rate++ % 4) return; chDire("Je cherche la fenêtre « Chasse au trésor »…"); chL.zone = await chChercher(img); chL.sig = null; if (!chL.zone) { chL.rate = Math.max(1, chL.rate); chDire("Fenêtre de chasse introuvable. Lance une chasse et laisse sa fenêtre visible et dépliée."); return; } chL.rate = 0; }
+    const s = chSig(img, chL.zone); if (!force && chEcart(chL.sig, s) < 5) return;
+    const r = await chLire(img, chL.zone); if (!r) { chL.rate++; if (chL.rate > 2) { chL.zone = null; chL.rate = 0; } return; }
+    chL.sig = s; chL.rate = 0; const avant = chL.lu; chL.lu = r;
+    /* un indice de plus après un Phorreur : le joueur est encore sur la carte où il l'a trouvé */
+    const n = r.l.length, cle = `${r.dep}|${r.etape}|${n - 2}`; if (n > 1 && r.l[n - 2].i === PHO && !chL.pho.pos[cle]) { const b = chSuivre({ ...r, l: r.l.slice(0, n - 1) }, chL.pho), D = DIRS[b.dir]; if (b.motif === "pho") { const q = await chIci(img, (D ? [D] : Object.values(DIRS)).flatMap(D => [...Array(10).keys()].map(k => [b.x + D[2] * (k + 1), b.y + D[3] * (k + 1)]))); if (q) chL.pho.pos[cle] = q; } }
+    if (avant && String(avant.dep) !== String(r.dep)) chL.pho = { pos: {}, dir: {} };
+    chResoudre();
+  } catch (e) { chDire("Lecture impossible : " + (e.message || e)); } finally { chL.occ = false; }
+}
+const chDire = t => { chL.dit = t; chDraw(); };
+function chResoudre() {
+  const r = chL.lu; if (!r) return; const s = chL.sol = chSuivre(r, chL.pho), d = s.pts[s.pts.length - 1]; let but = null, titre = "";
+  if (s.motif === "pho") { const D = DIRS[s.dir]; titre = D ? `Cherche le Phorreur ${D[1]}` : "Cherche le Phorreur"; if (D) but = [s.x + D[2], s.y + D[3]]; }
+  else if (s.motif === "texte") titre = `Indice mal lu : « ${s.t} »`; else if (s.motif === "fleche") titre = `${chNom(s.i)} : dans quelle direction ?`; else if (s.motif === "absent") titre = `${chNom(s.i)} : aucune carte connue dans cette direction`;
+  else if (r.combat) { titre = "Dernière étape : combat"; but = [d.x, d.y]; }
+  else if (s.pts.length === 1) { titre = "Va au point de départ"; but = [d.x, d.y]; } else { titre = `${chNom(d.i)}, ${plur(d.k, "carte")} ${DIRS[d.dir][1]}`; but = [d.x, d.y]; }
+  const neuf = String(but) + titre !== chL.derniere; chL.derniere = String(but) + titre; chL.but = but; chL.titre = titre; chL.dit = `Lecture en cours${r.etape ? ", étape " + r.etape : ""}. La fenêtre est relue dès qu'elle change.`;
+  if (neuf) { chL.copie = ""; if (but && chS.auto) chCopier(); } chDraw();
+}
+/* un navigateur n'autorise la copie que si sa fenêtre est au premier plan : sinon elle part dès le retour */
+async function chCopier(nav = navigator) { if (!chL.but) return; const t = `/travel ${chL.but[0]},${chL.but[1]}`, ecrire = n => Promise.race([n.clipboard.writeText(t).then(() => true, () => false), new Promise(r => setTimeout(r, 700, false))]); let ok = await ecrire(nav); if (!ok && nav === navigator && chL.mini) ok = await ecrire(chL.mini.navigator); if (!chL.but || t !== `/travel ${chL.but[0]},${chL.but[1]}`) return; chL.copie = ok ? "fait" : "attente"; chDraw(); }
+addEventListener("focus", () => { if (chL.actif && chL.copie === "attente") chCopier(); });
+async function chDemarrer() {
+  if (!stream) await startShare(); if (!stream) { chDire(lStatus); return; }
+  Object.assign(chL, { actif: true, zone: null, sig: null, lu: null, sol: null, but: null, derniere: "", rate: 0, pho: { pos: {}, dir: {} } }); chDire("Préparation du lecteur (quelques secondes la première fois)…");
+  stream.getVideoTracks()[0].addEventListener("ended", () => chArreter());
+  try { await chOcr(); } catch { chL.actif = false; chDire("Le lecteur n'a pas pu être chargé. Vérifie ta connexion et recommence."); return; }
+  chL.stop = chTic(700, () => chTour()); chTour(true);
+}
+function chArreter() { chL.stop?.(); chL.stop = null; const a = chL.actif; chL.actif = false; if (stream) stopShare(); chL.mini?.close(); chL.mini = null; if (a) chDire("Lecture arrêtée."); }
+/* petite fenêtre posée au-dessus du jeu */
+async function chMini() {
+  if (!window.documentPictureInPicture) return; try {
+    const w = await documentPictureInPicture.requestWindow({ width: 320, height: 300 }), d = w.document; chL.mini = w; d.title = "FreeKama chasse";
+    d.head.append(Object.assign(d.createElement("style"), { textContent: "body{margin:0;padding:10px;background:#0a0f17;color:#eef2f8;font:600 14px system-ui,sans-serif;display:flex;flex-direction:column;gap:8px}button{font:700 15px system-ui;border:1px solid #27364c;border-radius:9px;background:#1c2737;color:#eef2f8;padding:8px;cursor:pointer}#b{background:#ffc53d;color:#2a1d00;font-size:22px;padding:12px;border:0}#b:disabled{opacity:.45}#p{display:flex;flex-wrap:wrap;gap:4px}#p button{flex:1 0 24px;padding:6px 2px;font-size:13px}#s{font-weight:400;font-size:12px;color:#96a4ba}" }));
+    d.body.innerHTML = '<div id="t"></div><button id="b"></button><div id="p"></div><div id="s"></div>'; w.addEventListener("pagehide", () => { chL.mini = null; chDraw(); }); chDraw();
+  } catch (e) { chDire("Mini fenêtre impossible : " + e.message); }
+}
+/* boutons pour débloquer la lecture : flèche inconnue ou distance du Phorreur */
+function chAide(cree) {
+  const s = chL.sol; if (!s?.motif) return []; const b = (t, f) => { const x = cree("button"); x.type = "button"; x.textContent = t; x.onclick = f; return x; };
+  if (s.motif === "pho" && s.dir) return [...Array(10).keys()].map(k => b(String(k + 1), () => { const D = DIRS[s.dir]; chL.pho.pos[s.cle] = [s.x + D[2] * (k + 1), s.y + D[3] * (k + 1)]; if (s.fin) { chL.but = chL.pho.pos[s.cle]; chL.titre = `Phorreur noté en [${chL.but}]. Pose le drapeau en jeu, la suite sera lue.`; chL.copie = ""; chDraw(); } else chResoudre(); }));
+  if (s.motif === "pho" || s.motif === "fleche" || s.motif === "absent") return (s.choix?.length ? s.choix : Object.keys(DIRS)).map(d => b(DIRS[d][0], () => { chL.pho.dir[s.cle] = d; chL.derniere = ""; chResoudre(); }));
+  return [];
+}
+function chMiniDraw() {
+  const d = chL.mini?.document; if (!d?.getElementById("b")) return; const g = i => d.getElementById(i), b = g("b"); g("t").textContent = chL.titre || chL.dit; b.disabled = !chL.but; b.textContent = chL.but ? `[${chL.but[0]}, ${chL.but[1]}]` : "…"; b.onclick = () => chCopier(chL.mini.navigator);
+  g("p").replaceChildren(...chAide(t => d.createElement(t))); g("s").textContent = chL.sol?.motif === "pho" && chL.sol.dir ? "Phorreur trouvé ? Clique sur le nombre de cartes parcourues." : chL.copie === "fait" ? "Copié : colle-le dans le chat du jeu." : chL.but ? "Clique sur la position pour copier le /travel." : chL.dit;
+}
+
+async function chasseView() {
+  const etat = attendre("Chasse au trésor", "chasse"); try { await loadCh(); } catch { etat.className = "old"; etat.textContent = "Les indices n'ont pas pu être chargés. Vérifie ta connexion et recommence."; return; } if (!etat.isConnected) return;
+  let cherche = "", pho = false, msg = "";
+  const nx = el("input", { className: "qty", inputMode: "text", value: chS.x ?? "", placeholder: "X" }), ny = el("input", { className: "qty", inputMode: "text", value: chS.y ?? "", placeholder: "Y" }); nx.setAttribute("aria-label", "Position X"); ny.setAttribute("aria-label", "Position Y");
+  const poser = (x, y) => { chS.x = x; chS.y = y; nx.value = x; ny.value = y; };
+  /* la carte se centre dès que la position est complète ; un court délai laisse finir de taper le nombre */
+  let tPos = 0; const centrer = () => { clearTimeout(tPos); if (pret()) carte.cadre([{ cases: [[chS.x, chS.y, 1]] }], 3.2); };
+  const lirePosees = e => {
+    const t = e.target, p = lirePos(t.value), seul = t === nx && t.value.match(/^\s*\[?\s*(-?\d{1,3})\s*[,;\s]\s*$/); clearTimeout(tPos); chS.pas = []; chS.dir = ""; pho = false; msg = "";
+    if (seul) { nx.value = seul[1]; ny.value = ""; ny.focus(); }
+    else if (p) { const finir = () => { poser(...p); maj(); centrer(); }; if (e.inputType === "insertFromPaste") finir(); else tPos = setTimeout(finir, 700); return; }
+    const v = t => /^-?\d{1,3}$/.test(t.trim()) ? +t : null; chS.x = v(nx.value); chS.y = v(ny.value); maj(); tPos = setTimeout(centrer, 350);
+  };
+  nx.oninput = ny.oninput = lirePosees; nx.onkeydown = ny.onkeydown = e => { if (e.key !== "Enter") return; const p = lirePos(e.target.value); if (p) { poser(...p); maj(); } if (e.target === nx && !ny.value) ny.focus(); else centrer(); };
+  const res = el("div", { className: "chres", role: "status" }), pad = el("div", { className: "chpad" }), liste = el("div", { className: "chli" }), q = el("input", { type: "search", placeholder: "Chercher l'indice…" }), hist = el("ol", { className: "chhi" }), lect = el("section", { className: "panel chlec" }); q.setAttribute("aria-label", "Chercher l'indice"); q.oninput = () => { cherche = norm(q.value.trim()); maj(); }; q.onkeydown = e => { if (e.key === "Enter") liste.querySelector("button")?.click(); };
+  const auto = el("input", { type: "checkbox", checked: chS.auto }); auto.onchange = () => { chS.auto = auto.checked; chSave(); };
+  const aller = async (x, y, i, dir, k) => { chS.pas.push({ x0: chS.x, y0: chS.y, x, y, i, dir, k }); poser(x, y); chS.dir = ""; pho = false; cherche = q.value = ""; const ok = chS.auto && await copierTravel(x, y); msg = chS.auto ? (ok ? "Le /travel est copié." : "Copie impossible ici : clique sur la position.") : ""; maj(); cadrer(); };
+  const pret = () => Number.isInteger(chS.x) && Number.isInteger(chS.y);
+  /* carte */
+  const tracer = (g, rect, W, H) => {
+    const c = (x, y) => { const [a, b, w, h] = rect(x, y); return [a + w / 2, b + h / 2, w, h]; }, live = chL.actif && chL.sol, pts = live ? [...chL.sol.pts, ...(chL.but && chL.sol.motif === "pho" ? [{ x: chL.but[0], y: chL.but[1] }] : [])] : [...chS.pas.length ? [{ x: chS.pas[0].x0, y: chS.pas[0].y0 }] : pret() ? [{ x: chS.x, y: chS.y }] : [], ...chS.pas];
+    if (!live && pret() && chS.dir) { for (const { c, k } of chRoute(chS.x, chS.y, chS.dir)) { const [x, y, w, h] = rect(c.x, c.y); g.fillStyle = "rgba(255,197,61,.62)"; g.fillRect(x, y, w, h); g.strokeStyle = "rgba(8,19,29,.8)"; g.lineWidth = 1; g.strokeRect(x + .5, y + .5, w - 1, h - 1); if (h > 13) { g.fillStyle = "#08131d"; g.font = `700 ${Math.min(15, h * .7)}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(k, x + w / 2, y + h / 2 + 1); } } }
+    if (pts.length > 1) for (const [l, s] of [[7, "#08131d"], [3.5, "#ffc53d"]]) { g.beginPath(); pts.forEach((p, i) => { const [x, y] = c(p.x, p.y); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.lineWidth = l; g.lineJoin = "round"; g.strokeStyle = s; g.stroke(); }
+    pts.forEach((p, i) => { const [x, y] = c(p.x, p.y), fin = i === pts.length - 1, r = fin ? 13 : 10; g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = fin ? "#d8391f" : "#ffc53d"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#fff"; g.stroke(); g.fillStyle = fin ? "#fff" : "#08131d"; g.font = `700 ${fin ? 14 : 12}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(i ? i : "D", x, y + 1); });
+  };
+  const bc = el("div", { className: "crtb", hidden: true }), boxm = el("div", { className: "crtm" }); let bch = 0;
+  const carte = ouCarte([], () => {}, { dessine: tracer, tout: "Voir toute la carte", plein: () => boxm, debut: () => cadrer(), clic: async (x, y, X, Y) => { const ok = await copierTravel(x, y); bc.textContent = ok ? `/travel ${x},${y} copié` : `[${x}, ${y}]`; bc.hidden = false; bc.style.left = Math.max(4, Math.min(carte.boite.clientWidth - bc.offsetWidth - 4, X + 12)) + "px"; bc.style.top = Math.max(4, Y - 40) + "px"; clearTimeout(bch); bch = setTimeout(() => { bc.hidden = true; }, 1600); } }); carte.boite.classList.add("cible"); carte.boite.append(bc);
+  const cadrer = () => { const l = chL.actif && chL.sol ? [...chL.sol.pts, ...(chL.but ? [{ x: chL.but[0], y: chL.but[1] }] : [])] : [...chS.pas.slice(-3), ...(pret() ? [{ x: chS.x, y: chS.y }] : [])]; if (l.length) carte.cadre([{ cases: l.map(p => [p.x, p.y, 1]) }], 3.2); };
+  const maj = () => {
+    chSave(); const D = DIRS[chS.dir];
+    pad.replaceChildren(...["h", "g", "d", "b"].map(k => { const b = bouton(DIRS[k][0], () => { chS.dir = chS.dir === k ? "" : k; pho = false; msg = ""; maj(); }, "p" + k); b.setAttribute("aria-label", DIRS[k][1]); b.setAttribute("aria-pressed", chS.dir === k); b.disabled = !pret(); return b; }));
+    if (!pret()) liste.replaceChildren(el("p", { className: "sub", textContent: "Écris d'abord la position de départ de la chasse." })); else if (!D) liste.replaceChildren(el("p", { className: "sub", textContent: "Choisis la direction de la flèche affichée en jeu." }));
+    else { const l = [...chVus(chS.x, chS.y, chS.dir).values()].sort((a, b) => chNom(a.i).localeCompare(chNom(b.i), "fr")).filter(c => !cherche || norm(chNom(c.i)).includes(cherche)), f = (n, k, go) => { const b = el("button", { type: "button" }, el("span", { textContent: n }), el("span", { className: "sub", textContent: k })); b.onclick = go; return b; };
+      liste.replaceChildren(l.length && !CH.p.has(chS.x + "," + chS.y) ? el("p", { className: "sub", textContent: "Passages inconnus depuis cette carte : résultat à vérifier en jeu." }) : "", ...l.map(c => f(chNom(c.i), plur(c.k, "carte"), () => aller(c.x, c.y, c.i, chS.dir, c.k))), !cherche || "phorreur".includes(cherche) ? f("Phorreur", "à chercher", () => { pho = true; msg = ""; maj(); }) : "", !l.length ? el("p", { className: "sub", textContent: cherche ? "Cet indice n'est pas connu dans cette direction. Vérifie la flèche et la position." : "Aucun indice connu dans cette direction : le passage est peut-être bloqué. Vérifie la flèche et la position." }) : ""); }
+    const p = chS.pas[chS.pas.length - 1];
+    if (pho && D) { const x = chS.x + D[2], y = chS.y + D[3]; res.replaceChildren(el("p", {}, `Avance ${D[1]}, une carte à la fois, et cherche le Phorreur. Première carte : `, coord(x, y)), el("p", { className: "sub", textContent: "Trouvé ? Clique sur le nombre de cartes parcourues." }), el("div", { className: "oupuces" }, ...[...Array(10).keys()].map(k => bouton(String(k + 1), () => aller(chS.x + D[2] * (k + 1), chS.y + D[3] * (k + 1), PHO, chS.dir, k + 1), "ouz")))); }
+    else res.replaceChildren(...(p ? [el("div", { className: "chbut" }, el("span", { className: "fl", textContent: DIRS[p.dir][0] }), el("div", {}, coord(p.x, p.y), el("b", { textContent: chNom(p.i) }), el("span", { className: "sub", textContent: `${plur(p.k, "carte")} ${DIRS[p.dir][1]}` }))), msg ? el("p", { className: "sub", textContent: msg }) : ""] : []));
+    hist.replaceChildren(...chS.pas.map(p => el("li", {}, `${DIRS[p.dir][0]} ${chNom(p.i)} `, coord(p.x, p.y)))); hb.hidden = !chS.pas.length; carte.dessine();
+  };
+  const hb = el("section", { className: "panel" }, el("div", { className: "tete" }, el("h2", { textContent: "Le parcours" }), el("div", { className: "btns" }, bouton("Annuler le dernier", () => { const p = chS.pas.pop(); if (p) poser(p.x0, p.y0); chS.dir = p?.dir || ""; msg = ""; maj(); cadrer(); }), bouton("Nouvelle chasse", () => { chS = { ...chS, x: null, y: null, dir: "", pas: [] }; nx.value = ny.value = ""; msg = ""; pho = false; maj(); nx.focus(); }))), hist);
+  /* lecture d'écran */
+  const peut = !!navigator.mediaDevices?.getDisplayMedia; let but0 = "";
+  chDraw = () => {
+    chMiniDraw(); if (!lect.isConnected && curRoute !== "chasse") return;
+    if (!peut) { lect.replaceChildren(el("h2", { textContent: "Version rapide" }), el("p", { className: "sub", textContent: "La lecture d'écran marche sur ordinateur, avec Chrome ou Edge. Ici, utilise la saisie à la main." })); return; }
+    const c = []; if (!chL.actif) c.push(el("p", { className: "sub", textContent: "Partage la fenêtre du jeu : FreeKama lit la fenêtre « Chasse au trésor » et donne la position suivante à chaque nouvel indice. Il regarde seulement l'image et n'envoie rien au jeu." }), bouton("Lire la chasse à l'écran", chDemarrer, "main"), chL.dit ? el("p", { className: "sub", role: "status", textContent: chL.dit }) : "");
+    else {
+      if (chL.titre) c.push(el("div", { className: "chbut" }, el("div", {}, el("b", { textContent: chL.titre }), chL.but ? coord(...chL.but) : "", chL.copie === "fait" ? el("span", { className: "sub", textContent: "Le /travel est copié." }) : chL.copie === "attente" ? el("span", { className: "sub", textContent: "Il sera copié dès que tu reviens sur cette fenêtre." }) : "")));
+      const a = chAide(t => el(t)); if (a.length) { for (const b of a) b.className = "ouz"; c.push(el("div", {}, el("p", { className: "sub", textContent: chL.sol.motif === "pho" && chL.sol.dir ? "Phorreur trouvé ? Clique sur le nombre de cartes parcourues." : "Clique sur la flèche affichée en jeu." }), el("div", { className: "oupuces" }, ...a))); }
+      if (chL.lu) c.push(el("ol", { className: "chhi" }, ...chL.lu.l.map((g, n) => { const p = chL.sol?.pts[n + 1]; return el("li", {}, `${DIRS[p?.dir || g.dir]?.[0] || "?"} ${g.i === null ? "« " + g.t + " »" : chNom(g.i)} `, p ? coord(p.x, p.y) : ""); })));
+      c.push(el("p", { className: "sub", role: "status", textContent: chL.dit }), el("div", { className: "oupuces" }, window.documentPictureInPicture && !chL.mini ? bouton("Mini fenêtre au-dessus du jeu", chMini, "arb") : "", bouton("Relire", () => { chL.zone = null; chTour(true); }), bouton("Arrêter", chArreter)));
+    }
+    lect.replaceChildren(el("h2", { textContent: "Version rapide : lecture d'écran" }), ...c); carte.dessine(); const k = String(chL.but); if (chL.actif && chL.but && k !== but0) { but0 = k; cadrer(); }
+  };
+  boxm.append(carte.boite);
+  etat.replaceWith(el("div", { className: "crt ch" }, el("div", { className: "chg" }, lect, el("section", { className: "panel" }, el("h2", { textContent: "À la main" }), el("div", { className: "chh" }, el("div", {}, el("span", { className: "sub", textContent: "Départ, ou position actuelle" }), el("div", { className: "chpos" }, nx, ny)), pad), q, liste, el("label", { className: "chk" }, auto, "Copier le /travel tout seul"), res), hb), boxm), el("p", { className: "sub oufin", textContent: "Indices DofusDB : ils sont remplis par les joueurs, il peut en manquer quelques-uns. Clique sur une case de la carte pour copier sa position." }));
+  maj(); chDraw(); requestAnimationFrame(cadrer);
+}
+document.addEventListener("keydown", e => { if (curRoute !== "chasse" || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName || "") || document.querySelector("dialog[open]")) return; const k = { ArrowUp: "h", ArrowDown: "b", ArrowLeft: "g", ArrowRight: "d" }[e.key]; if (k) { const b = $(".chpad .p" + k); if (b && !b.disabled) { e.preventDefault(); b.click(); $(".chg input[type=search]")?.focus(); } } });
+/* ---------- choix des outils ---------- */
+const OUTILS_CHOIX = [
+  ["carte", "Carte des ressources", "Où récolter chaque ressource, avec les zaaps et les donjons.", '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>'],
+  ["chasse", "Chasse au trésor", "Donne la position du prochain indice, à la main ou en lisant l'écran.", '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'],
+  ["elevage", "Croisements de montures", "Quels parents accoupler pour chaque dragodinde, muldo et volkorne.", '<circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5V9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.5M12 12v4.5"/>'],
+  ["boss", "Bestiaire des boss", "Capacités, résistances, défis à réaliser et butin.", '<path d="M4 7l3 3 5-6 5 6 3-3-1.5 11h-13zM5.5 21h13"/>'],
+  ["monstres", "Bestiaire des monstres", "Tous les autres monstres : zones, résistances et butin.", '<path d="M5 20V10a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2zM9.5 10v1M14.5 10v1"/>']
+];
+function outilsView() {
+  app.replaceChildren(el("h1", { textContent: "Outils" }), el("p", { className: "sub", textContent: "Choisis l'outil à ouvrir." }), el("div", { className: "hub" }, ...OUTILS_CHOIX.map(([h, t, d, svg]) => {
+    const i = el("span", { className: "hubi", innerHTML: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>` }); return el("a", { href: "#" + h, className: "hubc" }, i, el("span", {}, el("b", { textContent: t }), el("span", { className: "sub", textContent: d }))); })), credit());
+}
+
+/* ---------- croisements de montures ---------- */
+let MO = null, moLoad = null;
+const MOF = [["dragodinde", "Dragodinde", "Dragodindes"], ["muldo", "Muldo", "Muldos"], ["volkorne", "Volkorne", "Volkornes"]], moS = { f: 0, a: "", b: "", n1: 100, n2: 100, opt: false };
+const loadMo = () => moLoad ||= fetch("croisements.json").then(r => { if (!r.ok) throw new Error("croisements.json"); return r.json(); }).then(d => {
+  let pos = 0; return MO = d.map(([nom, l], f) => {
+    const v = l.map(([n, g, b, r], i) => ({ f, i, nom: n, g, b, r, pos: pos++, uni: !n.includes(" et "), sert: [], cle: `${f}-${i}` })); for (const m of v) for (const [a, b] of m.r) { v[a].sert.push([b, m.i]); if (a !== b) v[b].sert.push([a, m.i]); }
+    const uni = v.filter(m => m.uni), croix = new Map(); for (const m of v) if (!m.uni) croix.set(moPaire(...m.r[0]), m.i); return { nom, v, uni, croix };
+  });
+}).catch(e => { moLoad = null; throw e; });
+const moPaire = (a, b) => a < b ? a + "x" + b : b + "x" + a;
+const moImg = (m, s) => planche("img/montures.webp", m.pos, 20, 306, s);
+const moA = m => (prefs.mont || []).includes(m.cle);
+const moHref = m => `#elevage-${MOF[m.f][0]}-${m.i}`;
+/* les couleurs à passer pour arriver à une monture : à chaque étape, la recette qui en demande le moins. Celles déjà possédées sont acquises */
+function moChemin(F, but) {
+  const memo = new Map(), voir = i => { if (memo.has(i)) return memo.get(i); const m = F.v[i]; let best = null; if (i !== but && moA(m)) best = new Map(); else if (!m.r.length) best = new Map([[i, null]]); else for (const r of m.r) { const s = new Map([...voir(r[0]), ...voir(r[1])]); s.set(i, r); if (!best || s.size < best.size) best = s; } memo.set(i, best); return best; };
+  return [...voir(but)].map(([i, r]) => [F.v[i], r]).sort((a, b) => a[0].g - b[0].g || a[0].i - b[0].i);
+}
+const moLien = (m, s = 40, g = true) => el("a", { href: moHref(m), className: "mol" + (moA(m) ? " eu" : "") }, moImg(m, s), el("span", {}, el("b", { textContent: m.nom }), g ? el("span", { className: "sub", textContent: `Génération ${m.g}` + (moA(m) ? ", je l'ai" : "") }) : ""));
+
+async function elevageView(suite) {
+  const etat = attendre("Croisements de montures", "elevage"); try { await loadMo(); } catch { etat.className = "old"; etat.textContent = "Les croisements n'ont pas pu être chargés. Vérifie ta connexion et recommence."; return; } if (!etat.isConnected) return;
+  const [fam, num0] = (suite || "").split("-"), fi = MOF.findIndex(x => x[0] === fam); if (fi >= 0) { if (fi !== moS.f) { moS.a = moS.b = ""; } moS.f = fi; }
+  const F = MO[moS.f], sel = num0 !== undefined && F.v[+num0] || null, fiche = el("section", { className: "panel mof" }), tab = el("div", { className: "mot", tabIndex: 0, role: "region" }), prog = el("p", { className: "sub", role: "status" }), couple = el("section", { className: "panel" }), gens = el("div", {}); tab.setAttribute("aria-label", "Tableau de croisement");
+  const cocher = m => { const s = new Set(prefs.mont || []); s.has(m.cle) ? s.delete(m.cle) : s.add(m.cle); prefs.mont = [...s]; savePrefs(); dessiner(); };
+  const dessiner = () => {
+    const nb = F.v.filter(moA).length; prog.textContent = `${F.v.length} variétés, 10 générations.` + (nb ? ` Tu en as ${nb}.` : "");
+    /* tableau : une couleur par ligne et par colonne, la case donne la monture obtenue */
+    const uni = F.uni, tete = m => { const a = el("a", { href: moHref(m), title: m.nom }, moImg(m, 40), el("span", { textContent: m.nom })); return a; };
+    const lien = sel && !sel.uni ? sel.r[0] : [], t = el("table", {}, el("thead", {}, el("tr", {}, el("th", { className: "coin" }), ...uni.map(m => el("th", { scope: "col", className: lien.includes(m.i) ? "vu" : "" }, tete(m))))), el("tbody", {}, ...uni.map(l => el("tr", {}, el("th", { scope: "row", className: lien.includes(l.i) ? "vu" : "" }, tete(l)), ...uni.map(c => {
+      const i = l === c ? l.i : F.croix.get(moPaire(l.i, c.i)), m = F.v[i]; if (!m) return el("td", { className: "vide" }); const a = el("a", { href: moHref(m), title: `${l === c ? m.nom : `${l.nom} + ${c.nom} = ${m.nom}`} (génération ${m.g})` }, moImg(m, 40), el("span", { textContent: "G" + m.g })); a.setAttribute("aria-label", a.title); return el("td", { className: `${l === c ? "diag " : ""}${moA(m) ? "eu " : ""}${m === sel ? "on" : ""}` }, a); })))));
+    const [sx, sy] = [tab.scrollLeft, tab.scrollTop]; tab.replaceChildren(t); tab.scrollLeft = sx; tab.scrollTop = sy;
+    /* fiche */
+    if (!sel) fiche.replaceChildren(el("h2", { textContent: "Comment lire le tableau" }), el("p", { textContent: "Croise une ligne et une colonne : la case montre la monture que ces deux couleurs peuvent donner." }), el("p", { textContent: "Clique sur une monture pour voir ses parents, ses bonus et toutes les étapes depuis les montures sauvages." }), el("p", { className: "sub", textContent: "Les montures à une seule couleur (en diagonale) viennent d'un croisement de deux montures bicolores, sauf la génération 1 qui se capture." }));
+    else {
+      const m = sel, ch = m.r.length ? moChemin(F, m.i) : [], sauv = ch.filter(e => !e[1]), et = ch.filter(e => e[1]), eu = moA(m), bt = bouton(eu ? "Je l'ai ✓" : "Je l'ai", () => cocher(m), eu ? "main" : ""); bt.setAttribute("aria-pressed", eu);
+      const rec = ([a, b]) => el("li", { className: "mor" }, moLien(F.v[a]), el("span", { className: "fl", textContent: "+" }), moLien(F.v[b]));
+      fiche.replaceChildren(el("div", { className: "mos" }, moImg(m, 80), el("div", {}, el("h2", { textContent: `${F.nom} ${m.nom}` }), el("p", { className: "sub", textContent: `Génération ${m.g}` }), bt)), el("p", { className: "mob" }, ...m.b.map(b => el("span", { className: "tag", textContent: b }))), el("p", { className: "sub", textContent: "Bonus au niveau maximum de la monture." }),
+        el("h3", { textContent: !m.r.length ? "Comment l'obtenir" : m.r.length > 1 ? `Parents : ${m.r.length} couples possibles` : "Parents" }), m.r.length ? el("ul", { className: "mol1" }, ...m.r.map(rec)) : el("p", { textContent: ["Capture-la dans le Territoire des Dragodindes sauvages, Montagne des Koalaks.", "Capture-le dans le Bassin des Muldos, Baie de Sufokia.", "Capture-la dans le Haras de Brâkmar, au sud de Brâkmar."][m.f] }),
+        et.length > 1 ? el("details", { open: et.length <= 8 }, el("summary", { textContent: `Toutes les étapes (${plur(et.length, "croisement")})` }), sauv.length ? el("p", {}, "À capturer : " + sauv.map(e => e[0].nom).join(", ") + ".") : "", el("ol", { className: "mop" }, ...et.map(([x, [a, b]]) => el("li", {}, el("span", {}, `${F.v[a].nom} + ${F.v[b].nom}`), el("span", { className: "fl", textContent: "→" }), moLien(x, 32)))), el("p", { className: "sub", textContent: "C'est le chemin avec le moins de couleurs différentes. Coche « Je l'ai » sur tes montures pour le raccourcir. Prévois plusieurs couples par étape : la naissance n'est pas garantie." })) : "",
+        m.sert.length ? el("details", {}, el("summary", { textContent: `Sert dans ${plur(m.sert.length, "croisement")}` }), el("ul", { className: "mop" }, ...m.sert.map(([a, x]) => el("li", {}, el("span", {}, "+ " + F.v[a].nom), el("span", { className: "fl", textContent: "→" }), moLien(F.v[x], 32))))) : "");
+    }
+    /* un couple donné */
+    const liste = (k, t) => { const s = el("select", {}, el("option", { value: "", textContent: "Choisir…" }), ...F.v.map(m => el("option", { value: m.i, textContent: `${m.nom} (G${m.g})`, selected: moS[k] !== "" && +moS[k] === m.i }))); s.onchange = () => { moS[k] = s.value; res(); }; return el("label", {}, t, s); };
+    const niv = (k, t) => { const i = el("input", { type: "number", min: 1, max: 200, value: moS[k], className: "qty" }); i.oninput = () => { moS[k] = Math.max(1, Math.min(200, +i.value || 1)); res(); }; return el("label", {}, t, i); }, op = el("input", { type: "checkbox", checked: moS.opt }), out = el("div", { role: "status" }); op.onchange = () => { moS.opt = op.checked; res(); };
+    const res = () => {
+      if (moS.a === "" || moS.b === "") return out.replaceChildren(el("p", { className: "sub", textContent: "Choisis les deux parents." })); const a = +moS.a, b = +moS.b, l = F.v.filter(m => m.r.some(([x, y]) => (x === a && y === b) || (x === b && y === a))), p = Math.min(100, 30 + (moS.n1 + moS.n2) * .15 + (moS.opt ? 20 : 0));
+      if (!l.length) return out.replaceChildren(el("p", { textContent: "Ce couple ne donne pas de nouvelle couleur." }), el("p", { className: "sub", textContent: "Le bébé prendra une couleur de ses parents ou de ses grands-parents, ou un mélange venu des grands-parents." }));
+      out.replaceChildren(...l.map(m => moLien(m, 56)), el("p", {}, "Bonus de chance pour la génération visée : ", el("b", { textContent: num(Math.round(p * 10) / 10) + " %" }), "."), el("p", { className: "sub", textContent: "30 % de base, 0,15 % par niveau de chaque parent, 20 % avec une Optimakina. Si les grands-parents ouvrent d'autres couleurs de la même génération, elles se partagent ce bonus." }));
+    };
+    couple.replaceChildren(el("h2", { textContent: "Que donne ce couple ?" }), el("div", { className: "ctl" }, liste("a", "Premier parent"), niv("n1", "Niveau"), liste("b", "Second parent"), niv("n2", "Niveau"), el("label", { className: "chk" }, op, "Optimakina")), out); res();
+    /* liste par génération */
+    gens.replaceChildren(el("h2", { textContent: "Par génération" }), ...[...Array(10).keys()].map(k => { const l = F.v.filter(m => m.g === k + 1), n = l.filter(moA).length; return el("details", { open: moOuv.has(k), ontoggle: e => { e.target.open ? moOuv.add(k) : moOuv.delete(k); } }, el("summary", {}, el("b", { textContent: `Génération ${k + 1}` }), el("span", { className: "sub", textContent: ` ${plur(l.length, "monture")}` + (n ? `, ${n} en ta possession` : "") })), el("div", { className: "mog" }, ...l.map(m => moLien(m, 40, false)))); }));
+  };
+  const seg = el("div", { className: "seg" }, ...MOF.map(([k, , t], i) => { const a = el("a", { href: "#elevage-" + k, textContent: t }); a.setAttribute("aria-current", i === moS.f ? "page" : "false"); return a; }));
+  etat.replaceWith(el("div", { className: "moh" }, seg, prog), el("div", { className: "moc" }, el("div", { className: "stack" }, el("section", { className: "panel mo0" }, tab), couple, el("section", { className: "panel mogs" }, gens)), fiche), el("p", { className: "sub oufin", textContent: "Croisements vérifiés sur plusieurs guides à jour depuis la version 3.5. Images DofusDB ; celles des muldos Ambre, Corail, Azur et Aigue-marine et de quelques montures bicolores sont recomposées, leurs couleurs exactes peuvent changer en jeu." }));
+  dessiner(); if (sel) { const c = tab.querySelector("td.on"); if (c) { tab.scrollLeft = c.offsetLeft - tab.clientWidth / 2; } if (innerWidth < 1100) fiche.scrollIntoView({ block: "start" }); }
+}
+const moOuv = new Set();
 /* ---------- recherche ---------- */
 const filters = { q: "", type: "", job: "", min: "", max: "", sort: "nom", full: false, can: false };
 function searchView() {
@@ -3136,17 +3726,17 @@ function listView() {
   const box = el("div");
   const copy = el("button", { type: "button", textContent: "Copier la liste" });
   copy.onclick = async () => {
-    const txt = [...listNeeds()].map(([id, n]) => `${n} × ${items.get(id).name}`).join("\n");
+    const txt = aAcheter(besoins()).map(([id, n]) => `${n} × ${items.get(id).name}`).join("\n");
     try { await navigator.clipboard.writeText(txt); copy.textContent = "Copié"; }
     catch { copy.textContent = "Copie impossible ici"; }
     setTimeout(() => copy.textContent = "Copier la liste", 2000);
   };
-  const clear = el("button", { type: "button", textContent: "Vider la liste", onclick: () => { prefs.liste = {}; prefs.offr = []; savePrefs(); fill(); } });
+  const clear = el("button", { type: "button", textContent: "Vider la liste", onclick: () => { prefs.liste = {}; prefs.offr = []; prefs.dispo = {}; savePrefs(); fill(); } });
   const fill = () => {
     const ids = Object.keys(prefs.liste).map(Number).filter(id => DATA.recettes[id]);
     const offr = offrDays(), offrCost = offr.reduce((s, [, e]) => s + (cost(e[1]).c || 0) * e[2], 0);
     if (!ids.length && !offr.length) { box.replaceChildren(el("p", { textContent: "Ta liste est vide. Ajoute un craft depuis sa fiche, un plan de métier, ou les offrandes du mois depuis l'Almanax." }), liens(["Choisir un craft", "#recherche", 1], ["Plan de métier", "#metiers"], ["Offrandes de l'Almanax", "#almanax"]), exempleListe()); return; }
-    const needs = listNeeds();
+    const needs = besoins(), base = [...needs].filter(([, e]) => !e.fab), fab = [...needs].filter(([, e]) => e.fab);
     let buyTotal = 0, unknown = 0, sales = 0, taxes = 0;
     const own = ids.map(id => {
       const q = el("input", { type: "number", min: 1, className: "qty", value: prefs.liste[id] });
@@ -3159,25 +3749,21 @@ function listView() {
         el("td", { className: "n" }, badge(c) || "—"),
         el("td", { className: "n" }, el("button", { type: "button", textContent: "Retirer", onclick: () => { setQty(id, 0); fill(); } })));
     });
-    const res = [...needs].sort((a, b) => items.get(a[0]).name.localeCompare(items.get(b[0]).name, "fr")).map(([id, n]) => {
-      const p = cost(id).c;
-      if (p === null) unknown++; else buyTotal += p * n;
-      return el("tr", {}, el("td", {}, el("div", { className: "who" }, icon(id, 36), el("span", { className: "name", textContent: items.get(id).name }))),
-        el("td", { className: "n", textContent: num(n) }), el("td", { className: "n", textContent: p === null ? "prix manquant" : kamas(p) }),
-        el("td", { className: "n", textContent: p === null ? "—" : kamas(p * n) }));
-    });
-    const net = sales - taxes - (buyTotal - offrCost);
+    /* le bénéfice compte ce qu'on a déjà à son prix : ces ressources pourraient être vendues */
+    let valeur = 0; for (const [id, n] of listNeeds()) valeur += (cost(id).c || 0) * n;
+    for (const [id, n] of aAcheter(needs)) { const p = cost(id).c; if (p === null) unknown++; else buyTotal += p * n; }
+    const deja = valeur - buyTotal, net = sales - taxes - (valeur - offrCost), carteL = el("span");
+    loadRc().then(() => { if (aAcheter(needs).some(([id]) => RC.r[id])) carteL.replaceChildren(el("a", { href: "#carte-liste", className: "btn arb", textContent: "Voir où récolter sur la carte" })); }).catch(() => {});
     box.replaceChildren(
       el("section", { className: "panel", hidden: !ids.length }, el("h2", { textContent: "Objets à crafter" }),
         el("div", { className: "tblw" }, el("table", { className: "tbl" },
           el("thead", {}, el("tr", {}, el("th", { textContent: "Objet" }), el("th", { className: "n", textContent: "Nombre" }), el("th", { className: "n", textContent: "Vente prévue" }), el("th", { className: "n", textContent: "Bénéfice unitaire" }), el("th"))),
           el("tbody", {}, ...own)))), offrSection(fill) || "",
-      el("section", { className: "panel", style: "margin-top:16px" }, el("h2", { textContent: "Ressources à acheter" }),
-        el("div", { className: "tblw" }, el("table", { className: "tbl" },
-          el("thead", {}, el("tr", {}, el("th", { textContent: "Ressource" }), el("th", { className: "n", textContent: "Quantité" }), el("th", { className: "n", textContent: "Prix moyen" }), el("th", { className: "n", textContent: "Total" }))),
-          el("tbody", {}, ...res))),
+      el("section", { className: "panel", style: "margin-top:16px" }, el("div", { className: "dtete dtitre" }, el("div", {}, el("h2", { textContent: "Ressources à acheter" }), el("p", { className: "sub", textContent: "Coche une ressource pour la rayer, ou écris combien tu en as déjà : le reste à acheter se met à jour." })), carteL),
+        base.length ? tableBesoins(base, fill, false) : el("p", { textContent: "Rien à acheter." }),
+        fab.length ? el("div", {}, el("h2", { style: "margin-top:22px", textContent: "À fabriquer en chemin" }), el("p", { className: "sub", textContent: "Si tu en as déjà, leurs ingrédients sont retirés aussi." }), tableBesoins(fab, fill, true)) : null,
         el("div", { className: "sum" },
-          el("div", {}, "Achats :", el("b", { textContent: kamas(buyTotal) })),
+          el("div", {}, "Reste à acheter :", el("b", { textContent: kamas(buyTotal) })), deja > 0 ? el("div", {}, "Tu as déjà pour :", el("b", { textContent: kamas(deja) })) : null,
           offr.length ? el("div", {}, "Dont offrandes Almanax :", el("b", { textContent: kamas(offrCost) })) : null,
           el("div", { hidden: !ids.length }, "Ventes prévues :", el("b", { textContent: kamas(sales) })),
           el("div", { hidden: !ids.length }, "Taxes HDV :", el("b", { textContent: "−" + kamas(taxes) })),
@@ -3677,13 +4263,18 @@ function route() {
   else if (h === "stuff" || h.startsWith("stuff-")) { r = "stuff"; stuffView(h.slice(6)); }
   else if (h === "admin") { r = h; adminView(); }
   else if (h === "liste") { r = h; listView(); }
+  else if (h === "carte" || h.startsWith("carte-")) { r = "outils"; carteView(h.slice(6)); }
+  else if (h === "outils") { r = h; outilsView(); }
+  else if (h === "elevage" || h.startsWith("elevage-")) { r = "outils"; elevageView(h.slice(8)); }
+  else if (h === "chasse") { r = "outils"; curRoute = h; chasseView(); }
+  else if (/^(boss|monstre|monstres)(-\d+)?$/.test(h)) { r = "outils"; bestiaireView(h.startsWith("boss"), h.split("-")[1]); }
   else if (h === "almanax") { r = h; almView(); }
   else if (h === "reglages") { r = h; setView(); }
   else if (h === "saisie") { r = h; quickView(); }
   else if (h === "connexion") { r = h; loginView(); }
   else if (h === "lecture") { r = "saisie"; lectureView(); }
   else homeView();
-  curRoute = h === "lecture" ? "lecture" : r;
+  curRoute = h === "lecture" || h === "chasse" ? h : r;
   for (const a of document.querySelectorAll("#nav a[data-r]")) a.setAttribute("aria-current", a.dataset.r === r ? "page" : "false");
   window.scrollTo(0, 0);
 }
