@@ -394,15 +394,28 @@ body{font-size:16px}.shell{grid-template-columns:256px minmax(0,1fr)}
 .partage{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px}.partage .sub{flex:1 1 220px}
 .pubt{display:inline-block;margin-top:4px;padding:1px 7px;font-size:12px}.stuffs{margin-bottom:4px}
 .cmp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.cmp2 select.grand{width:100%}.cmp2 .champ{align-items:stretch}
-.exl a{grid-template-columns:auto minmax(0,1fr) auto!important}.exl b{white-space:nowrap;font-variant-numeric:tabular-nums}.cmpo>div>span:last-child{min-width:0;overflow-wrap:anywhere}.cmpo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:4px 14px;margin-top:12px}.cmpo>div{display:flex;gap:8px;align-items:center;min-width:0;font-size:14px;padding:3px 0}.cmpo b{display:block;line-height:1.25}.cmpo .commun{opacity:.5}
+.exl a{grid-template-columns:auto minmax(0,1fr) auto!important}.exl b{white-space:nowrap;font-variant-numeric:tabular-nums}.cmpo>div>span:not(.ic){min-width:0;overflow-wrap:anywhere}.cmpo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:4px 14px;margin-top:12px}.cmpo>div{display:flex;gap:8px;align-items:center;min-width:0;font-size:14px;padding:3px 0}.cmpo b{display:block;line-height:1.25}.cmpo .commun{opacity:.5}
 .cmp{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.cmp th,.cmp td{padding:6px 8px;border-top:1px solid var(--line);text-align:right}.cmp thead th{border:0;color:var(--mute);font-size:13px}.cmp tbody th{text-align:left;font-weight:500}.cmp tbody th .sic,.cmp tbody th .ic{width:22px;height:22px;vertical-align:middle;margin-right:8px}.cmp .haut{color:var(--plus);font-weight:700}.cmp .bas{color:var(--minus);font-weight:700}
 @media (max-width:900px){.cmp2:not(:has(.panel>.champ)){grid-template-columns:minmax(0,1fr)}}@media (max-width:560px){.cmp2{gap:8px}.cmp2 .panel{padding:12px}.cmp th,.cmp td{padding:6px 4px;font-size:14px}}
 .log.vide{height:auto;min-height:120px;justify-content:center}
+/* 4.1 : où trouver un objet */
+.cpn.oub{margin-left:0}.avou{position:relative;display:grid;min-width:0}.avou>.case,.avou>.choix{padding-right:44px}.avou>.oub{position:absolute;right:6px;top:8px;width:34px;height:34px;margin:0}.cmpo .oub{margin-left:auto;flex:none}
+.bsd.oud{width:min(1180px,calc(100vw - 32px));height:min(820px,calc(100dvh - 32px));overflow:hidden}.bsd.oud[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}.oud>div:last-child{min-height:0}.oud .dtete>div{flex:1;min-width:0}.oud .dtete h2{margin:0;overflow-wrap:anywhere}
+.ougrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:100%;min-height:0}.ougrid.seul{grid-template-columns:minmax(0,1fr)}.outexte{order:-1;overflow-y:auto;min-height:0;padding-right:8px}.oudroite{display:flex;flex-direction:column;gap:10px;min-height:0}
+.outexte section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.outexte h3{margin:0 0 6px;font-size:17px}.outexte p{margin:0 0 8px}
+.ouc{position:relative;overflow:hidden;flex:1;min-height:0;border-radius:10px;border:1px solid var(--line);background:#0b1a24;touch-action:none;cursor:grab;user-select:none}.ouc:active{cursor:grabbing}.oufond{position:absolute;left:0;top:0;width:2000px;height:1933px;transform-origin:0 0}.oufond img,.oufond svg{position:absolute;inset:0;width:2000px;height:1933px;max-width:none;display:block}
+.oufond path{fill:#ffc53d;fill-opacity:.3;cursor:pointer}.oufond path.on{fill:#ff5a3c;fill-opacity:.45}.oufond path.tour{fill:none;stroke:#ffc53d;stroke-width:var(--t,1px);pointer-events:none}.oufond path.tour.on{stroke:#fff}
+.oupt{position:absolute;width:34px;height:34px;margin:-33px 0 0 -17px;color:#fff;pointer-events:none;filter:drop-shadow(0 2px 3px #000)}.oupt .i{width:34px;height:34px;fill:#d8391f}.oupt circle{fill:#fff}
+.ouzoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}.ouzoom button{width:38px;height:38px;padding:0;font-size:19px;line-height:1}
+.oulieu{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.oulieu>div{min-width:0;flex:1 1 200px}.oulieu .sub{display:block}
+.oupuces{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ouz,.ouplus{font-size:13px;padding:5px 10px;font-weight:600}.ouz[aria-pressed=true]{border-color:var(--gold);color:var(--gold-text)}.ouplus{background:none}
+.oumobs,.ounoms{list-style:none;margin:0 0 10px;padding:0}.oumobs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.oumobs li:first-child{border-top:0}.outx{color:var(--gold-text);white-space:nowrap;font-variant-numeric:tabular-nums}.ounoms li{padding:3px 0}.oufin{margin-top:18px!important;font-size:12.5px}
+@media (max-width:860px){.bsd.oud{overflow-y:auto}.bsd.oud[open]{display:block}.ougrid{grid-template-columns:minmax(0,1fr);height:auto}.outexte{order:0;overflow:visible;padding:0}.ouc{flex:none;height:min(44dvh,340px)}}
 </style>
 
 <div class="shell">
   <nav class="nav" id="nav" aria-label="Menu">
-    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v4.0.1</span></span></a>
+    <a class="logo" href="#accueil"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2737"/><circle cx="256" cy="256" r="184" fill="#ffc53d"/><path d="M192 154V358M196 284L322 164M244 246L326 358" fill="none" stroke="#2a1d00" stroke-width="46"/><path d="M256 158H330V232" fill="none" stroke="#2a1d00" stroke-width="40"/></svg><span>Free<b>Kama</b><span class="ver">v4.1</span></span></a>
     <label class="srvbox">Serveur<select class="srvsel" id="srvnav" aria-label="Serveur de jeu"></select></label>
     <div class="links">
       <a href="#accueil" data-r="accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -1080,7 +1093,7 @@ function usedPanel(id) {
 }
 function resourceView(id) {
   app.replaceChildren(el("div", { className: "fiche" },
-    el("div", { className: "left" }, el("div", { className: "panel" }, icon(id, 150)), el("div", { className: "panel" }, priceField(id, "Prix à l'unité"), histoBtn(id))),
+    el("div", { className: "left" }, el("div", { className: "panel" }, icon(id, 150)), el("div", { className: "panel" }, priceField(id, "Prix à l'unité"), histoBtn(id), ouBtn(id))),
     el("div", { className: "right" }, infoPanel(id), usedPanel(id) || "")), credit());
   refresh = () => updFields([id]);
 }
@@ -2250,7 +2263,7 @@ function stuffEdit(id, lu) {   // lu : stuff de quelqu'un d'autre, en lecture se
     const tuile = ([k, lib]) => {
       const o = EQ.m.get(b.eq[k]), x = el(lu ? "div" : "button", { className: "case" + (o ? "" : " vide") + (pb.has(k) ? " ko" : "") }); if (!lu) { x.type = "button"; x.onclick = () => choisir(k); } avecFiche(x, o);
       x.append(o ? eqIcon(o, 44) : el("span", { className: "ic", style: "--s:44px" }), el("span", {}, el("b", { textContent: o ? o.name : lib }), el("span", { className: "sub", textContent: pb.get(k) || (o ? `niv. ${o.level}${o.set ? " · " + EQ.sets.get(o.set).name : ""}` : lu ? "Vide" : "Choisir") })));
-      return x;
+      return o ? avecOu(x, o.id) : x;
     };
     const pris = ptsPris(b), tot = ptsTotal(b.lv), reste = tot - pris;
     const pts = c => {
@@ -2282,7 +2295,7 @@ function stuffEdit(id, lu) {   // lu : stuff de quelqu'un d'autre, en lecture se
     const { o } = x, eq0 = pose(b.eq, k, 0), eq1 = pose(b.eq, k, o.id), T0 = totaux(b, b.eq), T1 = totaux(b, eq1), ko = !condOk(b, o, T1, eq1), n = o.set ? nbSets(eq1).get(o.set) : 0, pr = items.has(o.id) ? price(o.id) : 0, act = b.eq[k] === o.id;
     const r = el("button", { type: "button", className: "choix" + (act ? " act" : "") }); r.onclick = () => choisi(o); avecFiche(r, o);
     r.append(eqIcon(o, 44), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: ` niv. ${o.level}${o.set ? ` · ${EQ.sets.get(o.set).name} (${n}/${EQ.sets.get(o.set).it.length})` : ""}${pr ? " · " + kamas(pr) : ""}` }), bsC.size && document.querySelector("dialog.bsd") ? el("div", { className: "donne" }, "Donne", ...[...bsC.keys()].map(c => avecLogo(el("span", { textContent: carVal(c, objVal(o, c, b.j === "moy")).replace("+", "") }), c))) : "", act ? el("div", { className: "sub", textContent: "Porté en ce moment" }) : diffTags(T0, T1, b.g), ko ? el("div", { className: "old", textContent: "Condition non remplie : " + condTxt(o) }) : ""));
-    return r;
+    return avecOu(r, o.id);
   };
   /* fenêtre de choix d'un objet */
   function choisir(k) {
@@ -2608,7 +2621,7 @@ function addCopy(root) {
       b.innerHTML = ok ? FAIT : COPIE; b.classList.toggle("fait", ok); b.title = ok ? "Copié" : "Copie impossible ici";
       clearTimeout(b.tm); b.tm = setTimeout(() => { b.innerHTML = COPIE; b.classList.remove("fait"); b.title = "Copier le nom"; }, 1800);
     };
-    n.append(b);
+    const oid = +(n.closest('a[href^="#objet-"]')?.getAttribute("href").slice(7) || (n.tagName === "H1" && location.hash.match(/-(\d+)/)?.[1]) || byName(nom)?.id); n.append(b); if (oid) n.append(ouMini(oid, nom));
   }
 }
 const copyObs = new MutationObserver(l => { for (const m of l) for (const n of m.addedNodes) if (n.isConnected) addCopy(n); });
@@ -2877,11 +2890,116 @@ function comparerView() {
   const sa = sorts(A, TA), sz = sorts(Z, TZ), meme = A.cl === Z.cl, noteC = el("p", { className: "sub", textContent: "Dégâts moyens d'un lancer, critiques compris." });
   const deg = meme ? [...new Set([...sa, ...sz].map(x => x.n))].map(n => { const a = sa.find(x => x.n === n), b = sz.find(x => x.n === n); return ligne([(a || b).ico(), n], a ? a.v : null, b ? b.v : null); })
     : sa.slice(0, 8).map((a, i) => { const b = sz[i]; return el("tr", {}, el("th", { scope: "row", textContent: `${i + 1}${i ? "e" : "er"} sort` }), el("td", {}, a.n, el("br"), el("b", { textContent: num(a.v) })), el("td", {}, ...(b ? [b.n, el("br"), el("b", { textContent: num(b.v) })] : ["—"])), el("td", { className: "ec " + (b ? b.v > a.v ? "haut" : b.v < a.v ? "bas" : "" : ""), textContent: b ? signed(b.v - a.v).replace(" kamas", "") || "=" : "" })); });
-  const portes = new Set(Object.values(A.eq).filter(i => Object.values(Z.eq).includes(i))), objs = b => el("div", { className: "cmpo" }, ...CASES.filter(c => EQ.m.has(b.eq[c[0]])).map(([k]) => { const o = EQ.m.get(b.eq[k]); return avecFiche(el("div", { className: portes.has(o.id) ? "commun" : "" }, eqIcon(o, 30), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: prixSur(o.id) ? kamas(prixSur(o.id)) : "prix inconnu" }))), o); }));
+  const portes = new Set(Object.values(A.eq).filter(i => Object.values(Z.eq).includes(i))), objs = b => el("div", { className: "cmpo" }, ...CASES.filter(c => EQ.m.has(b.eq[c[0]])).map(([k]) => { const o = EQ.m.get(b.eq[k]); return avecFiche(el("div", { className: portes.has(o.id) ? "commun" : "" }, eqIcon(o, 30), el("span", {}, el("b", { textContent: o.name }), el("span", { className: "sub", textContent: prixSur(o.id) ? kamas(prixSur(o.id)) : "prix inconnu" })), ouMini(o.id)), o); }));
   const tete = (k, n) => { const b = tous.get(cmpS[k]); return el("div", { className: "panel" }, el("label", { className: "champ" }, "Stuff " + n, sel(k)), el("div", { className: "tete", style: "justify-content:flex-start;margin-top:12px" }, clIcon(b.cl, 40), el("span", {}, el("b", { textContent: `${SORTS.get(b.cl).n} niveau ${b.lv}` }), el("span", { className: "sub", style: "display:block", textContent: coutTxt(b) }))), objs(b)); };
   zone.replaceChildren(el("div", { className: "cmp2" }, tete("a", 1), tete("b", 2)), portes.size ? el("p", { className: "sub", style: "margin:8px 0 0", textContent: `${plur(portes.size, "objet en commun", "objets en commun")}, en grisé.` }) : "",
     el("div", { className: "cmp2", style: "margin-top:16px;align-items:start" }, table("Caractéristiques", [...stats.map(car), ca.s && cz.s ? ligne("Prix connu, en kamas", ca.s, cz.s, "", -1, ca.x || cz.x) : ""].filter(Boolean)),
       el("div", {}, table(meme ? "Dégâts des sorts" : "Meilleurs sorts de chaque classe", deg, el("div", {}, noteC, cibleBox(comparerView))))));
+}
+/* ---------- où trouver un objet : monstres, récoltes, quêtes et carte ---------- */
+const EPINGLE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>';
+let OU = null, ouLoad = null;
+const loadOu = () => ouLoad ||= fetch("ou.json").then(r => { if (!r.ok) throw new Error("ou.json"); return r.json(); }).then(d => OU = d).catch(e => { ouLoad = null; throw e; });
+const ouNom = id => items.get(id)?.name || EQ?.m.get(id)?.name || "";
+/* petit bouton posé à côté d'un nom */
+function ouMini(id, nom = ouNom(id)) {
+  const b = el("button", { type: "button", className: "cpn oub", title: "Où le trouver", innerHTML: EPINGLE }); b.setAttribute("aria-label", "Où trouver : " + nom);
+  b.onclick = e => { e.preventDefault(); e.stopPropagation(); ouOuvrir(id); }; return b;
+}
+const avecOu = (x, id) => el("div", { className: "avou" }, x, ouMini(id));   // à côté d'une tuile qui est déjà un bouton
+function ouBtn(id) { const b = el("button", { type: "button", className: "histo", innerHTML: EPINGLE }); b.append("Où le trouver"); b.onclick = () => ouOuvrir(id); return b; }
+
+const ouPct = v => v.toLocaleString("fr-FR", { maximumFractionDigits: v < 1 ? 3 : 1 });
+const ouTaux = (a, z) => !z ? "taux inconnu" : a === z || !a ? (a ? "" : "jusqu'à ") + ouPct(z) + " %" : `${ouPct(a)} à ${ouPct(z)} %`;
+const ouZone = z => { const x = OU.z[z]; return x && { id: +z, nom: x[0], reg: OU.a[x[1]], monde: x[3], x: x[4], y: x[5], dj: x[6], cases: x[7] ? x[7].split(";").map(c => c.split(",").map(Number)) : [] }; };
+const OU_COND = { 1: "pendant une anomalie", 2: "métier Chasseur", 3: "pendant une quête", 4: "après une quête", 5: "serveurs spéciaux seulement", 6: "sous condition" };
+const ouNiv = (a, b) => b && b < 200 ? (a > 1 ? `niveau ${a} à ${b}` : `niveau ${b} maximum`) : a > 1 ? `niveau ${a} minimum` : "";
+
+/* carte du monde : on glisse, on zoome, les zones de l'objet sont dessinées dessus */
+const CARTE = { w: 2000, h: 1933, x0: 1296, y0: 988.8, cw: 13.9, ch: 9.94 };   // image au 1/5 de la carte du jeu
+function ouCarte(zones, choisie) {
+  const NS = "http://www.w3.org/2000/svg", boite = el("div", { className: "ouc" }), fond = el("div", { className: "oufond" }), svg = document.createElementNS(NS, "svg"), g = new Map(); let k = 1, tx = 0, ty = 0, act = null;
+  svg.setAttribute("viewBox", `0 0 ${CARTE.w} ${CARTE.h}`); svg.setAttribute("aria-hidden", "true");
+  const px = x => CARTE.x0 + x * CARTE.cw, py = y => CARTE.y0 + y * CARTE.ch;
+  /* le tour de la zone : seuls les bords sans voisin sont tracés */
+  const contour = (z, p) => {
+    const c = new Set(); for (const [x, y, n] of z.cases) for (let i = 0; i < n; i++) c.add(x + i + "," + y); let s = "";
+    for (const q of c) { const [x, y] = q.split(",").map(Number), a = px(x).toFixed(1), b = py(y).toFixed(1), h = CARTE.cw, v = CARTE.ch; if (!c.has(x + "," + (y - 1))) s += `M${a} ${b}h${h}`; if (!c.has(x + "," + (y + 1))) s += `M${a} ${(py(y) + v).toFixed(1)}h${h}`; if (!c.has(x - 1 + "," + y)) s += `M${a} ${b}v${v}`; if (!c.has(x + 1 + "," + y)) s += `M${(px(x) + h).toFixed(1)} ${b}v${v}`; }
+    const l = document.createElementNS(NS, "path"); l.setAttribute("d", s); l.setAttribute("class", "tour"); p.tour = l;
+  };
+  for (const z of zones) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", z.cases.map(([x, y, n]) => `M${px(x).toFixed(1)} ${py(y).toFixed(1)}h${(n * CARTE.cw).toFixed(1)}v${CARTE.ch}h${(-n * CARTE.cw).toFixed(1)}z`).join("")); const t = document.createElementNS(NS, "title"); t.textContent = z.nom; p.append(t); contour(z, p); p.onclick = () => { if (!bouge) choisie(z); }; svg.append(p, p.tour); g.set(z.id, p); }
+  const point = el("div", { className: "oupt", innerHTML: EPINGLE, hidden: true }); fond.append(el("img", { src: "img/carte.webp", alt: "", draggable: false }), svg); boite.append(fond, point);
+  const W = () => boite.clientWidth, H = () => boite.clientHeight, kmin = () => Math.min(W() / CARTE.w, H() / CARTE.h);
+  const pose2 = () => {
+    k = Math.max(kmin(), Math.min(4, k)); const lw = CARTE.w * k, lh = CARTE.h * k;
+    tx = lw <= W() ? (W() - lw) / 2 : Math.min(0, Math.max(W() - lw, tx)); ty = lh <= H() ? (H() - lh) / 2 : Math.min(0, Math.max(H() - lh, ty));
+    fond.style.transform = `translate(${tx}px,${ty}px) scale(${k})`; svg.style.setProperty("--t", 1.5 / k + "px");
+    point.hidden = !act; if (act) { point.style.left = tx + (px(act.x) + CARTE.cw / 2) * k + "px"; point.style.top = ty + (py(act.y) + CARTE.ch / 2) * k + "px"; }
+  };
+  const cadre = (l, max) => {
+    let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const z of l) for (const [x, y, n] of z.cases) { a = Math.min(a, px(x)); c = Math.max(c, px(x + n)); b = Math.min(b, py(y)); d = Math.max(d, py(y + 1)); }
+    if (a > c) { a = b = 0; c = CARTE.w; d = CARTE.h; } const m = 60; k = Math.max(kmin(), Math.min(max, W() / (c - a + 2 * m), H() / (d - b + 2 * m))); tx = W() / 2 - (a + c) / 2 * k; ty = H() / 2 - (b + d) / 2 * k; pose2();
+  };
+  const zoom = (f, x = W() / 2, y = H() / 2) => { const n = Math.max(kmin(), Math.min(4, k * f)); tx = x - (x - tx) * n / k; ty = y - (y - ty) * n / k; k = n; pose2(); };
+  /* souris et doigts */
+  const doigts = new Map(); let bouge = false, dep = 0;
+  boite.onpointerdown = e => { if (e.target.closest("button")) return; if (!doigts.size) { bouge = false; dep = 0; } doigts.set(e.pointerId, [e.clientX, e.clientY]); };
+  boite.onpointermove = e => {
+    const p = doigts.get(e.pointerId); if (!p) return; const r = boite.getBoundingClientRect(), n = [e.clientX, e.clientY];
+    if (doigts.size === 1) { tx += n[0] - p[0]; ty += n[1] - p[1]; dep += Math.abs(n[0] - p[0]) + Math.abs(n[1] - p[1]); pose2(); }
+    else { const o = [...doigts].find(([i]) => i !== e.pointerId)[1], d = q => Math.hypot(q[0] - o[0], q[1] - o[1]); if (d(p) > 0) zoom(d(n) / d(p), (n[0] + o[0]) / 2 - r.left, (n[1] + o[1]) / 2 - r.top); dep = 99; }
+    if (dep > 5 && !bouge) { bouge = true; try { boite.setPointerCapture(e.pointerId); } catch {} } doigts.set(e.pointerId, n);
+  };
+  boite.onpointerup = boite.onpointercancel = boite.onpointerleave = e => { doigts.delete(e.pointerId); };
+  boite.addEventListener("wheel", e => { e.preventDefault(); const r = boite.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.25 : .8, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  const zb = (t, nom, f) => { const b = bouton(t, f); b.setAttribute("aria-label", nom); b.title = nom; return b; };
+  boite.append(el("div", { className: "ouzoom" }, zb("+", "Zoomer", () => zoom(1.5)), zb("−", "Dézoomer", () => zoom(1 / 1.5)), zb("⤢", "Voir toutes les zones", () => cadre(zones, 2.2))));
+  let vu = 0; new ResizeObserver(() => { if (W() && W() !== vu) { vu = W(); cadre(act ? [act] : zones, 2.2); } }).observe(boite);
+  return { boite, montre(z) { act = z && g.has(z.id) ? z : null; for (const [i, p] of g) { p.classList.toggle("on", i === act?.id); p.tour.classList.toggle("on", i === act?.id); } if (act) { const p = g.get(act.id); svg.append(p, p.tour); if (W()) cadre([act], 2.2); } else if (W()) pose2(); } };
+}
+
+async function ouOuvrir(id) {
+  const d = el("dialog", { className: "bsd oud" }), corps = el("div", {}, el("p", { className: "sub", role: "status", textContent: "Chargement…" })), nom = ouNom(id); d.setAttribute("aria-label", "Où trouver " + nom);
+  d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d) d.close(); };
+  d.append(el("div", { className: "dtete" }, items.has(id) || !EQ?.m.has(id) ? icon(id, 40) : eqIcon(EQ.m.get(id), 40), el("div", {}, el("h2", { textContent: nom }), el("span", { className: "sub", textContent: "Où le trouver" })), bouton("Fermer", () => d.close())), corps);
+  document.body.append(d); d.showModal();
+  try { await loadOu(); } catch { corps.replaceChildren(el("p", { className: "old", textContent: "Les lieux n'ont pas pu être chargés. Vérifie ta connexion et recommence." })); return; }
+  corps.replaceChildren(ouContenu(id));
+}
+function ouContenu(id) {
+  const o = { ...OU.o[id] }; if (o.r && o.d?.every(x => x[5] === 5)) delete o.d;   // une ressource à récolter : inutile de citer les serveurs spéciaux
+  const tout = new Map(), puces = new Map(), note = (z, t) => { const x = ouZone(z); if (x && !tout.has(x.id)) tout.set(x.id, x); return x; };
+  for (const [z] of o.r || []) note(z); for (const [m] of o.d || []) for (const z of OU.m[m][5]) note(z);
+  const surCarte = [...tout.values()].filter(z => z.monde === 1 && z.cases.length), lieu = el("div", { className: "oulieu", role: "status" }); let carte = null;
+  const choisir = z => {
+    for (const [i, l] of puces) for (const b of l) b.setAttribute("aria-pressed", i === z.id); carte?.montre(z);
+    const v = `/travel ${z.x},${z.y}`, cp = bouton("Copier " + v, async () => { let ok = true; try { await navigator.clipboard.writeText(v); } catch { ok = false; } cp.textContent = ok ? "Copié : colle-le dans le chat du jeu" : "Copie impossible ici"; setTimeout(() => { cp.textContent = "Copier " + v; }, 2500); });
+    lieu.replaceChildren(el("div", {}, el("b", { textContent: z.nom + (z.cases.length ? ` [${z.x}, ${z.y}]` : "") }), el("span", { className: "sub", textContent: [z.reg !== z.nom ? z.reg : "", !z.cases.length ? "position inconnue" : z.dj ? "Donjon, position de l'entrée" : "", z.cases.length && z.monde !== 1 ? (OU.w[z.monde] && OU.w[z.monde] !== z.reg && OU.w[z.monde] !== z.nom ? `carte à part : ${OU.w[z.monde]}` : "pas sur la carte du monde") : ""].filter(Boolean).join(" · ") })), z.monde === 1 ? cp : "");
+  };
+  const puce = (zid, plus) => { const z = tout.get(zid); if (!z) return ""; const b = bouton(z.nom + (plus || ""), () => { choisir(z); if (matchMedia("(max-width:860px)").matches) (carte?.boite || lieu).scrollIntoView({ block: "nearest", behavior: "smooth" }); }, "ouz"); b.setAttribute("aria-pressed", false); if (!puces.has(zid)) puces.set(zid, []); puces.get(zid).push(b); return b; };
+  /* une liste longue se déplie */
+  const limite = (l, n, faire, mot) => { const z = el("div", { className: "oupuces" }, ...l.slice(0, n).map(faire)); if (l.length > n) { const b = bouton(`+ ${l.length - n} ${mot}`, () => { b.replaceWith(...l.slice(n).map(faire)); }, "ouplus"); z.append(b); } return z; };
+  const blocs = [], bloc = (t, ...k) => blocs.push(el("section", {}, el("h3", { textContent: t }), ...k));
+  if (o.g || o.r) bloc(o.g ? `Se récolte : ${o.g[0]} niveau ${o.g[1]}` : "Se récolte", o.r ? el("p", { className: "sub", textContent: "Les zones où il y en a le plus d'abord, avec le nombre de points de récolte." }) : el("p", { className: "sub", textContent: "Les zones de récolte ne sont pas connues." }), o.r ? limite(o.r.filter(([z]) => tout.has(z)), 8, ([z, n]) => puce(z, ` (${n})`), "zones") : "");
+  if (o.d) {
+    const c = x => x[5] || 0, n0 = o.d.map(x => ouNiv(x[3] || 0, x[4] || 0)), pareil = n0.every(t => t === n0[0]) && !o.d.some(x => c(x) === 2) ? n0[0] : "";
+    const ligne = (x, i) => {
+      const [m, a, z = a, na = 0, nb = 0, k = 0] = x, [n, l0, l1, f, pos, zs] = OU.m[m], cond = [k === 2 ? `Chasseur niveau ${na} minimum` : k ? OU_COND[k] : "", !pareil && k !== 2 && n0[i] ? "personnage " + n0[i] : ""].filter(Boolean).join(", "), planches = Math.floor(pos / 400);
+      return el("li", {}, planche(`img/mob${planches}.webp`, pos % 400, 20, [400, 400, 287][planches], 40), el("div", {}, el("b", { textContent: n }), el("span", { className: "sub", textContent: ` niv. ${l0 === l1 ? l0 : l0 + " à " + l1}` + (f & 1 ? " · Gardien de donjon" : f & 2 ? " · Archimonstre" : "") }), cond ? el("div", { className: "sub", textContent: cond[0].toUpperCase() + cond.slice(1) }) : "", zs.length ? limite(zs.filter(z => tout.has(z)), 3, z => puce(z), "zones") : el("div", { className: "sub", textContent: "Zone inconnue" })), el("b", { className: "outx", textContent: ouTaux(a, z) }));
+    };
+    const ul = el("ul", { className: "oumobs" }), n = 8, tous = o.d.map((x, i) => [x, i]); ul.append(...tous.slice(0, n).map(([x, i]) => ligne(x, i)));
+    const plus = tous.length > n ? bouton(`Voir les ${tous.length - n} autres monstres`, () => { ul.append(...tous.slice(n).map(([x, i]) => ligne(x, i))); plus.remove(); }) : "";
+    bloc("Se gagne en combat", el("p", { className: "sub", textContent: (pareil ? `Ton personnage doit être ${pareil}. ` : "") + "Taux de base, sans prospection." + (o.dn ? ` ${num(o.dn)} monstres le donnent, voici les ${o.d.length} meilleurs.` : "") }), ul, plus);
+  }
+  if (DATA.recettes[id]) { const a = el("a", { href: "#objet-" + id, className: "btn arb", textContent: "Voir la recette" }); a.onclick = () => { for (const x of document.querySelectorAll("dialog[open]")) x.close(); }; bloc("Se fabrique", el("p", { textContent: jobNeed(id) }), a); }
+  const noms = (l, src) => { const n = 6, ul = el("ul", { className: "ounoms" }, ...l.slice(0, n).map(i => el("li", { textContent: src[i] }))); if (l.length > n) { const b = bouton(`Voir les ${l.length - n} autres`, () => { b.closest("li").replaceWith(...l.slice(n).map(i => el("li", { textContent: src[i] }))); }, "ouplus"); ul.append(el("li", {}, b)); } return ul; };
+  if (o.q) bloc(o.q.length > 1 ? "Récompense de quêtes" : "Récompense de quête", noms(o.q, OU.q));
+  if (o.s) bloc("Récompense de succès", noms(o.s, OU.s));
+  if (o.n) bloc("À savoir", el("p", { textContent: o.n }));
+  if (!blocs.length) { const t = DATA.types[items.get(id)?.type] || ""; blocs.push(el("p", { textContent: /^(Dragodinde|Muldo|Volkorne)/.test(ouNom(id)) ? "Cette monture s'obtient par l'élevage ou la capture." : "On ne sait pas encore d'où vient cet objet. Il peut venir d'un marchand, d'un événement ou de la boutique." }), el("p", { className: "sub", textContent: "Tu peux souvent l'acheter à l'hôtel de vente." })); }
+  if (surCarte.length) carte = ouCarte(surCarte, choisir);
+  const premier = (o.r || []).map(([z]) => z).concat((o.d || []).flatMap(([m]) => OU.m[m][5])).map(z => tout.get(z)).filter(Boolean), debut = premier.find(z => z.monde === 1) || premier[0]; if (debut) choisir(debut);
+  return el("div", { className: "ougrid" + (tout.size ? "" : " seul") }, tout.size ? el("div", { className: "oudroite" }, carte?.boite || "", lieu) : "", el("div", { className: "outexte" }, ...blocs, el("p", { className: "sub oufin", textContent: "Données DofusDB. Les lieux et les taux peuvent changer avec une mise à jour du jeu." })));
 }
 /* ---------- recherche ---------- */
 const filters = { q: "", type: "", job: "", min: "", max: "", sort: "nom", full: false, can: false };
@@ -2973,7 +3091,7 @@ function itemView(id) {
     el("div", { className: "fiche" },
       el("div", { className: "left" },
         el("div", { className: "panel" }, icon(id, 150), starBtn(id)),
-        el("div", { className: "panel" }, priceField(id, "Prix de vente de l'objet"), histoBtn(id)),
+        el("div", { className: "panel" }, priceField(id, "Prix de vente de l'objet"), histoBtn(id), ouBtn(id)),
         el("div", { className: "panel" }, listBtn, el("label", { className: "sub" }, "Nombre à crafter", qty))),
       el("div", { className: "right" }, info, el("div", { className: "bar", style: "margin:0" }, cascadeBox(), treeBtn, admin && el("span", { className: "sub", textContent: "Astuce : 12k, 1,5m ou 5000/10 (lot de 10)." })), diff,
         el("section", {}, el("h2", { textContent: `Ingrédients (${rec.length})` }), el("p", { className: "sub", style: "margin:4px 0 0", textContent: "Prix moyens de l'hôtel de vente, à l'unité. Ils peuvent varier en jeu." }), el("div", { className: "ings" }, ...ings.map(i => i.node))), usedPanel(id))),
